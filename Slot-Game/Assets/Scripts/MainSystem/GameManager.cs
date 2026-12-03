@@ -30,10 +30,10 @@ public class GameManager : MonoBehaviour
         EventSystem current = EventSystem.current;
 
         // 全EventSystemを取得
-        EventSystem[] all = FindObjectsOfType<EventSystem>();
+        EventSystem[] allEventSystems = FindObjectsByType<EventSystem>(FindObjectsSortMode.None);
 
         // 重複があれば削除
-        foreach (EventSystem es in all)
+        foreach (EventSystem es in allEventSystems)
         {
             if (es != current)
             {
@@ -46,7 +46,7 @@ public class GameManager : MonoBehaviour
     /// @brief プレイする際のモードを変更します
     private void ChangePlayMode()
     {
-        if(Keyboard.current.dKey.wasPressedThisFrame && Keyboard.current.tabKey.wasPressedThisFrame)
+        if(Keyboard.current.tabKey.wasPressedThisFrame)
         {
             if(!DebugManager.IsDebug)
             {
