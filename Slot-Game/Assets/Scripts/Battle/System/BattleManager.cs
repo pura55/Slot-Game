@@ -171,6 +171,32 @@ public class BattleManager : MonoBehaviour
     /// @brief “G‚ğƒoƒgƒ‹‚©‚ç‘Şê‚³‚¹‚Ü‚·
     private void EnemyLeaveBattle(IBattleable battleable)
     {
+        UnregisterEnemyEvent(battleable);
+
+        // “G‚ª‘S‚Ä“|‚³‚ê‚½ê‡AŸ—˜ˆ—‚ğÀs
+        if (joinEnemies is { Count: 0 })
+        {
+            if (joinPlayer == null)
+            {
+                return;
+            }
+
+            playerManager.SetState(CharacterStateInput.LEAVE);
+
+            // ƒvƒŒƒCƒ„[‚Ì“o˜^‚ğ‰ğœ
+            PlayerLeaveBattle();
+
+            if(isBoss)
+            {
+                stageManager.ChangeNextStage();
+                isBoss = false;
+            }
+        }
+    }
+
+    /// @brief “G‚Ì“o˜^ƒCƒxƒ“ƒg‚ğ‰ğœ‚µ‚Ü‚·
+    private void UnregisterEnemyEvent(IBattleable battleable)
+    {
         Debug.Log("“G‚ÌQ‰Á“o˜^‚ğ‰ğœ‚µ‚Ü‚·");
         // ƒoƒgƒ‹‚ÉQ‰Á‚µ‚Ä‚¢‚é“G‚Ì’†‚©‚çŠY“–‚·‚é“G‚ğ‘Şê‚³‚¹‚Ü‚·
         foreach (IBattleable join in joinEnemies)
@@ -198,27 +224,6 @@ public class BattleManager : MonoBehaviour
             enemy.OnDamaged -= CharacterShowDamage;
             damagedEnemies.Remove(enemy);
             break;
-        }
-
-
-        // “G‚ª‘S‚Ä“|‚³‚ê‚½ê‡AŸ—˜ˆ—‚ğÀs
-        if (joinEnemies is { Count: 0 })
-        {
-            if (joinPlayer == null)
-            {
-                return;
-            }
-
-            playerManager.SetState(CharacterStateInput.LEAVE);
-
-            // ƒvƒŒƒCƒ„[‚Ì“o˜^‚ğ‰ğœ
-            PlayerLeaveBattle();
-
-            if(isBoss)
-            {
-                stageManager.ChangeNextStage();
-                isBoss = false;
-            }
         }
     }
 
