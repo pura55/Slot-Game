@@ -43,7 +43,7 @@ public class CoinManager : MonoBehaviour
     }
 
     // ボタンで3枚消費（1回だけ）
-    public void UseNumber()
+    public void UseCoin()
     {
         // すでに消費していたら何もしない
         if (isUsed)
@@ -63,6 +63,12 @@ public class CoinManager : MonoBehaviour
         UpdateText();
 
         Debug.Log("3枚消費しました");
+    }
+
+    /// @brief ベットの許可を行います
+    public void ApplyBet()
+    {
+        isUsed = false;
     }
 
     void UpdateText()
