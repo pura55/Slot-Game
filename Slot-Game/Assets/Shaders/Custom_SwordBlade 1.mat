@@ -27,17 +27,17 @@ Material:
     m_Floats:
     - _Brightness: 1.2
     - _EdgePower: 3
-    - _EdgeStrength: 0.6
-    - _MetalStrength: 0.8
+    - _EdgeStrength: 0.4
+    - _MetalStrength: 1.2
     - _PatternScale: 100
     - _ReflectionContrast: 1.5
     - _ScratchScale: 150
     - _ScratchStrength: 0.08
     - _Smoothness: 60
     m_Colors:
-    - _BaseColor: {r: 0.45, g: 0.24999997, b: 0.65, a: 1}
-    - _DarkColor: {r: 0.11999995, g: 0.059999965, b: 0.21999997, a: 1}
-    - _EdgeColor: {r: 0.85, g: 0.88, b: 0.95, a: 1}
+    - _BaseColor: {r: 0.5882353, g: 0.45490196, b: 0.7882353, a: 1}
+    - _DarkColor: {r: 0.3137255, g: 0.19215687, b: 0.4627451, a: 1}
+    - _EdgeColor: {r: 0.8509804, g: 0.8745098, b: 1, a: 1}
     - _LightColor: {r: 0.9, g: 0.85, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
