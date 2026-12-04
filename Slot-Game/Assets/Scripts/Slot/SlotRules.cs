@@ -10,23 +10,26 @@ public class SlotRules
         new int[] { 2, 1, 0 }                           // ‚È‚È‚ßã‚ª‚è
     };
 
-    public static readonly Symbol HealSymbol = Symbol.Cherry;  // HEAL(¶ƒŠ[ƒ‹)‚Ì}•¿
+    public static readonly Symbol HealSymbol = Symbol.Heal;  // HEAL(¶ƒŠ[ƒ‹)‚Ì}•¿
 
     public static bool TryGetTarget(Role role, out Symbol target)
     {
         switch (role)
         {
             case Role.COIN:
-                target = Symbol.Grape;
+                target = Symbol.Coin;
                 return true;
             case Role.BIG_COIN:
-                target = Symbol.Clown;
+                target = Symbol.Big_Coin;
                 return true;
             case Role.LIGHT_ATTACK:
-                target = Symbol.Bell;
+                target = Symbol.Light_Attack;
+                return true;
+            case Role.HEAVY_ATTACK:
+                target = Symbol.Heavy_Attack;
                 return true;
             case Role.REPLAY:
-                target = Symbol.Animal;
+                target = Symbol.Replay;
                 return true;
         }
 

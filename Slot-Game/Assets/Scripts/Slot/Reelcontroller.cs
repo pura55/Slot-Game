@@ -7,7 +7,7 @@ using System;
 public class Reelcontroller : MonoBehaviour
 {
     public RawImage image;                  //‰ñ‚·ƒŠ[ƒ‹
-    public Symbol[] layout = new Symbol[21];
+    public Symbol[] layout = new Symbol[24];
     public float speed = 1.3f;              //1•b‚ ‚½‚è‰½T
 
     public string layoutText;               //•À‚Ñ‚ğ•¶š‚Å“\‚è“ü‚ê‚é‚½‚ß‚Ì—“

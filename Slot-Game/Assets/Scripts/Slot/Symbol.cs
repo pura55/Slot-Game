@@ -4,10 +4,11 @@ using UnityEngine;
 public enum Symbol
 {
     Bar,
-    Grape,
-    Animal,
-    Bell,
     Seven,
-    Cherry,
-    Clown
+    Light_Attack,
+    Heavy_Attack,
+    Replay,
+    Heal,
+    Coin,
+    Big_Coin,
 }

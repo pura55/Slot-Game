@@ -229,7 +229,7 @@ public class StopButton : MonoBehaviour
     {
         Symbol[] targets =
         {
-            Symbol.Grape, Symbol.Animal, Symbol.Bell, Symbol.Clown, Symbol.Cherry
+            Symbol.Light_Attack, Symbol.Heavy_Attack, Symbol.Replay, Symbol.Heal, Symbol.Bar,Symbol.Seven,Symbol.Coin,Symbol.Big_Coin
         };
 
         for (int r = 0; r < reels.Length; r++)
