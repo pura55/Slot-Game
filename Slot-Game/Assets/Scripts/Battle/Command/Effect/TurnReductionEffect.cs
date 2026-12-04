@@ -6,7 +6,7 @@ using System.Collections.Generic;
 /// 
 /// ターンを減少させるコマンド効果
 /// </summary>
-[CreateAssetMenu(menuName = "Command_TurnReductionEffect_Create")]
+[CreateAssetMenu(menuName = "Command/Effect/TurnReductionEffect_Create")]
 public class TurnReductionEffect : CommandEffect
 {
     [SerializeField] private int reductionTurn = 1; // 減少ターン

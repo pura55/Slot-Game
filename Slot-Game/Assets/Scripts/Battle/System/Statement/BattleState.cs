@@ -1,3 +1,6 @@
+using UnityEngine;
+using System.Collections.Generic;
+
 /// <summary>
 /// バトル状態
 /// </summary>
@@ -12,9 +15,18 @@ public enum BattleState
 /// 状態の入力
 /// </summary>
 public enum BattleStateInput
+
 { 
     START,     // 開始
     END
 }
 
+public abstract class BattleStateBase : ScriptableObject , IBattleState
+{
+    public abstract void Enter();
+
+    public abstract void Tick();
+
+    public abstract void Exit();
+}
 

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 /// <summary>
 /// プレイヤーのコマンド
 /// </summary>
-[CreateAssetMenu(menuName = "PlayerCommand_Create")]
+[CreateAssetMenu(menuName = "Command/PlayerCommand_Create")]
 public class PlayerCommand : ScriptableObject, ICommandable
 {
     #region Config

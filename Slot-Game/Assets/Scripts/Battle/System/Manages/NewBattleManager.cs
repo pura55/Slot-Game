@@ -7,7 +7,9 @@ using System.Collections.Generic;
 public class NewBattleManager : MonoBehaviour
 {
     #region Config
-    [SerializeField] private List<IBattleState> battleStates;
+    [Header("State")]
+    [SerializeField] private BattleStateMachine battleStateMachine; // ステートマシーン
+    [SerializeField] private List<BattleStateBase> battleStates; // 各ステート
     #endregion
 
     private void Start()

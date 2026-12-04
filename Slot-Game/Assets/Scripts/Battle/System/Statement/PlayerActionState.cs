@@ -6,22 +6,22 @@ using System.Collections.Generic;
 /// 
 /// プレイヤーの行動状態を管理します
 /// </summary>
-[CreateAssetMenu(menuName = "PlayerActionState_Create")]
-public class PlayerActionState : ScriptableObject, IBattleState
+[CreateAssetMenu(menuName = "BattleState/PlayerActionState_Create")]
+public class PlayerActionState : BattleStateBase
 {
     /// @brief 状態突入を行います
-    public void Enter()
+    public override void Enter()
     {
 
     }
 
     /// @brief 状態処理を行います
-    public void Tick()
+    public override void Tick()
     {
     }
 
     /// @brief 状態離脱を行います
-    public void Exit()
+    public override void Exit()
     {
 
     }
