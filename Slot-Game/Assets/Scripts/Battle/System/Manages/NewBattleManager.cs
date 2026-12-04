@@ -19,6 +19,37 @@ public class NewBattleManager : MonoBehaviour
 
 　　private void StartBattle()
     {
+        battleStateMachine.ChangeState(NextState(BattleState.START));
+    }
 
+    private void ActPlayer()
+    {
+        battleStateMachine.ChangeState(NextState(BattleState.PLAYER_ACTION));
+    }
+
+    private void ActEnemy()
+    {
+        battleStateMachine.ChangeState(NextState(BattleState.ENEMY_ACTION));
+    }
+
+    private void TurnEnd()
+    {
+        battleStateMachine.ChangeState(NextState(BattleState.TURN_END));
+    }
+
+    private BattleStateBase NextState(BattleState nextState)
+    {
+        for(int i = 0; i < battleStates.Count; i++)
+        {
+            if(battleStates[i].State != nextState)
+            {
+                continue;
+            }
+
+            return battleStates[i];
+        }
+
+        Debug.LogError("ステートがありません");
+        return null;
     }
 }

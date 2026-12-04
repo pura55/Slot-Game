@@ -8,7 +8,11 @@ public enum BattleState
 { 
     IDLE,      // 待機
     RUNNING,   // 実行
-    FINISHING        // 終了
+    FINISHING,        // 終了
+    START,
+    PLAYER_ACTION,
+    ENEMY_ACTION,
+    TURN_END
 }
 
 /// <summary>
@@ -21,12 +25,16 @@ public enum BattleStateInput
     END
 }
 
-public abstract class BattleStateBase : ScriptableObject , IBattleState
+public abstract class BattleStateBase : ScriptableObject, IBattleState
 {
     public abstract void Enter();
 
     public abstract void Tick();
 
     public abstract void Exit();
+
+    [SerializeField] protected BattleState stateType;
+
+    public BattleState State{ get { return stateType;}}
 }
 

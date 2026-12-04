@@ -7,10 +7,10 @@ using UnityEngine;
 /// </summary>
 public class BattleStateMachine : MonoBehaviour
 {
-    private IBattleState currentState;
+    private BattleStateBase currentState;
 
     /// @biref ステートの変更を行います
-    public void ChangeState(IBattleState nextState)
+    public void ChangeState(BattleStateBase nextState)
     {
         currentState?.Exit();
 
