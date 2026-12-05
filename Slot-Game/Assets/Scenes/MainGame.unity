@@ -195,6 +195,14 @@ PrefabInstance:
       propertyPath: 'slotprobabilityDataSo.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 3467099c5365a2647b83aaa602c33c5b, type: 2}
+    - target: {fileID: 4829974548695007279, guid: f64a2000557865841933df267037a2a6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UseCoin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4829974548695007279, guid: f64a2000557865841933df267037a2a6, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CoinManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6092182640501588228, guid: f64a2000557865841933df267037a2a6, type: 3}
       propertyPath: m_SizeDelta.x
       value: 1920
