@@ -16,6 +16,8 @@ public abstract class CharacterAnimation : MonoBehaviour
     [Header("SETTINGS")]
     [SerializeField] protected float secondPerSprite = 0.5f; // １スプライトの更新にかかる時間
     [SerializeField] protected MotionInventory motionInventory; // モーションインベントリー
+
+    [SerializeField] protected bool hasAnimationDead = false; // 死亡アニメーションを持っているかどうかのフラグ
     #endregion
 
     #region State
@@ -70,10 +72,14 @@ public abstract class CharacterAnimation : MonoBehaviour
             {
                 ChangeClip(MotionClipName.IDLE);
             }
-            else if(currentClip == motionInventory.GetClip(MotionClipName.DEAD))
+
+            if(hasAnimationDead)
             {
-                // 死亡状態のクリップでとどめるため減算
-                spriteIndex = currentClip.Length - 1;
+                if (currentClip == motionInventory.GetClip(MotionClipName.DEAD))
+                {
+                    // 死亡状態のクリップでとどめるため減算
+                    spriteIndex = currentClip.Length - 1;
+                }
             }
         }
 
