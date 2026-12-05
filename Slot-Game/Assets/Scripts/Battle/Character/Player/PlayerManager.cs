@@ -130,10 +130,13 @@ public class PlayerManager : MonoBehaviour, IBattleable
             case PlayerState.SPAWN:
                 break;
             case PlayerState.IDLE:
+                playerAnimation.ChangeClip(MotionClipName.IDLE);
                 break;
             case PlayerState.MOVE:
+                playerAnimation.ChangeClip(MotionClipName.MOVE);
                 break;
             case PlayerState.BATTLE:
+                playerAnimation.ChangeClip(MotionClipName.IDLE);
                 break;
             case PlayerState.DEAD:
                 ExecuteDead();
@@ -153,6 +156,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
     private void ExecuteDead()
     {
         OnDead?.Invoke(this);
+        playerAnimation.ChangeClip(MotionClipName.MOVE);
     }
 
     /// @brief プレイヤーのロールバックを行います

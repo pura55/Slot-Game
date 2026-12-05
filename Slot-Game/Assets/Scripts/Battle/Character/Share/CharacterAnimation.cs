@@ -1,3 +1,5 @@
+using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 
 /// <summary>
@@ -10,9 +12,17 @@ public abstract class CharacterAnimation : MonoBehaviour
     #region Config
     [Header("RENDERER")]
     [SerializeField] protected SpriteRenderer spriteRenderer; // スプライトレンダラー
+
+    [Header("SETTINGS")]
+    [SerializeField] protected float secondPerSprite = 0.5f; // １スプライトの更新にかかる時間
+    [SerializeField] protected MotionInventory motionInventory; // モーションインベントリー
     #endregion
 
     #region State
+    protected int spriteIndex = 0; // スプライト番号
+    protected float spriteTimer = 0; // スプライトの経過時間
+    protected Sprite[] currentClip; // 現在のクリップ
+
     // ダメージ
     protected const float damagedRedColor = 1f; // ダメージ時の赤色
     protected const float damagedAlpha = 1f; // ダメージ時のα値
@@ -21,6 +31,59 @@ public abstract class CharacterAnimation : MonoBehaviour
     protected bool isDamaged = false; // ダメージフラグ
     protected bool isCharacterRed = false; // キャラクターが赤くなったかどうかのフラグ
     #endregion
+
+    /// @brief ループでスプライトを更新し続ける関数
+    /// @param token オブジェクトが削除された際に関数を停止するためのトークン
+    protected async UniTaskVoid UpdateSpriteLoopAsync(CancellationToken token)
+    {
+        // ループから抜けるためにトークンを監視
+        while (!token.IsCancellationRequested)
+        {
+            // 時間分待機して、新しいスプライトを受け取る
+            spriteRenderer.sprite = await WaitChangeTimeAsync(token);
+        }
+    }
+
+    /// @brief スプライトの変更を待機する関数 
+    /// @param token オブジェクトが削除された際に関数を停止するためのトークン
+    protected async UniTask<Sprite> WaitChangeTimeAsync(CancellationToken token)
+    {
+
+        //// 時間分待機します
+        //await UniTask.DelayFrame(TimeSpan.FromSeconds(secondPerSprite));
+
+        spriteTimer = 0f;
+
+        // 指定秒数経過まで、毎フレーム待機を繰り返す
+        while (spriteTimer < secondPerSprite)
+        {
+            await UniTask.Yield(PlayerLoopTiming.Update, token);
+
+            spriteTimer += Time.deltaTime;
+        }
+
+        spriteIndex++;
+        if (currentClip.Length <= spriteIndex)
+        {
+            spriteIndex = 0;
+            if(currentClip == motionInventory.GetClip(MotionClipName.ATTACK))
+            {
+                ChangeClip(MotionClipName.IDLE);
+            }
+            else if(currentClip == motionInventory.GetClip(MotionClipName.DEAD))
+            {
+                // 死亡状態のクリップでとどめるため減算
+                spriteIndex = currentClip.Length - 1;
+            }
+        }
+
+        return currentClip[spriteIndex];
+    }
+
+    public void ChangeClip(MotionClipName motionClipName)
+    {
+        currentClip = motionInventory.GetClip(motionClipName);
+    }
 
     /// @brief ダメージ演出を設定します
     public void SetDamagedPresentation()
@@ -60,5 +123,17 @@ public abstract class CharacterAnimation : MonoBehaviour
 
         damagedColor = new Color(damagedRedColor, currentDamagedColor, currentDamagedColor, damagedAlpha);
         spriteRenderer.color = damagedColor;
+    }
+
+    /// @brief アニメーションをリセットします
+    protected void ResetAnimation()
+    {
+        ChangeClip(MotionClipName.IDLE);
+
+        // 自動停止用トークンを渡す
+        var token = this.GetCancellationTokenOnDestroy();
+
+        // ループ処理を起動
+        UpdateSpriteLoopAsync(token).Forget();
     }
 }

@@ -1,5 +1,4 @@
 using Cysharp.Threading.Tasks;
-using System.Threading;
 using UnityEngine;
 
 /// <summary>
@@ -10,18 +9,10 @@ using UnityEngine;
 public class PlayerAnimation : CharacterAnimation
 {
     #region Config
-    [Header("ASSETS")]
-    [SerializeField] private Sprite[] idleAnimation; // 待機アニメーション
-    [SerializeField] private Sprite[] walkAnimation; // 移動アニメーション
-
-    [Header("SETTINGS")]
-    [SerializeField] private float secondPerSprite = 0.5f; // １スプライトの更新にかかる時間
     [SerializeField] private Color spawnColor = new Color(1f,1f, 1f, 0f); // スポーン時の色
     #endregion
 
     #region State
-    private int spriteIndex = 0; // スプライト番号
-
     // スポーン
     private float maxAlpha = 1f; // α値の最大値
     private float increaseSpawnAlpha = 1f; // スポーン時のα値の増加
@@ -30,13 +21,9 @@ public class PlayerAnimation : CharacterAnimation
 
     void Start()
     {
+        ResetAnimation();
+
         spriteRenderer.color = spawnColor;
-
-        // 自動停止用トークンを渡す
-        var token = this.GetCancellationTokenOnDestroy();
-
-        // ループ処理を起動
-        UpdateSpriteLoopAsync(token).Forget();
     }
 
     void Update()
@@ -50,45 +37,6 @@ public class PlayerAnimation : CharacterAnimation
         {
             ExecuteDamagedPresentation();
         }
-    }
-
-    /// @brief ループでスプライトを更新し続ける関数
-    /// @param token オブジェクトが削除された際に関数を停止するためのトークン
-    private async UniTaskVoid UpdateSpriteLoopAsync(CancellationToken token)
-    {
-        // ループから抜けるためにトークンを監視
-        while (!token.IsCancellationRequested)
-        {
-            // 時間分待機して、新しいスプライトを受け取る
-            spriteRenderer.sprite = await WaitChangeTimeAsync(token);
-        }
-    }
-
-    /// @brief スプライトの変更を待機する関数 
-    /// @param token オブジェクトが削除された際に関数を停止するためのトークン
-    private async UniTask<Sprite> WaitChangeTimeAsync(CancellationToken token)
-    {
-
-        //// 時間分待機します
-        //await UniTask.DelayFrame(TimeSpan.FromSeconds(secondPerSprite));
-
-        float timer = 0f;
-
-        // 指定秒数経過まで、毎フレーム待機を繰り返す
-        while (timer < secondPerSprite)
-        {
-            await UniTask.Yield(PlayerLoopTiming.Update, token);
-
-            timer += Time.deltaTime;
-        }
-
-        spriteIndex++;
-        if(idleAnimation.Length <= spriteIndex)
-        {
-            spriteIndex = 0;
-        }
-
-        return idleAnimation[spriteIndex]; 
     }
 
     /// @brief スポーンの演出を設定します
