@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
 
 /// <summary>
 /// ゲームマネージャー
@@ -15,6 +16,7 @@ public class GameManager : MonoBehaviour
     {
         RemoveDuplicateEventSystem();
         PlayerLevelManager.InitLevel();
+        LoadBattleScene();
     }
 
     // Update is called once per frame
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
         ChangePlayMode();
     }
 
+   
     /// @brief 重複したEventSystemを削除します
     private void RemoveDuplicateEventSystem()
     {
@@ -61,9 +64,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void LoadBattleScene()
+    {
+        SceneManager.LoadSceneAsync("BattleScene", LoadSceneMode.Additive);
+    }
+
     /// @brief タイトルシーンのロードを行います
     public void BackToTitle()
     {
         SceneManager.LoadScene("Title");
     }
 }
+
+
