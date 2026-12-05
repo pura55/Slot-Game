@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "ATCount_Scriptable")]
+[CreateAssetMenu(menuName = "Data/ATCount_Scriptable")]
 public class ATCount_DataSo : ScriptableObject
 {
     //ATカウントのデータをリスト化する変数

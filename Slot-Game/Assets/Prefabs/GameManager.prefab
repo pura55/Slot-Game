@@ -266,15 +266,15 @@ RectTransform:
   m_GameObject: {fileID: 3761857526014460362}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.35, y: 0.2, z: 0.2}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6705734022818618578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 275}
-  m_SizeDelta: {x: 2554.7, y: 1293.3}
+  m_AnchoredPosition: {x: 0, y: 264}
+  m_SizeDelta: {x: 1920, y: 640}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7145934289874865758
 CanvasRenderer:
@@ -515,6 +515,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2501824916378393138}
     m_Modifications:
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: textAssets.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: 'textAssets.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4900000, guid: 2f71f610551c31f4e9c8df27a7e20902, type: 3}
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: 'textAssets.Array.data[1]'
+      value: 
+      objectReference: {fileID: 4900000, guid: 7cda8d4086a5a0c4aa67debbea8e0464, type: 3}
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: 'textAssets.Array.data[2]'
+      value: 
+      objectReference: {fileID: 4900000, guid: 46a0678914e867a4fbc4a296bfd84630, type: 3}
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: 'slotprobabilityDataSo.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a02be35601c187841923b601a96e90c9, type: 2}
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: 'slotprobabilityDataSo.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 55b53b833feb667418696cdff1f482f7, type: 2}
+    - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: 'slotprobabilityDataSo.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 3467099c5365a2647b83aaa602c33c5b, type: 2}
     - target: {fileID: 4388719999879161912, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -554,6 +582,14 @@ PrefabInstance:
     - target: {fileID: 4388719999879161912, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682592368521670229, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: UseCoin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4682592368521670229, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CoinManager, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7215640004254384045, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
       propertyPath: m_Name

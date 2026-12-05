@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Player_Scriptable")]
+[CreateAssetMenu(menuName = "Data/Player_Scriptable")]
 public class Player_DataSo : ScriptableObject
 {
     //プレイヤーのデータをリスト化する変数

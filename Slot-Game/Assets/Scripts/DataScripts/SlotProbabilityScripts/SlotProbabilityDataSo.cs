@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Probability_Scriptable")]
+[CreateAssetMenu(menuName = "Data/Probability_Scriptable")]
 public class SlotProbabilityDataSo : ScriptableObject
 {
     // 確率のデータをリスト化する変数

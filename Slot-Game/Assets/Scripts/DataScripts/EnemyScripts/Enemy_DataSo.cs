@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Enemy_Scriptable")]
+[CreateAssetMenu(menuName = "Data/Enemy_Scriptable")]
 public class Enemy_DataSo : ScriptableObject
 {
     // エネミーのデータをリスト化する変数
