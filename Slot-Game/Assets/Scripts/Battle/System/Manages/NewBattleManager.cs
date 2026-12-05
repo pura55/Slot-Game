@@ -10,7 +10,20 @@ public class NewBattleManager : MonoBehaviour
     [Header("State")]
     [SerializeField] private BattleStateMachine battleStateMachine; // ステートマシーン
     [SerializeField] private List<BattleStateBase> battleStates; // 各ステート
+
+    [Header("Event")]
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
+
+    private void OnEnable()
+    {
+        battleEvent.OnBattleStart += StartBattle;
+    }
+
+    private void OnDisable()
+    {
+        battleEvent.OnBattleStart -= StartBattle;
+    }
 
     private void Start()
     {

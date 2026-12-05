@@ -9,7 +9,7 @@ public class BattleStateMachine : MonoBehaviour
 {
     private BattleStateBase currentState;
 
-    /// @biref ステートの変更を行います
+    /// @brief ステートの変更を行います
     public void ChangeState(BattleStateBase nextState)
     {
         currentState?.Exit();

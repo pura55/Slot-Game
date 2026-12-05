@@ -14,6 +14,9 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private List<GameObject> waveEnemies; // ウェーブの敵
 
     [SerializeField] private Vector3 enemyGeneratePosition = new Vector3(2f, 0f, 0f); // 生成座標
+
+    [Header("Event")]
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
 
     #region State
@@ -40,6 +43,8 @@ public class WaveManager : MonoBehaviour
             //battleManager.StartWaveBattle(waveEnemies, collider.gameObject, position);
 
             OnStart?.Invoke(waveEnemies, collider.gameObject, position);
+
+            battleEvent?.EventStartBattle();
         }
     }
 }
