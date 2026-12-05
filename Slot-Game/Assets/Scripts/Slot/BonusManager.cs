@@ -1,18 +1,34 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
+//ボーナス待ち・ランプ・CZ / AT を管理するスクリプトです
 public class BonusManager : MonoBehaviour
 {
-    [SerializeField] private float pekaFirstRate = 0.5f;    //ボーナス当選時に先ペカになる割合
-    [SerializeField] private GameObject pekaLamp;           //金色に光らせるもの
-    [SerializeField] private int bonusGames = 5;            //BIG_BONUS 後のブドウ確定ゲーム数(BONUS は半分)
+    [Header("ランプ")]
+    [FormerlySerializedAs("pekaFirstRate")]
+    [SerializeField] private float lampFirstRate = 0.5f;    //ボーナス当選時に、すぐランプが点く割合(残りは、停止後に点く)
+    [FormerlySerializedAs("pekaLamp")]
+    [SerializeField] private GameObject bonusLamp;          //金色(ボーナス待ち)
+    [SerializeField] private GameObject attackLamp;         //赤色(AT待ち)
 
-    public Role bonusFlag = Role.None;                      // 持ち越し中のボーナス(BIG_BONUS / BONUS)
-    public bool attackFlag;                                 // 戦闘側から true にされる AT 用フラグ
+    [Header("CZ・ATの長さ")]
+    [SerializeField] private int rotate = 20;               //続くゲーム数(7 7 BAR は半分)
 
-    int bonusGamesLeft;
-    bool pekaAfterStop;
+    [Header("プレミアリプレイ(BAR/7/BARなど)が揃ったとき")]
+    [SerializeField] private float premiumAttackRate = 0.5f;    //赤ランプ(AT待ち)になる確率
+    [SerializeField] private float premiumBonusRate = 0.5f;     //金ランプ(ボーナス待ち)になる確率
+    [SerializeField] private float premiumBigRate = 0.5f;       //金ランプのとき777(大)になる割合
 
-    // ボーナスに当選したとき
+    public Role bonusFlag = Role.None;                      //ボーナス待ち(BIG_BONUS/BONUS)
+    public bool attackFlag;                                 //AT待ち(戦闘側から true にされる)
+
+    public BonusMode Mode { get; private set; }             //今の状態(通常・CZ・AT)
+    public int GamesLeft { get; private set; }              //残りゲーム数
+
+    bool lampAfterStop;                                     //停止後にランプを点けるか
+
+    //---------------- ボーナス当選 ----------------
+
     public void OnRoleDrawn(Role role)
     {
         bool isBonusRole = role == Role.BIG_BONUS || role == Role.BONUS;
@@ -22,33 +38,40 @@ public class BonusManager : MonoBehaviour
             bonusFlag = role;
             Debug.Log("ボーナス当選：" + bonusFlag);
 
-            if (Random.value < pekaFirstRate)
+            if (Random.value < lampFirstRate)
             {
-                SetPeka(true);                              //先ペカ
+                SetBonusLamp(true);         //すぐ点く
             }
             else
             {
-                pekaAfterStop = true;                       //停止後ペカ
+                lampAfterStop = true;       //停止後に点く
             }
         }
     }
 
-    //ボーナス後のゲームなら、確定で出す役(ブドウ)を返す
-    public bool TryTakeForcedRole(out Role role)
+    //---------------- CZ / AT の1ゲーム ----------------
+
+    //CZ・ATのゲームを1つ消化する(スタートのときに呼ぶ)
+    public void ConsumeModeGame()
     {
-        if (bonusGamesLeft > 0)
+        if (Mode == BonusMode.None)
         {
-            bonusGamesLeft--;
-            Debug.Log("ボーナス中　残り" + bonusGamesLeft + "ゲーム");
-            role = Role.COIN;
-            return true;
+            return;
         }
 
-        role = Role.None;
-        return false;
+        GamesLeft--;
+        Debug.Log(Mode + " 残り" + GamesLeft + "ゲーム");
+
+        if (GamesLeft <= 0)
+        {
+            Debug.Log(Mode + " 終了");
+            Mode = BonusMode.None;
+            GamesLeft = 0;
+        }
     }
 
-    // 今、揃ってよいボーナス・ATの並びか
+    //---------------- 揃ってよい並びか ----------------
+
     public bool IsAllowedTriple(Symbol a, Symbol b, Symbol c)
     {
         if (SlotRules.MatchBonus(bonusFlag, a, b, c))
@@ -64,7 +87,9 @@ public class BonusManager : MonoBehaviour
         return false;
     }
 
-    // 持っているボーナスが揃ったら、処理する
+    //---------------- 揃ったとき ----------------
+
+    //ボーナス待ちの7(777/77BAR)が揃ったら、CZ に入る
     public bool TryAlign(Symbol a, Symbol b, Symbol c)
     {
         if (!SlotRules.MatchBonus(bonusFlag, a, b, c))
@@ -73,13 +98,22 @@ public class BonusManager : MonoBehaviour
         }
 
         Debug.Log("ボーナス入賞：" + bonusFlag);
-        StartBonus(bonusFlag);
+
+        if (bonusFlag == Role.BIG_BONUS)
+        {
+            StartMode(BonusMode.ChanceZone, rotate);                            // 大: 長い
+        }
+        else
+        {
+            StartMode(BonusMode.ChanceZone, Mathf.CeilToInt(rotate / 2f));      // 小: 半分
+        }
+
         bonusFlag = Role.None;
-        SetPeka(false);
+        SetBonusLamp(false);
         return true;
     }
 
-    // ATの並びが揃ったら、処理する
+    //AT待ちのとき、BARBARBARが揃ったら、AT に入る
     public bool TryAlignAttack(Symbol a, Symbol b, Symbol c)
     {
         if (!attackFlag || !SlotRules.IsBarBarBar(a, b, c))
@@ -89,46 +123,71 @@ public class BonusManager : MonoBehaviour
 
         Debug.Log("アタックタイム突入");
         attackFlag = false;
+        SetAttackLamp(false);
+        StartMode(BonusMode.AttackTime, rotate);
         return true;
     }
 
-    // 1ゲーム終わったとき(停止後ペカ)
+    void StartMode(BonusMode mode, int games)
+    {
+        Mode = mode;
+        GamesLeft = games;
+        Debug.Log(mode + " 突入 " + games + "ゲーム");
+    }
+
+    //プレミアリプレイが揃ったとき(赤・金のランプを、それぞれ確率で点ける)
+    public void OnPremiumReplay()
+    {
+        if (!attackFlag && Random.value < premiumAttackRate)
+        {
+            Debug.Log("プレミア: AT待ち(赤ランプ)");
+            SetAttackFlag();
+        }
+
+        if (bonusFlag == Role.None && Random.value < premiumBonusRate)
+        {
+            bonusFlag = Random.value < premiumBigRate ? Role.BIG_BONUS : Role.BONUS;
+            Debug.Log("プレミア: ボーナス待ち(金ランプ) " + bonusFlag);
+            SetBonusLamp(true);
+        }
+    }
+
+    //---------------- ランプ ----------------
+
+    //1ゲーム終わったとき(停止後に点けるランプ)
     public void OnGameEnd()
     {
-        if (pekaAfterStop)
+        if (lampAfterStop)
         {
-            pekaAfterStop = false;
+            lampAfterStop = false;
 
             if (bonusFlag != Role.None)
             {
-                SetPeka(true);
+                SetBonusLamp(true);
             }
         }
     }
 
-    // 戦闘側から呼ぶ(敵をn体倒したとき)
+    //戦闘側から呼ぶ(敵をn体倒したとき): AT待ち(赤ランプ)にする
     public void SetAttackFlag()
     {
         attackFlag = true;
+        SetAttackLamp(true);
     }
 
-    void StartBonus(Role bonus)
+    void SetBonusLamp(bool on)
     {
-        if (bonus == Role.BIG_BONUS)
+        if (bonusLamp != null)
         {
-            bonusGamesLeft = bonusGames;
-        }
-        else
-        {
-            bonusGamesLeft = Mathf.CeilToInt(bonusGames / 2f);
+            bonusLamp.SetActive(on);
         }
     }
 
-    void SetPeka(bool on)
+    void SetAttackLamp(bool on)
     {
-        if (pekaLamp != null)
+        if (attackLamp != null)
         {
-            pekaLamp.SetActive(on);
+            attackLamp.SetActive(on);
         }
     }
 }

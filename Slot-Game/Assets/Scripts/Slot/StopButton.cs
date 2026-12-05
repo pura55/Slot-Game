@@ -5,15 +5,14 @@ using System;
 public class StopButton : MonoBehaviour
 {
     [Header("つなぐもの")]
-    public Reelcontroller[] reels;                          //左・中・右の順
+    public Reelcontroller[] reels;                          // 左・中・右の順
     public Lottery lottery;
     [SerializeField] private ReelStopSolver solver;
     [SerializeField] private BonusManager bonus;
-  
     [SerializeField] private CoinManager coinManager;
 
     [Header("テスト用")]
-    public bool ignoreBattleState;
+    public bool ignoreBattleState;                          // ONにすると、バトルの状態を見ずに回せる
 
     [Header("設定")]
     [Range(1, 6)] public int setting = 1;
@@ -22,9 +21,9 @@ public class StopButton : MonoBehaviour
     public bool useDebugRole;
     public Role debugRole;
 
-    public Role currentRole;                                //今回の当選役
+    public Role currentRole;                                // 今回の当選役
 
-    // 戦闘側が受け取るイベント
+    //戦闘側が受け取るイベント
     public static event Action<PlayerCommandType> OnHit;
 
     int[] stopIndex = new int[3];
@@ -43,9 +42,10 @@ public class StopButton : MonoBehaviour
             }
         }
 
-        if(!ignoreBattleState &&
-            BattleStateObserver.PlayerBattleState == CharacterBattleState.ACTION ||
-            BattleStateObserver.EnemyBattleState == CharacterBattleState.ACTION)
+        //バトルの動作中は、レバーを押せない
+        if (!ignoreBattleState &&
+            (BattleStateObserver.PlayerBattleState == CharacterBattleState.ACTION ||
+             BattleStateObserver.EnemyBattleState == CharacterBattleState.ACTION))
         {
             Debug.Log("今はレバーを押せない");
             return;
@@ -58,23 +58,25 @@ public class StopButton : MonoBehaviour
             return;
         }
 
-        //当選役を決める(ボーナス後のゲームは、ブドウが確定)
-        Role forced;
+        //CZ・ATの最中なら、1ゲーム消化する(今のゲームの状態は、先に控えておく)
+        BonusMode mode = bonus.Mode;
 
-        if (bonus.TryTakeForcedRole(out forced))
+        if (mode != BonusMode.None)
         {
-            currentRole = forced;
+            bonus.ConsumeModeGame();
         }
-        else if (useDebugRole)
+
+        //当選役を決める
+        if (useDebugRole)
         {
             currentRole = debugRole;
         }
         else
         {
-            currentRole = lottery.Draw(setting);
+            currentRole = lottery.Draw(setting, mode);
         }
 
-        Debug.Log("当選役：" + currentRole);
+        Debug.Log("当選役：" + currentRole + "(" + mode + ")");
 
         bonus.OnRoleDrawn(currentRole);
 
@@ -89,13 +91,11 @@ public class StopButton : MonoBehaviour
         }
 
         waitJudge = reels[0].IsSpinning;
-
-       
     }
 
-    public void StopLeft()   { StopReel(0); }
+    public void StopLeft() { StopReel(0); }
     public void StopCenter() { StopReel(1); }
-    public void StopRight()  { StopReel(2); }
+    public void StopRight() { StopReel(2); }
 
     void StopReel(int i)
     {
@@ -147,8 +147,8 @@ public class StopButton : MonoBehaviour
 
     void Judge()
     {
-        Symbol target;
-        bool hasTarget = SlotRules.TryGetTarget(currentRole, out target);
+        Symbol[][] patterns;
+        bool hasTarget = SlotRules.TryGetPatterns(currentRole, out patterns);
         bool hit = false;
         bool bonusAligned = false;
 
@@ -165,7 +165,7 @@ public class StopButton : MonoBehaviour
 
             Debug.Log("入賞: " + a + " " + b + " " + c + "  (当選役: " + currentRole + ")");
 
-            if (hasTarget && a == target && b == target && c == target)
+            if (hasTarget && SlotRules.MatchAny(patterns, a, b, c))
             {
                 hit = true;
             }
@@ -181,6 +181,12 @@ public class StopButton : MonoBehaviour
         if (hasTarget && !hit)
         {
             Debug.Log("取りこぼし: " + currentRole);
+        }
+
+        // プレミアリプレイが揃ったら、赤・金のランプを確率で点ける
+        if (hit && currentRole == Role.PREMIUM_REPLAY)
+        {
+            bonus.OnPremiumReplay();
         }
 
         // HEAL は左リールに図柄が見えるか
@@ -228,7 +234,8 @@ public class StopButton : MonoBehaviour
     {
         Symbol[] targets =
         {
-            Symbol.Light_Attack, Symbol.Heavy_Attack, Symbol.Replay, Symbol.Heal, Symbol.Bar,Symbol.Seven,Symbol.Coin,Symbol.Big_Coin
+            Symbol.Light_Attack, Symbol.Heavy_Attack, Symbol.Replay, Symbol.Heal,
+            Symbol.Bar, Symbol.Seven, Symbol.Coin, Symbol.Big_Coin
         };
 
         for (int r = 0; r < reels.Length; r++)

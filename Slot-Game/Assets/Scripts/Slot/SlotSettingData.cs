@@ -14,6 +14,7 @@ public enum Role
     BIG_COIN,
     BONUS,
     BIG_BONUS,
+    PREMIUM_REPLAY,
 }
 
 

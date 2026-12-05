@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SlotRules
+public static class SlotRules
 {
     //見る3ライン
     public static readonly int[][] Lines =
@@ -44,7 +44,18 @@ public class SlotRules
             return true;
         }
 
-        return a == Symbol.Seven && b == Symbol.Seven && c == Symbol.Bar;
+        if (a == Symbol.Seven && b == Symbol.Seven && c == Symbol.Bar)
+        {
+            return true;
+        }
+
+        // BAR 7 BAR / BAR BAR 7 も、入賞する並び
+        if (a == Symbol.Bar && ((b == Symbol.Seven && c == Symbol.Bar) || (b == Symbol.Bar && c == Symbol.Seven)))
+        {
+            return true;
+        }
+
+        return false;
     }
 
     public static bool MatchBonus(Role bonus, Symbol a, Symbol b, Symbol c)
@@ -86,7 +97,8 @@ public class SlotRules
         {
             case Role.LIGHT_ATTACK: return PlayerCommandType.LIGHT_ATTACK;
             case Role.HEAVY_ATTACK: return PlayerCommandType.HEAVY_ATTACK;
-            case Role.REPLAY: return PlayerCommandType.ADDITIONAL_TURN;
+            case Role.REPLAY: 
+            case Role.PREMIUM_REPLAY: return PlayerCommandType.ADDITIONAL_TURN;
             case Role.HEAL: return PlayerCommandType.HEAL;
             case Role.COIN:
             case Role.BIG_COIN: return PlayerCommandType.COIN;
@@ -99,5 +111,44 @@ public class SlotRules
     public static int Mod(int a, int m)
     {
         return ((a % m) + m) % m;
+    }
+
+    // 役 → 揃える並び(左・中・右の順)。複数の並びがある役もある
+    public static bool TryGetPatterns(Role role, out Symbol[][] patterns)
+    {
+        Symbol t;
+
+        if (TryGetTarget(role, out t))
+        {
+            patterns = new Symbol[][] { new Symbol[] { t, t, t } };
+            return true;
+        }
+
+        if (role == Role.PREMIUM_REPLAY)
+        {
+            patterns = new Symbol[][]
+            {
+            new Symbol[] { Symbol.Bar, Symbol.Seven, Symbol.Bar },
+            new Symbol[] { Symbol.Bar, Symbol.Bar, Symbol.Seven }
+            };
+            return true;
+        }
+
+        patterns = null;
+        return false;
+    }
+
+    // どれかの並びに、一致するか
+    public static bool MatchAny(Symbol[][] patterns, Symbol a, Symbol b, Symbol c)
+    {
+        foreach (var p in patterns)
+        {
+            if (a == p[0] && b == p[1] && c == p[2])
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

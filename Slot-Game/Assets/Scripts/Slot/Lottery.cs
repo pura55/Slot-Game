@@ -4,29 +4,50 @@
 //内部抽選をするスクリプトです
 public class Lottery : MonoBehaviour
 {
-    [SerializeField] private SlotProbabilityDataAccessor dataAccessor;
+    [Header("確率データ")]
+    [SerializeField] private SlotProbabilityDataAccessor dataAccessor;      //通常
+    [SerializeField] private SlotProbabilityDataAccessor czDataAccessor;    //CZ
+    [SerializeField] private SlotProbabilityDataAccessor atDataAccessor;    //AT
 
     [Header("テスト用")]
     [Range(1, 6)][SerializeField] private int testSetting = 1;
+    [SerializeField] private BonusMode testMode = BonusMode.None;
+
+    //状態に合うデータを選ぶ(まだ設定されていなければ、通常のデータを使う)
+    SlotProbabilityDataAccessor GetAccessor(BonusMode mode)
+    {
+        if (mode == BonusMode.ChanceZone && czDataAccessor != null)
+        {
+            return czDataAccessor;
+        }
+
+        if (mode == BonusMode.AttackTime && atDataAccessor != null)
+        {
+            return atDataAccessor;
+        }
+
+        return dataAccessor;
+    }
+
 
     //役の確率を1つ取る
-    float GetRate(Role role, int settingNumber)
+    float GetRate(SlotProbabilityDataAccessor accessor,Role role, int settingNumber)
     {
         string key = role.ToString();
-        float p1, p2, p3, p4, p5, p6;
-        if (dataAccessor.TryGetProbability(key, out p1, out p2, out p3, out p4, out p5, out p6)) 
+        float probability_1, probability_2, probability_3,probability_4, probability_5, probability_6;
+        if (accessor.TryGetProbability(key, out probability_1, out probability_2, out probability_3, out probability_4, out probability_5, out probability_6))
         {
             switch (settingNumber)
             {
-                case 1: return p1;
-                case 2: return p2;
-                case 3: return p3;
-                case 4: return p4;
-                case 5: return p5;
-                case 6: return p6;
+                case 1: return probability_1;
+                case 2: return probability_2;
+                case 3: return probability_3;
+                case 4: return probability_4;
+                case 5: return probability_5;
+                case 6: return probability_6;
             }
 
-            return p1;
+            return probability_1;
         }
 
         Debug.LogWarning("確率データが見つかりません: " + key);
@@ -34,8 +55,10 @@ public class Lottery : MonoBehaviour
     }
 
     //全役の確率を1回だけ取る(順番は Role の並びと同じ)
-    float[] LoadRates(int settingNumber)
+    float[] LoadRates(int settingNumber,BonusMode mode)
     {
+        SlotProbabilityDataAccessor accessor = GetAccessor(mode);
+
         Role[] roles = (Role[])System.Enum.GetValues(typeof(Role));
         float[] rates = new float[roles.Length];
 
@@ -47,7 +70,7 @@ public class Lottery : MonoBehaviour
             }
             else
             {
-                rates[i] = GetRate(roles[i],settingNumber);
+                rates[i] = GetRate(accessor,roles[i],settingNumber);
             }
         }
 
@@ -79,16 +102,16 @@ public class Lottery : MonoBehaviour
     }
 
     //乱数を1回だけ引いて、当選役を決める
-    public Role Draw(int settingNumber)
+    public Role Draw(int settingNumber,BonusMode mode)
     {
-        return Pick(LoadRates(settingNumber));
+        return Pick(LoadRates(settingNumber,mode));
     }
 
     //確率テスト(Inspector右上の︙から実行)
     [ContextMenu("Test Lottery")]
     void TestLottery()
     {
-        float[] rates = LoadRates(testSetting);    //問い合わせはここで1回だけ
+        float[] rates = LoadRates(testSetting,testMode);    //問い合わせはここで1回だけ
 
         int n = 100000;
         Role[] roles = (Role[])System.Enum.GetValues(typeof(Role));
@@ -99,7 +122,7 @@ public class Lottery : MonoBehaviour
             count[(int)Pick(rates)]++;
         }
 
-        string msg = "";
+        string msg = "設定" + testSetting + " " + testMode + " ";
 
         for (int i = 0; i < roles.Length; i++)
         {
