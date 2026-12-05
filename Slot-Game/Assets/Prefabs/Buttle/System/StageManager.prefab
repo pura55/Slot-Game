@@ -55,5 +55,5 @@ MonoBehaviour:
   battleManager: {fileID: 0}
   player: {fileID: 6135197554462265708, guid: f6143f3c10eddf34f8d51d2171da57d2, type: 3}
   battleFader: {fileID: 0}
-  playerGeneratePosition: {x: -4, y: 0, z: 0}
+  playerGeneratePosition: {x: -2, y: 0, z: 0}
   nextStageInterval: 1

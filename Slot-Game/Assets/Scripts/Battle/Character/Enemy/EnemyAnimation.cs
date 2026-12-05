@@ -10,7 +10,7 @@ public class EnemyAnimation : CharacterAnimation
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        ResetAnimation();
     }
 
     // Update is called once per frame

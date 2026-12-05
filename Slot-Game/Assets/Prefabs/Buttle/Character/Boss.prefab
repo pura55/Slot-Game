@@ -629,7 +629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   movementSpeed: 2
-  movementDistance: 4
+  movementDistance: 7
 --- !u!114 &-1568373045482908422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -643,6 +643,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
   spriteRenderer: {fileID: 8773716748637015715}
+  secondPerSprite: 0.5
+  motionInventory: {fileID: 0}
+  hasAnimationDead: 0
 --- !u!114 &-1120774790248341698
 MonoBehaviour:
   m_ObjectHideFlags: 0
