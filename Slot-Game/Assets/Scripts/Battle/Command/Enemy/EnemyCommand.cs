@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// プレイヤーのコマンド
 /// </summary>
-[CreateAssetMenu(menuName = "EnemyCommand_Create")]
+[CreateAssetMenu(menuName = "Command/EnemyCommand_Create")]
 public class EnemyCommand : ScriptableObject, ICommandable
 {
     #region Config

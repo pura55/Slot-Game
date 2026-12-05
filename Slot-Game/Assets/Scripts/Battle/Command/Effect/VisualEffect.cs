@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// バーチャルエフェクトを発生させるコマンド
 /// </summary>
-[CreateAssetMenu(menuName = "Command_VisualEffect_Create")]
+[CreateAssetMenu(menuName = "Command/Effect/VisualEffect_Create")]
 public class VisualEffect : CommandEffect
 {
     [SerializeField] private GameObject generateVisualEffect; // エフェクト

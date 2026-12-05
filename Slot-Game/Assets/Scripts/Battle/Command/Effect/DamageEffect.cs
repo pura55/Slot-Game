@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// ダメージを与えるコマンド効果
 /// </summary>
-[CreateAssetMenu(menuName = "Command_DamageEffect_Create")]
+[CreateAssetMenu(menuName = "Command/Effect/DamageEffect_Create")]
 public class DamageEffect : CommandEffect
 {
     #region Config
