@@ -120,8 +120,7 @@ public class StopButton : MonoBehaviour
         decided[i] = true;
         stopIndex[i] = best;
         reels[i].RequestStop(best);
-
-        
+        coinManager.ApplyBet();
     }
 
     void Update()
