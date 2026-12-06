@@ -67,9 +67,10 @@ public abstract class CharacterAnimation : MonoBehaviour
         spriteIndex++;
         if (currentClip.Length <= spriteIndex)
         {
-            spriteIndex = 0;
+
             if(currentClip == motionInventory.GetClip(MotionClipName.ATTACK))
             {
+                Debug.Log("攻撃からIDLEに戻ります");
                 ChangeClip(MotionClipName.IDLE);
             }
 
@@ -81,13 +82,24 @@ public abstract class CharacterAnimation : MonoBehaviour
                     spriteIndex = currentClip.Length - 1;
                 }
             }
+
+            spriteIndex = 0;
         }
 
         return currentClip[spriteIndex];
     }
 
+    /// @モーションクリップを変更します 
     public void ChangeClip(MotionClipName motionClipName)
     {
+        if(currentClip == motionInventory.GetClip(MotionClipName.ATTACK) && spriteIndex < currentClip.Length - 1)
+        {
+            return;
+        }
+
+        spriteTimer = 0f;
+        spriteIndex = 0;
+
         currentClip = motionInventory.GetClip(motionClipName);
     }
 

@@ -159,7 +159,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   movementSpeed: 2
-  movementDistance: 7
+  movementDistance: 3
 --- !u!114 &-1568373045482908422
 MonoBehaviour:
   m_ObjectHideFlags: 0

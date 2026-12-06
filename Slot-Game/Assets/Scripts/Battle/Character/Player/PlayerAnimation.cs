@@ -19,6 +19,17 @@ public class PlayerAnimation : CharacterAnimation
     private bool isSpawn = false; // スポーンのフラグ
     #endregion
 
+
+    private void OnEnable()
+    {
+        PlayerCommander.OnAttack += ChangeAttack;
+    }
+
+    private void OnDisable()
+    {
+        PlayerCommander.OnAttack -= ChangeAttack;
+    }
+
     void Start()
     {
         ResetAnimation();
@@ -57,5 +68,11 @@ public class PlayerAnimation : CharacterAnimation
             isSpawn = false;
         }
         spriteRenderer.color = alpha;
+    }
+
+    /// @brief 攻撃モーションに移行します
+    private void ChangeAttack()
+    {
+        ChangeClip(MotionClipName.ATTACK);
     }
 }

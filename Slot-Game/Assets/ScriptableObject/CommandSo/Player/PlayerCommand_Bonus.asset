@@ -18,3 +18,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c77f8cf16fa01454e9cb5778fd39cd0a, type: 2}
   - {fileID: 11400000, guid: e8c743bf3a1769443ba5c73ada5acc93, type: 2}
   - {fileID: 11400000, guid: a54b81b00a1c6534584780f63fdfe542, type: 2}
+  commandDelay: 0.3

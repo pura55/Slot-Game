@@ -538,7 +538,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimation
   spriteRenderer: {fileID: 5825582925982351688}
-  secondPerSprite: 0.2
+  secondPerSprite: 0.15
   motionInventory: {fileID: 11400000, guid: 20e889333c4331d4dac06718f552b727, type: 2}
   hasAnimationDead: 1
   spawnColor: {r: 1, g: 1, b: 1, a: 0}

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,6 +16,10 @@ public class PlayerCommander : MonoBehaviour
 
     [Header("PlayerComponents")]
     [SerializeField] private PlayerManager playerManager; // プレイヤー管理者
+    #endregion
+
+    #region State
+    public static event Action OnAttack; // 攻撃イベント
     #endregion
 
     private void Update()
@@ -42,6 +47,17 @@ public class PlayerCommander : MonoBehaviour
         BattleStateObserver.PlayerBattleState = CharacterBattleState.ACTION;
 
         playerManager.ExecuteAction();
+
+        // コマンドに攻撃効果が含まれる場合はイベントを呼び出します
+        if(type == PlayerCommandType.LIGHT_ATTACK ||
+           type == PlayerCommandType.HEAVY_ATTACK ||
+           type == PlayerCommandType.ADDITIONAL_TURN ||
+           type == PlayerCommandType.BONUS
+          )
+        {
+            OnAttack?.Invoke();
+        }
+
 
         // 指令されたコマンドが存在する場合実行します
         foreach (PlayerCommand command in playerCommands)
