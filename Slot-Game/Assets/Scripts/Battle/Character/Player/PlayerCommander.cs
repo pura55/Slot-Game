@@ -19,7 +19,7 @@ public class PlayerCommander : MonoBehaviour
     #endregion
 
     #region State
-    public static event Action OnAttack; // 攻撃イベント
+    public event Action OnAttack; // 攻撃イベント
     #endregion
 
     private void Update()

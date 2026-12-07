@@ -154,4 +154,10 @@ public abstract class CharacterAnimation : MonoBehaviour
         // ループ処理を起動
         UpdateSpriteLoopAsync(token).Forget();
     }
+
+    /// @brief 攻撃モーションに移行します
+    protected void ChangeAttack()
+    {
+        ChangeClip(MotionClipName.ATTACK);
+    }
 }

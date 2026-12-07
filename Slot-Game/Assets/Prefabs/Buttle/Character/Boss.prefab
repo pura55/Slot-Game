@@ -616,6 +616,7 @@ MonoBehaviour:
   enemyCommands:
   - {fileID: 11400000, guid: d8900f4d249aa0844bebb00128bd88b6, type: 2}
   enemyAI: {fileID: 465761687370443322}
+  enemyStatus: {fileID: -1120774790248341698}
 --- !u!114 &-8875998228819192640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -646,6 +647,7 @@ MonoBehaviour:
   secondPerSprite: 0.5
   motionInventory: {fileID: 0}
   hasAnimationDead: 0
+  enemyCommander: {fileID: 2386428596268596660}
 --- !u!114 &-1120774790248341698
 MonoBehaviour:
   m_ObjectHideFlags: 0

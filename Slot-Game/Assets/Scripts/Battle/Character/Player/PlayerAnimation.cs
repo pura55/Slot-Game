@@ -10,6 +10,7 @@ public class PlayerAnimation : CharacterAnimation
 {
     #region Config
     [SerializeField] private Color spawnColor = new Color(1f,1f, 1f, 0f); // スポーン時の色
+    [SerializeField] private PlayerCommander playerCommander; // コマンダー
     #endregion
 
     #region State
@@ -22,12 +23,12 @@ public class PlayerAnimation : CharacterAnimation
 
     private void OnEnable()
     {
-        PlayerCommander.OnAttack += ChangeAttack;
+        playerCommander.OnAttack += ChangeAttack;
     }
 
     private void OnDisable()
     {
-        PlayerCommander.OnAttack -= ChangeAttack;
+        playerCommander.OnAttack -= ChangeAttack;
     }
 
     void Start()
@@ -68,11 +69,5 @@ public class PlayerAnimation : CharacterAnimation
             isSpawn = false;
         }
         spriteRenderer.color = alpha;
-    }
-
-    /// @brief 攻撃モーションに移行します
-    private void ChangeAttack()
-    {
-        ChangeClip(MotionClipName.ATTACK);
     }
 }

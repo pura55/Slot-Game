@@ -23,6 +23,9 @@ public class EnemyStatus : MonoBehaviour
     // åoå±íl
     public int EnemyExp { get { return experiencePoints; } }
     private int experiencePoints = 60;
+
+    public int EnemyAtk { get { return attackPoints; } }
+    private int attackPoints = 10;
     #endregion
 
     private void Awake()

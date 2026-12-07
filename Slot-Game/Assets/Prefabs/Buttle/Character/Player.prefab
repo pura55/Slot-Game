@@ -542,6 +542,7 @@ MonoBehaviour:
   motionInventory: {fileID: 11400000, guid: 20e889333c4331d4dac06718f552b727, type: 2}
   hasAnimationDead: 1
   spawnColor: {r: 1, g: 1, b: 1, a: 0}
+  playerCommander: {fileID: -4604180101053347148}
 --- !u!114 &-4604180101053347148
 MonoBehaviour:
   m_ObjectHideFlags: 0

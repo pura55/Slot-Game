@@ -1,22 +1,35 @@
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 /// <summary>
-/// プレイヤーのコマンド
+/// 敵のコマンド
 /// </summary>
 [CreateAssetMenu(menuName = "Command/EnemyCommand_Create")]
-public class EnemyCommand : ScriptableObject, ICommandable
+public class EnemyCommand : CommandBase
 {
     #region Config
     public EnemyCommandType enemyCommandType; // 行動の種類
-    public string commandDescription = string.Empty; // コマンドの説明
-
-    public List<CommandEffect> commandEffects; // コマンドの効果
     #endregion
 
     /// @brief コマンドを実行します
-    public void Execute(GameObject user, List<GameObject> target)
+    public override void Execute(GameObject user, List<GameObject> target)
     {
+        // ターゲットの参照先が存在しない場合処理を抜けます
+        if (target.Count < 1)
+        {
+            Debug.Log("コマンド実行対象が存在しません");
+            return;
+        }
+
+        CommandDelayAsync(user, target, Application.exitCancellationToken);
+    }
+
+    /// @brief コマンド発生の遅延を待機します
+    protected override async void CommandDelayAsync(GameObject user, List<GameObject> target, CancellationToken token)
+    {
+        await Awaitable.WaitForSecondsAsync(commandDelay, token);
+
         // このコマンドに付属している効果を反映します
         foreach (CommandEffect effect in commandEffects)
         {

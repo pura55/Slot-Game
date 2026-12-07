@@ -146,6 +146,7 @@ MonoBehaviour:
   enemyCommands:
   - {fileID: 11400000, guid: d8900f4d249aa0844bebb00128bd88b6, type: 2}
   enemyAI: {fileID: 465761687370443322}
+  enemyStatus: {fileID: 5893388329172935696}
 --- !u!114 &-8875998228819192640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -173,9 +174,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
   spriteRenderer: {fileID: 8773716748637015715}
-  secondPerSprite: 0.2
+  secondPerSprite: 0.1
   motionInventory: {fileID: 11400000, guid: 902923617167cc948b25869c0ddf0c64, type: 2}
   hasAnimationDead: 0
+  enemyCommander: {fileID: 2386428596268596660}
 --- !u!114 &5893388329172935696
 MonoBehaviour:
   m_ObjectHideFlags: 0
