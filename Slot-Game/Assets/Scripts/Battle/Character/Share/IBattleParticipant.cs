@@ -5,7 +5,18 @@ using UnityEngine;
 /// </summary>
 public interface IBattleParticipant
 {
+    IBattleable Battleable { get; } // バトル
+
     IDamageable Damageable { get; } // ダメージ
-    IBattleable Battleable { get; }
-    Vector3 Position {  get; }
+
+    Vector3 Position {  get; } // 座標
+
+    /// @brief 準備を行います
+    void Ready();
+
+    /// @brief バトルを開始します
+    void StartBattle();
+
+    /// @brief バトルから離脱します
+    void LeaveBattle();
 }

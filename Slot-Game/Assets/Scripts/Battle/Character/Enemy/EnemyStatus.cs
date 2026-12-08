@@ -5,8 +5,12 @@ using UnityEngine;
 /// 
 /// 敵のステータスを保持します
 /// </summary>
-public class EnemyStatus : MonoBehaviour
+public class EnemyStatus : MonoBehaviour ,IBattleParticipant
 {
+    // ==========================================
+    // 基本ステータス
+    // ==========================================
+
     #region Config
     [Header("ID")]
     [SerializeField] private int enemyId = 1; // ID
@@ -28,11 +32,53 @@ public class EnemyStatus : MonoBehaviour
     private int attackPoints = 10;
     #endregion
 
+    #region Method
+
     private void Awake()
     {
-        if(dataAccessor.TryGetEnemy(enemyId, out enemyHp,out experiencePoints))
+        if (dataAccessor.TryGetEnemy(enemyId, out enemyHp, out experiencePoints))
         {
             Debug.Log("敵データの取得成功");
         }
     }
+
+    #endregion
+
+    // ==========================================
+    // バトル用ステータス
+    // ==========================================
+
+    #region Config
+    [SerializeField] private SimpleEnemyAI simpleEnemyAI; // 敵AI
+    [SerializeField] private EnemyHealth enemyHealth; // 敵の体力
+    #endregion
+
+    #region State
+
+    public IBattleable Battleable { get { return simpleEnemyAI; } } // バトル
+
+    public IDamageable Damageable { get { return enemyHealth; } } // ダメージ
+
+    public Vector3 Position { get { return transform.position; } } // 座標
+    #endregion
+
+    #region Method
+    /// @brief 準備を行います
+    public void Ready()
+    {
+
+    }
+
+    /// @brief バトルを開始します
+    public void StartBattle()
+    {
+        simpleEnemyAI.SetState(CharacterStateInput.BATTLE);
+    }
+
+    /// @brief バトルから離脱します
+    public void LeaveBattle()
+    {
+
+    }
+    #endregion
 }

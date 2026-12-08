@@ -883,6 +883,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 49f2337632a3fa945a58483994894550, type: 2}
   - {fileID: 11400000, guid: eb6ef6ca03446c24a8c9066823125b6f, type: 2}
   - {fileID: 11400000, guid: 83aaf7bdb09d0044a944b38b4e9561fa, type: 2}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
+  participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
 --- !u!4 &1900320786
 Transform:
   m_ObjectHideFlags: 0

@@ -5,11 +5,16 @@ using UnityEngine;
 /// 
 /// 敵のステータスを保持します
 /// </summary>
-public class PlayerStatus : MonoBehaviour
+public class PlayerStatus : MonoBehaviour ,IBattleParticipant
 {
+    // ==========================================
+    // 基本ステータス
+    // ==========================================
+
     #region Config
-    [Header("PlayerComponents")]
+    [Header("Components")]
     [SerializeField] private Player_DataAccessor dataAccessor; // データアクセサー
+    [SerializeField] private PlayerManager playerManager; // プレイヤーマネージャー
     [SerializeField] private PlayerHealth playerHealth; // プレイヤーヘルス
 
     [Header("DamageCommandEffect")]
@@ -25,6 +30,8 @@ public class PlayerStatus : MonoBehaviour
     private int heavyAttackDamage = 50; // ダメージ量（強）
     private int lightAttackDamage = 15; // ダメージ量（弱）
     #endregion
+
+    #region Method
 
     private void OnEnable()
     {
@@ -61,4 +68,39 @@ public class PlayerStatus : MonoBehaviour
         heavyDamage.DamageAmount = heavyAttackDamage;
         lightDamage.DamageAmount = lightAttackDamage;
     }
+    #endregion
+
+
+    // ==========================================
+    // バトル用ステータス
+    // ==========================================
+
+    #region State
+
+    public IBattleable Battleable { get { return playerManager; } } // バトル
+
+    public IDamageable Damageable { get { return playerHealth; } } // ダメージ
+
+    public Vector3 Position { get { return transform.position; } } // 座標
+    #endregion
+
+    #region Method
+    /// @brief 準備を行います
+    public void Ready()
+    {
+        playerManager.SetState(CharacterStateInput.READY);
+    }
+
+    /// @brief バトルを開始します
+    public void StartBattle()
+    {
+        playerManager.SetState(CharacterStateInput.BATTLE);
+    }
+
+    /// @brief バトルから離脱します
+    public void LeaveBattle()
+    {
+        playerManager.SetState(CharacterStateInput.LEAVE);
+    }
+    #endregion
 }

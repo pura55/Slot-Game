@@ -13,6 +13,9 @@ public class NewBattleManager : MonoBehaviour
 
     [Header("Event")]
     [SerializeField] private BattleEvent battleEvent; // バトルイベント
+
+    [Header("ParticipantManager")]
+    [SerializeField] private BattleParticipantManager participantManager; // 参加者管理マネジャー
     #endregion
 
     private void OnEnable()
@@ -27,29 +30,46 @@ public class NewBattleManager : MonoBehaviour
 
     private void Start()
     {
-
+        IdleBattle();
     }
 
+    /// @brief バトルの待機をします
+    private void IdleBattle()
+    {
+        battleStateMachine.ChangeState(NextState(BattleState.IDLE));
+    }
+
+    /// @brief バトルをスタートします
 　　private void StartBattle()
     {
+        if(battleStateMachine.CurrentState.State != BattleState.IDLE)
+        {
+            return;
+        }
+
         battleStateMachine.ChangeState(NextState(BattleState.START));
     }
 
+    /// @brief プレイヤーのターンを開始します
     private void ActPlayer()
     {
         battleStateMachine.ChangeState(NextState(BattleState.PLAYER_ACTION));
     }
 
+    /// @brief 敵のターンを開始します
     private void ActEnemy()
     {
         battleStateMachine.ChangeState(NextState(BattleState.ENEMY_ACTION));
     }
 
+    /// @brief ターンを終了します
     private void TurnEnd()
     {
         battleStateMachine.ChangeState(NextState(BattleState.TURN_END));
     }
 
+    /// @brief 保有する次のバトル状態を返します
+    /// @param nextState 次の状態
     private BattleStateBase NextState(BattleState nextState)
     {
         for(int i = 0; i < battleStates.Count; i++)

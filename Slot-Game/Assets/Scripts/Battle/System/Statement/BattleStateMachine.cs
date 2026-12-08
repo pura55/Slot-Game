@@ -7,6 +7,7 @@ using UnityEngine;
 /// </summary>
 public class BattleStateMachine : MonoBehaviour
 {
+    public BattleStateBase CurrentState { get { return currentState; } }
     private BattleStateBase currentState;
 
     /// @brief ステートの変更を行います
