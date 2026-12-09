@@ -21,11 +21,19 @@ public class NewBattleManager : MonoBehaviour
     private void OnEnable()
     {
         battleEvent.OnBattleStart += StartBattle;
+        battleEvent.OnPlayerAction += ActPlayer;
+        battleEvent.OnEnemyAction += ActEnemy;
+        battleEvent.OnTurnEnd += TurnEnd;
+        battleEvent.OnBattleEnd += FinishBattle;
     }
 
     private void OnDisable()
     {
         battleEvent.OnBattleStart -= StartBattle;
+        battleEvent.OnPlayerAction -= ActPlayer;
+        battleEvent.OnEnemyAction -= ActEnemy;
+        battleEvent.OnTurnEnd -= TurnEnd;
+        battleEvent.OnBattleEnd -= FinishBattle;
     }
 
     private void Start()
@@ -53,19 +61,49 @@ public class NewBattleManager : MonoBehaviour
     /// @brief プレイヤーのターンを開始します
     private void ActPlayer()
     {
+        if (battleStateMachine.CurrentState.State != BattleState.START ||
+            battleStateMachine.CurrentState.State != BattleState.TURN_END
+            )
+        {
+            return;
+        }
+
         battleStateMachine.ChangeState(NextState(BattleState.PLAYER_ACTION));
     }
 
     /// @brief 敵のターンを開始します
     private void ActEnemy()
     {
+        if (battleStateMachine.CurrentState.State != BattleState.PLAYER_ACTION)
+        {
+            return;
+        }
+
         battleStateMachine.ChangeState(NextState(BattleState.ENEMY_ACTION));
     }
 
     /// @brief ターンを終了します
     private void TurnEnd()
     {
+        if (battleStateMachine.CurrentState.State != BattleState.PLAYER_ACTION ||
+            battleStateMachine.CurrentState.State != BattleState.ENEMY_ACTION
+            )
+        {
+            return;
+        }
+
         battleStateMachine.ChangeState(NextState(BattleState.TURN_END));
+    }
+
+    /// @brief バトルを終了します
+    private void FinishBattle()
+    {
+        if (battleStateMachine.CurrentState.State != BattleState.TURN_END)
+        {
+            return;
+        }
+
+        battleStateMachine.ChangeState(NextState(BattleState.FINISHING));
     }
 
     /// @brief 保有する次のバトル状態を返します
