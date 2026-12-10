@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Walk_Player
   m_EditorClassIdentifier: Assembly-CSharp::MotionClip
   clip:
-  - {fileID: -9082855336817334155, guid: dc0f9050116076f4eb819116376f1975, type: 3}
-  - {fileID: -8403229366793955064, guid: dc0f9050116076f4eb819116376f1975, type: 3}
-  - {fileID: 2257341210366987696, guid: dc0f9050116076f4eb819116376f1975, type: 3}
-  - {fileID: -1155231920144827847, guid: dc0f9050116076f4eb819116376f1975, type: 3}
+  - {fileID: 4287836069267579821, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: 636515624737961492, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: -5669283932632373330, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: -6372862417238439029, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: -484220533632823457, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: -3867643261103793903, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: 3330807835632528307, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}
+  - {fileID: 8521516504180841580, guid: 0e8383e81bce5d74abb41bf4a59e56af, type: 3}

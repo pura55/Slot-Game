@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ba3c723b441944aa58ece787385cd4, type: 3}
+  m_Name: BlueSlimeMotion Inventory
+  m_EditorClassIdentifier: Assembly-CSharp::MotionInventory
+  idleClip: {fileID: 11400000, guid: b75f4991444b2034bb51e248ffedf12f, type: 2}
+  walkClip: {fileID: 11400000, guid: 0364447b7171ca740aa1e8d1d5040a7a, type: 2}
+  attackClip: {fileID: 11400000, guid: dc9eb7e2a63168a4bb4eab5653bee04f, type: 2}
+  deadClip: {fileID: 11400000, guid: b75f4991444b2034bb51e248ffedf12f, type: 2}
