@@ -1,0 +1,43 @@
+using UnityEngine;
+
+/// <summary>
+/// class explanation
+/// </summary>
+public class #SCRIPTNAME# : MonoBehaviour
+{
+    // setting values: (ex)[SerializeField]
+    #region Config
+    #endregion
+
+    // member values
+    #region State
+    #endregion
+
+    // (ex) get,set
+    #region Properties
+    #endregion
+
+    // default method
+    #region Unity Lifecycle
+    private void Awake()
+    {
+        
+    }
+
+    private void Start()
+    {
+        
+    }
+
+    private void Update()
+    {
+        
+    }
+    #endregion
+
+    #region Public Methods
+    #endregion
+
+    #region Private Methods
+    #endregion
+}
