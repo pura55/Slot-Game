@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Blue_Skeleton_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -8022553574976725704, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: 7251317357181689420, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: -8273344646758851184, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: -7535046272574060109, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: 1569382808279563928, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: -4435793228687685099, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: 622466058509955405, guid: 16549bde3e1698c469267615dc89ab03, type: 3}
+  - {fileID: -4971653647113680901, guid: 16549bde3e1698c469267615dc89ab03, type: 3}

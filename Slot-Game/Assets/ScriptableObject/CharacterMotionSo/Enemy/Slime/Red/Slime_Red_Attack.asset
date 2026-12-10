@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Slime_Red_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -6190520835743001313, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: -5927674161896573683, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: 7930680232812760808, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: -5065914047271416926, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: 8063503518741729727, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: -3073574609084878765, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: -2359900400681825775, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}
+  - {fileID: 3444741668300630440, guid: 9f35c763b5f89c94ba49dadfd1d65f17, type: 3}

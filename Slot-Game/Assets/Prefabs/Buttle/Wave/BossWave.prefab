@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
   waveEnemies:
-  - {fileID: 8723584746571827974, guid: 95cd703f0892b424bb3e4f6433daecd9, type: 3}
-  enemyGeneratePosition: {x: 4, y: 0, z: 0}
+  - {fileID: 8723584746571827974, guid: 209ee0aa19777974c9fcb46412fb35ad, type: 3}
+  enemyGeneratePosition: {x: 4, y: 0.9, z: 0}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
 --- !u!61 &4976833620750599623
 BoxCollider2D:

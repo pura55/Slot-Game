@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Green_Skeleton_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -6940689532102010820, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: -8203645583375821287, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: 6809335791289146654, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: -8018512060889957663, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: -367457162266107349, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: 9098890545933079203, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: 2788688309828880256, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}
+  - {fileID: -3798182315388760087, guid: f779ce7ac95c6dc44b2bf0d915ea053d, type: 3}

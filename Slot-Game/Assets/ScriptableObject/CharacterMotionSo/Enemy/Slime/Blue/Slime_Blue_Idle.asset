@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Slime_Blue_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -3427323075071458651, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: -8391656759133230469, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: -5969688336461546100, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: -6258838791772845575, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: -1881078398560760946, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: 9009518502436841786, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: -5206974180155413390, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}
+  - {fileID: 5578140809022797679, guid: b0c5ce74f679b964eac574d1768b19c6, type: 3}

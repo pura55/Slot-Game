@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Golem_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -2612486491498136952, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: 8648007207456655745, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: 8519066737550959719, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: -6785892491471758398, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: 4325551980774371081, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: 3846621840031122601, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: -2156362469260528157, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}
+  - {fileID: -5519281174867008165, guid: 3a9472d1ee814ad4b949fb9a9f7239db, type: 3}

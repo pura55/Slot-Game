@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: Idle_Player
   m_EditorClassIdentifier: Assembly-CSharp::MotionClip
   clip:
-  - {fileID: 6173511782655268357, guid: ea11ac50baa90fa4fabb82517a5ec84d, type: 3}
-  - {fileID: 1008647579119711912, guid: ea11ac50baa90fa4fabb82517a5ec84d, type: 3}
-  - {fileID: 5596287049007749599, guid: ea11ac50baa90fa4fabb82517a5ec84d, type: 3}
-  - {fileID: -415119002472368771, guid: ea11ac50baa90fa4fabb82517a5ec84d, type: 3}
+  - {fileID: -2373519088323289776, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: 3984865761137202466, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: -4009713431525891171, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: 2246337009395792881, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: 471125878736206173, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: -5371806534871330755, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: 2097278572961332294, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}
+  - {fileID: 1373057615959408357, guid: 7fbe6858a3db53a419b242fd953680f7, type: 3}

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -30,6 +31,8 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
 
     public event Action<IBattleable> OnDead; // 死亡イベント
     public event Action<IBattleable> OnAct; // 行動時のイベント
+    public event Action OnMove; // 移動のイベント
+    public event Action OnStop; // 移動停止イベント
 
     private EnemyState enemyState = EnemyState.SPAWN; // 敵の状態
 
@@ -67,8 +70,10 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         {
             case EnemyState.MOVE:
                 enemyMovement.OperateMovement();
+                OnMove?.Invoke();
                 break;
             case EnemyState.BATTLE:
+                OnStop.Invoke();
                 currentWaitTurn = waitingTurn;
                 leftTurnManager.OnText();
                 leftTurnManager.ChangeLeftTurn(currentWaitTurn);

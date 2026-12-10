@@ -45,3 +45,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleManager
   damageTextManager: {fileID: 0}
+  DeadText: {fileID: 0}
+  stageManager: {fileID: 0}
+  battleFader: {fileID: 0}
+  reloadTime: 1
+  fadeInTime: 1
+  battleStartTime: 1.5

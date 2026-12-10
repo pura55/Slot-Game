@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Slime_Red_Walk
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 3380068700128344047, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: 997299672279588222, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: 3745221826982089381, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: -6064213250732830243, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: 78995323212641321, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: 5236936253827041885, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: 3477985378007975632, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}
+  - {fileID: -5545163484225178730, guid: 273057bea51b49244a7339774bfbbc8c, type: 3}

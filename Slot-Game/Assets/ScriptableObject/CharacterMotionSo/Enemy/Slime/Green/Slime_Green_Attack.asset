@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Slime_Green_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 9088024123651811802, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: 4088264722763580003, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: -4424087147054635566, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: -2969146691186457638, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: 2784890385736403123, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: 7255474263181110594, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: 2814568068168944538, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}
+  - {fileID: -1661518565438235970, guid: 8b641be1b9ef4c34da57433f1edd9e99, type: 3}

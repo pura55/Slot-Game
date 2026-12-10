@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Slime_Blue_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 6556267105783385711, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: -7788471503296044343, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: 4911542253906263028, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: -6580126985126135802, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: -3968021177597044412, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: 6446981476852523638, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: 6509211718472920829, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}
+  - {fileID: -8096531522878534489, guid: 9b57b1b9ae376164ea9488b0f2e4d827, type: 3}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Blue_Skeleton_Walk
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -4463949117707873653, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: 5122833163661688226, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: -8822102074250794713, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: -1144884969330515795, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: 3699626011106158648, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: -8763923689794615352, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: -1429403840364067130, guid: 329d63f267aed214c904ddac8708fc91, type: 3}
+  - {fileID: -4826385713454200424, guid: 329d63f267aed214c904ddac8708fc91, type: 3}

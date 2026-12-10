@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Blue_Attack_Bat
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 8456452323609559212, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: 3418824195908257830, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: -2189146457900647300, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: -2122068543543087053, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: -7224761758805076039, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: 4902370717750442062, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: -5397321835147170067, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  - {fileID: -7232817214796475551, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}

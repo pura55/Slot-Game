@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Red_Bat_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 7651490844098966749, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: 8249005367679500004, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: 2046566380476610106, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: -7909517876440193560, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: -1896724461804797539, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: 4833510365082073858, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: 8491745800646169571, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}
+  - {fileID: 3703692258068838385, guid: 6109c1f596aee5448bcc556ccfa59b73, type: 3}

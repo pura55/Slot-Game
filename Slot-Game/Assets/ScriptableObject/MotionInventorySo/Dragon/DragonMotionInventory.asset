@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00ba3c723b441944aa58ece787385cd4, type: 3}
+  m_Name: DragonMotionInventory
+  m_EditorClassIdentifier: Assembly-CSharp::MotionInventory
+  idleClip: {fileID: 11400000, guid: 264f63eac9a08314781e9ba65e5b2639, type: 2}
+  walkClip: {fileID: 11400000, guid: 264f63eac9a08314781e9ba65e5b2639, type: 2}
+  attackClip: {fileID: 11400000, guid: 4da7d1cec0573e14a8071306c07e9f1b, type: 2}
+  deadClip: {fileID: 11400000, guid: 7f8b74d4e2936c24292e82f6272dbeb9, type: 2}
