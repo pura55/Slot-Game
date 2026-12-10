@@ -75,6 +75,11 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
     // バトル用ステータス
     // ==========================================
 
+    #region Config
+    [SerializeField] private BattleParticipantManager battleParticipantManager; // バトル登録管理者
+    [SerializeField] private BattleEvent battleEvent;
+    #endregion
+
     #region State
 
     public IBattleable Battleable { get { return playerManager; } } // バトル
@@ -85,6 +90,19 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
     #endregion
 
     #region Method
+
+    /// @brief バトルへ登録します
+    public void RegisterForBattle()
+    {
+        battleParticipantManager.RegisterPlayer(this);
+    }
+
+    /// @brief バトルから登録を解除します
+    public void UnregisterForBattle()
+    {
+        battleParticipantManager.UnregisterPlayer(this);
+    }
+
     /// @brief 準備を行います
     public void Ready()
     {

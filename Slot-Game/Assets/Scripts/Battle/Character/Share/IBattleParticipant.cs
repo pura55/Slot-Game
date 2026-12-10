@@ -11,6 +11,12 @@ public interface IBattleParticipant
 
     Vector3 Position {  get; } // 座標
 
+    /// @brief バトルへ登録します
+    void RegisterForBattle();
+
+    /// @brief バトルから登録を解除します
+    void UnregisterForBattle();
+
     /// @brief 準備を行います
     void Ready();
 

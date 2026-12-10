@@ -16,6 +16,8 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     [SerializeField] private int enemyId = 1; // ID
 
     [Header("Components")]
+    [SerializeField] private SimpleEnemyAI simpleEnemyAI; // “GAI
+    [SerializeField] private EnemyHealth enemyHealth; // “G‚Ì‘Ì—Í
     [SerializeField] private Enemy_DataAccessor dataAccessor; // ƒf[ƒ^ƒAƒNƒZƒT[
     #endregion
 
@@ -49,8 +51,7 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     // ==========================================
 
     #region Config
-    [SerializeField] private SimpleEnemyAI simpleEnemyAI; // “GAI
-    [SerializeField] private EnemyHealth enemyHealth; // “G‚Ì‘Ì—Í
+    [SerializeField] private BattleParticipantManager battleParticipantManager; // ƒoƒgƒ‹“o˜^ŠÇ—Ò
     #endregion
 
     #region State
@@ -63,6 +64,19 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     #endregion
 
     #region Method
+
+    /// @brief ƒoƒgƒ‹‚Ö“o˜^‚µ‚Ü‚·
+    public void RegisterForBattle()
+    {
+        battleParticipantManager.RegisterEnemy(this);
+    }
+
+    /// @brief ƒoƒgƒ‹‚©‚ç“o˜^‚ğ‰ğœ‚µ‚Ü‚·
+    public void UnregisterForBattle()
+    {
+        battleParticipantManager.UnregisterEnemy(this);
+    }
+
     /// @brief €”õ‚ğs‚¢‚Ü‚·
     public void Ready()
     {
