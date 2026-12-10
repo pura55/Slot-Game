@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Dragon_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 6445637565672801950, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: 1384975661111430681, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: 6315544201221495663, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: 2729760469343114672, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: -6265312963582550363, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: -8084288135224698350, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: -306604848075686441, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  - {fileID: -4507883521510819223, guid: 1e8bce96c324b154285374a0b0105103, type: 3}

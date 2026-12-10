@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Blue_Skeleton_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -8182795418308368913, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: 6871142733426598502, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: 2704010384797998592, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: 2550204634337465371, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: 3269560658468847695, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: -5866243987334581059, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: -2845100786864415512, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}
+  - {fileID: -7145823156798275429, guid: 1934d18f21e8e894194f54108c8cdf4f, type: 3}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Wolf_Walk
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -7827298907825266642, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: -5137967720249223054, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: -1193757930974766651, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: -6195960637922590789, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: -528418700078470949, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: -7255080860491812353, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: 7314409706877402894, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}
+  - {fileID: 1434452807865164785, guid: daaa505ba1f91644fb5025c4e34641e8, type: 3}

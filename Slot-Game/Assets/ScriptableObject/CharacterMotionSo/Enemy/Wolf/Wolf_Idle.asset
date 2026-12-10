@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Wolf_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -5306903981286789375, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: 559842072624022942, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: 7425222214799983930, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: -7476516563216320673, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: -6517175068404362989, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: 6358219397788620962, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: 7212341461817095355, guid: d706a68fc78ca734fa654eb31386967b, type: 3}
+  - {fileID: 1494689345292829430, guid: d706a68fc78ca734fa654eb31386967b, type: 3}

@@ -70,7 +70,6 @@ public abstract class CharacterAnimation : MonoBehaviour
 
             if(currentClip == motionInventory.GetClip(MotionClipName.ATTACK))
             {
-                Debug.Log("攻撃からIDLEに戻ります");
                 ChangeClip(MotionClipName.IDLE);
             }
 
@@ -155,9 +154,21 @@ public abstract class CharacterAnimation : MonoBehaviour
         UpdateSpriteLoopAsync(token).Forget();
     }
 
+    /// @brief 待機モーションに遷移します
+    protected void ChangeIdle()
+    {
+        ChangeClip(MotionClipName.IDLE);
+    }
+
     /// @brief 攻撃モーションに移行します
     protected void ChangeAttack()
     {
         ChangeClip(MotionClipName.ATTACK);
+    }
+
+    /// @brief 移動モーションに遷移します
+    protected void ChangeMove()
+    {
+        ChangeClip(MotionClipName.MOVE);
     }
 }

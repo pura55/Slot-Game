@@ -291,6 +291,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelUpUI
       objectReference: {fileID: 0}
+    - target: {fileID: 1074031129758597933, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1074031129758597933, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2436482381609751439, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2436482381609751439, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2.3
+      objectReference: {fileID: 0}
     - target: {fileID: 6248130130828438789, guid: dd75f512c6c84a1488727182869cd224, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -370,6 +386,34 @@ PrefabInstance:
     - target: {fileID: 6248130130828438789, guid: dd75f512c6c84a1488727182869cd224, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6686711634825005722, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6979510529684829664, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_text
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6979510529684829664, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_fontSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6979510529684829664, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7050175317494065875, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9143231980168865943, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_fontSize
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9143231980168865943, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

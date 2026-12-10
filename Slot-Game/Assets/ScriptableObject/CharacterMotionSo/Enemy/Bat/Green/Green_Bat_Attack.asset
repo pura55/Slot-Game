@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Green_Bat_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 4946988228406050116, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: -1617609865819679557, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: -5346193256999437873, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: -8135821207942321279, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: -5645558733326299066, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: -3904611132689901143, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: -5937732641593468851, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}
+  - {fileID: 6945444562960767263, guid: 613307344b0d8d343ab5be9432ca0a8f, type: 3}

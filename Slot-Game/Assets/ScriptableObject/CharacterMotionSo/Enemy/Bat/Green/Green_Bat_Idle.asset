@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Green_Bat_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 329328860806781289, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: 1882631032180135941, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: -2972464077101642499, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: -5783750757441016146, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: -540000522329551117, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: 6503204625646731315, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: -4396866042274089348, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}
+  - {fileID: 439082597644324054, guid: 9b63246ca830c624196bb49c68db63a7, type: 3}

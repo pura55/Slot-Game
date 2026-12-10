@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Golem_Attack
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -5377563434169941135, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: -1250004747263072255, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: -1382717807693496923, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: -423211933649842143, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: -7578809114569623422, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: 3085281132916529985, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: 5855853482176511770, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
+  - {fileID: -630139268547723390, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}

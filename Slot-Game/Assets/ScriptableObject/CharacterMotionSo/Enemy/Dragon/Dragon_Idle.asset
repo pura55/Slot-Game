@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Dragon_Idle
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -1168300119333214706, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: 595362422810100410, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: -5419679470168869965, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: 7575772775309803012, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: -520066831253438595, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: 6521470623679651225, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: -6134809259655492044, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: 4756062407610207177, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}

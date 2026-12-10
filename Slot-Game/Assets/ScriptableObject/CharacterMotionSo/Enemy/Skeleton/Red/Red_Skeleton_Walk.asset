@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Red_Skeleton_Walk
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 2161542651900055800, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: 2682220893370676429, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: -2059201784681828802, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: -6619664046261042079, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: 7073389687186315148, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: -6286622978226161648, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: 8756572182843628845, guid: a73117ad1653ee0439864e86464ad74b, type: 3}
+  - {fileID: -5246535954470413387, guid: a73117ad1653ee0439864e86464ad74b, type: 3}

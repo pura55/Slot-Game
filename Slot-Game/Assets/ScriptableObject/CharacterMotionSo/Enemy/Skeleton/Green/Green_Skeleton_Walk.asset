@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Green_Skeleton_Walk
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -4658493579989418763, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: 6158142887053453671, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: 2614582664941658525, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: -1447036022357129717, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: 6563194079547122855, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: 3820522890615520237, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: -5420818873626656340, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}
+  - {fileID: 5527943935442151674, guid: 7673212d90b41ef46b70e38b75d933bf, type: 3}

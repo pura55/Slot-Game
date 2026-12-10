@@ -178,6 +178,7 @@ MonoBehaviour:
   motionInventory: {fileID: 11400000, guid: 902923617167cc948b25869c0ddf0c64, type: 2}
   hasAnimationDead: 0
   enemyCommander: {fileID: 2386428596268596660}
+  enemyAI: {fileID: 465761687370443322}
 --- !u!114 &5893388329172935696
 MonoBehaviour:
   m_ObjectHideFlags: 0
