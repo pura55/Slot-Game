@@ -1,10 +1,31 @@
 fileFormatVersion: 2
-guid: dac431a8440626641905b73018760248
+guid: 301a60bb1da599c49af29ee576f4aca2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3032400113675930684
-    second: stage2_0
+      213: -2352927036250252380
+    second: bg_3_near_0
+  - first:
+      213: -1392489398544466668
+    second: bg_3_near_1
+  - first:
+      213: 6056566516586299684
+    second: bg_3_near_2
+  - first:
+      213: -3416070855955819082
+    second: bg_3_near_3
+  - first:
+      213: -7836417112710447824
+    second: bg_3_near_4
+  - first:
+      213: -1398533462830178021
+    second: bg_3_near_5
+  - first:
+      213: 6074979059220909887
+    second: bg_3_near_6
+  - first:
+      213: 5542560273774162977
+    second: bg_3_near_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,27 +117,53 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: stage2_0
+      name: bg_3_near_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 376
-        height: 214
+        width: 3840
+        height: 1080
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c3c028846df351a20800000000000000
-      internalID: 3032400113675930684
+      spriteID: 4ab14eda359b85fd0800000000000000
+      internalID: -2352927036250252380
       vertices: []
       indices: 
       edges: []
@@ -125,7 +172,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 070d51d5da2ca4b45ac60d2d51bb7672
     internalID: 0
     vertices: []
     indices: 
@@ -133,9 +180,11 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":3840.0,"y":1080.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      stage2_0: 3032400113675930684
+      bg_3_near_0: -2352927036250252380
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

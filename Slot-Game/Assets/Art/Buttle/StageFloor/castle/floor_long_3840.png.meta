@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 80d052a5b3c562940b6b51abea451521
+guid: e99135fa740734b4890cc1c19b0f9fe4
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -393672568197353540
-    second: stage1_0
+      213: -1906303202521967496
+    second: floor_long_3840_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: stage1_0
+      name: floor_long_3840_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 757
-        height: 431
+        width: 3840
+        height: 499
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cbfe7ce82e4698af0800000000000000
-      internalID: -393672568197353540
+      spriteID: 8741d7b56537b85e0800000000000000
+      internalID: -1906303202521967496
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      stage1_0: -393672568197353540
+      floor_long_3840_0: -1906303202521967496
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
