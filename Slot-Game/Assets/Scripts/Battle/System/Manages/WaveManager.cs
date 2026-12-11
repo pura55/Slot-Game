@@ -12,7 +12,7 @@ public class WaveManager : MonoBehaviour
     #region Config
     [Header("ENEMY")]
     [SerializeField] private List<GameObject> waveEnemies; // ウェーブの敵
-
+    [SerializeField] private EnemyPrefabData enemyPrefabData; // 敵プレハブのデータ
     [SerializeField] private Vector3 enemyGeneratePosition = new Vector3(2f, 0f, 0f); // 生成座標
 
     [Header("Event")]

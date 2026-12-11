@@ -8,7 +8,7 @@ public class Stage_DataLoader : DataLoaderBase
 {
     // setting values: (ex)[SerializeField]
     #region Config
-    [Header("スロットデータのTextAssetはこちらに入れてください")]
+    [Header("ステージのTextAssetはこちらに入れてください")]
     [SerializeField] private List<TextAsset> textAssets;
     [SerializeField] private List<Stage_DataSo> stage_DataSo;
     #endregion

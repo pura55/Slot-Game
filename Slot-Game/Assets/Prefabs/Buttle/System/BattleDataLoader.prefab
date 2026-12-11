@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 6631022058382703843}
   - component: {fileID: 8075434230986972828}
   - component: {fileID: 2671634751215166659}
+  - component: {fileID: -7805277337556235391}
   m_Layer: 0
-  m_Name: CharacterDataLoader
+  m_Name: BattleDataLoader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61,3 +62,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player_DataLoader
   textAsset: {fileID: 4900000, guid: 69d68e626f2828c4aaeac56d6026c78d, type: 3}
   player_DataSo: {fileID: 11400000, guid: 032704e83025ea24290fd6b25a247235, type: 2}
+--- !u!114 &-7805277337556235391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9190727015938897573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 585f361043525c84abedfaf401081083, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stage_DataLoader
+  textAsset: {fileID: 0}
+  textAssets:
+  - {fileID: 4900000, guid: 73ad915d489187d488677c4b8d6a2deb, type: 3}
+  stage_DataSo:
+  - {fileID: 11400000, guid: 830fe0352356f6b47be33412ded3c755, type: 2}

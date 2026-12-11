@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6956331432715299660}
   - component: {fileID: 7863625227185544363}
+  - component: {fileID: -207495884313335488}
   m_Layer: 0
   m_Name: StageManager
   m_TagString: Untagged
@@ -57,8 +58,22 @@ MonoBehaviour:
   - {fileID: 7893053266596974328, guid: 45a7e24c6b139fa41b072597772cad29, type: 3}
   - {fileID: 7893053266596974328, guid: 837ad16cdd564a64a8730f4bc0c96e96, type: 3}
   battleManager: {fileID: 0}
-  player: {fileID: 6135197554462265708, guid: f6143f3c10eddf34f8d51d2171da57d2, type: 3}
+  stageDataAccessor: {fileID: -207495884313335488}
   battleFader: {fileID: 0}
+  player: {fileID: 6135197554462265708, guid: f6143f3c10eddf34f8d51d2171da57d2, type: 3}
   floorGeneratePosition: {x: 0, y: -1, z: 0}
   playerGeneratePosition: {x: -2, y: 0, z: 0}
   nextStageInterval: 1
+--- !u!114 &-207495884313335488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7140920166776962606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90e3dc7dfc9f9da49a8638e34d463798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stage_DataAccessor
+  stage_data: {fileID: 11400000, guid: 830fe0352356f6b47be33412ded3c755, type: 2}

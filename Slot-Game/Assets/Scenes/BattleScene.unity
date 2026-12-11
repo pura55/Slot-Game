@@ -615,7 +615,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9190727015938897573, guid: 3bf30c2bf2b80ff4bbbc8ba67cb959aa, type: 3}
       propertyPath: m_Name
-      value: CharacterDataLoader
+      value: BattleDataLoader
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
