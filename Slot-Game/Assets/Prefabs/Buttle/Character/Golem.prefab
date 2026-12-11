@@ -87,7 +87,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 3
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5377563434169941135, guid: 02dd2df518ba2ce458de65f2a62890c3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -191,7 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a8691b13588f7d4596fe553492be4b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStatus
-  enemyId: 2
+  enemyId: 10
   simpleEnemyAI: {fileID: 465761687370443322}
   enemyHealth: {fileID: -4193948984193464853}
   dataAccessor: {fileID: 5651526094662827138}
