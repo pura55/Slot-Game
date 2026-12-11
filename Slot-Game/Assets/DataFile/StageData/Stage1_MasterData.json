@@ -1,0 +1,24 @@
+{
+    "Stage": [
+        {
+            "wave": "wave1",
+            "ID": 1
+        },
+        {
+            "wave": "wave2",
+            "ID": 1
+        },
+        {
+            "wave": "wave3",
+            "ID": 1
+        },
+        {
+            "wave": "wave4",
+            "ID": 1
+        },
+        {
+            "wave": "wave5",
+            "ID": 1
+        }
+    ]
+}

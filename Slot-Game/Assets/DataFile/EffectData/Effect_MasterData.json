@@ -1,0 +1,20 @@
+{
+    "Effect": [
+        {
+            "ID": 1,
+            "EffectName": "Purple"
+        },
+        {
+            "ID": 2,
+            "EffectName": "Red"
+        },
+        {
+            "ID": 3,
+            "EffectName": "Gold"
+        },
+        {
+            "ID": 4,
+            "EffectName": "Rainbow"
+        }
+    ]
+}

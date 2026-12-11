@@ -3,12 +3,74 @@
         {
             "ID": 1,
             "HP": 10,
-            "XP": 100
+            "XP": 100,
+            "EnemyName": "BlueBat"
         },
         {
             "ID": 2,
-            "HP": 40,
-            "XP": 300
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "GreenBat"
+        },
+        {
+            "ID": 3,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "RedBat"
+        },
+        {
+            "ID": 4,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "BlueSkeleton"
+        },
+        {
+            "ID": 5,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "GreenSkeleton"
+        },
+        {
+            "ID": 6,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "RedSkeleton"
+        },
+        {
+            "ID": 7,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "BlueSlime"
+        },
+        {
+            "ID": 8,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "GreenSlime"
+        },
+        {
+            "ID": 9,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "RedSlime"
+        },
+        {
+            "ID": 10,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "Golem"
+        },
+        {
+            "ID": 11,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "Wolf"
+        },
+        {
+            "ID": 12,
+            "HP": 10,
+            "XP": 100,
+            "EnemyName": "Dragon"
         }
     ]
 }
