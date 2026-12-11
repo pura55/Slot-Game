@@ -15,6 +15,7 @@ public class StageManager : MonoBehaviour
     [SerializeField] private BattleManager battleManager; // バトルマネージャー
     [SerializeField] private GameObject player; // プレイヤー
     [SerializeField] private BattleFader battleFader; // バトルフェーダー
+    [SerializeField] private Vector3 floorGeneratePosition = new Vector3(0, 0, 0f);
     [SerializeField] private Vector3 playerGeneratePosition = new Vector3(-7, 0f, 0f);
     [SerializeField] private float nextStageInterval = 1f; // 次のステージまでの間隔
     #endregion
@@ -75,7 +76,7 @@ public class StageManager : MonoBehaviour
         GameObject backGround = Instantiate(stageBackGrounds[currentStageNumber], 
                                             stageBackGrounds[currentStageNumber].transform.position, 
                                             stageBackGrounds[currentStageNumber].transform.rotation);
-        GameObject stage = Instantiate(stages[currentStageNumber], Vector3.zero, Quaternion.identity);
+        GameObject stage = Instantiate(stages[currentStageNumber], floorGeneratePosition, Quaternion.identity);
         WaveGenerator generator = stage.GetComponent<WaveGenerator>();
         StageMovement stageMovement = stage.GetComponent<StageMovement>();
 

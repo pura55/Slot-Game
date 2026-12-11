@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00ba3c723b441944aa58ece787385cd4, type: 3}
-  m_Name: BatMotionInventory
+  m_Name: GreenBatMotionInventory
   m_EditorClassIdentifier: Assembly-CSharp::MotionInventory
-  idleClip: {fileID: 11400000, guid: dd9e672299ab5104fa4888fb5592e313, type: 2}
-  walkClip: {fileID: 11400000, guid: dd9e672299ab5104fa4888fb5592e313, type: 2}
-  attackClip: {fileID: 11400000, guid: cad9937709053c442a6057788dbc3412, type: 2}
-  deadClip: {fileID: 11400000, guid: dd9e672299ab5104fa4888fb5592e313, type: 2}
+  idleClip: {fileID: 11400000, guid: 2371225775df965479a2884d8a4c02e7, type: 2}
+  walkClip: {fileID: 11400000, guid: 2371225775df965479a2884d8a4c02e7, type: 2}
+  attackClip: {fileID: 11400000, guid: f313ed42489e78c4199b89b4be67f811, type: 2}
+  deadClip: {fileID: 11400000, guid: 2371225775df965479a2884d8a4c02e7, type: 2}
