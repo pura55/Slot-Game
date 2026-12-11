@@ -10,32 +10,6 @@ public class Effect_DataAccesr : MonoBehaviour
     [SerializeField] private Effect_DataSo effect_data;
     #endregion
 
-    // member values
-    #region State
-    #endregion
-
-    // (ex) get,set
-    #region Properties
-    #endregion
-
-    // default method
-    #region Unity Lifecycle
-    private void Awake()
-    {
-        
-    }
-
-    private void Start()
-    {
-        
-    }
-
-    private void Update()
-    {
-        
-    }
-    #endregion
-
     #region Public Methods
     //ID = 仮置きの名前
     //EffectName = 設定してあるエフェクトの名前
@@ -63,6 +37,4 @@ public class Effect_DataAccesr : MonoBehaviour
 
     #endregion
 
-    #region Private Methods
-    #endregion
 }

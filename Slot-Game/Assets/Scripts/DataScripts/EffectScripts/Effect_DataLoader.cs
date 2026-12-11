@@ -10,31 +10,15 @@ public class Effect_DataLoader : DataLoaderBase
     [SerializeField] private Effect_DataSo effect_DataSo;
     #endregion
 
-    // member values
-    #region State
-    #endregion
-
-    // (ex) get,set
-    #region Properties
-    #endregion
-
     // default method
     #region Unity Lifecycle
     private void Awake()
     {
         LoadData();
     }
+    #endregion
 
-    private void Start()
-    {
-        
-    }
-
-    private void Update()
-    {
-        
-    }
-
+    #region Private Methods
     protected override void LoadData()
     {
         // ã§í ÇÃJSONì«Ç›çûÇ›ã@î\Çóòóp
@@ -49,11 +33,5 @@ public class Effect_DataLoader : DataLoaderBase
         }
 
     }
-    #endregion
-
-    #region Public Methods
-    #endregion
-
-    #region Private Methods
     #endregion
 }

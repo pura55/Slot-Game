@@ -8,38 +8,13 @@ using UnityEngine;
 /// </summary>
 public class Effect_DataSo : ScriptableObject
 {
-    // setting values: (ex)[SerializeField]
-    #region Config
-    #endregion
-
     // member values
     #region State
-    #endregion
-
-    // (ex) get,set
-    #region Properties
-    #endregion
-
-    // default method
-    #region Unity Lifecycle
-    private void Awake()
-    {
-        
-    }
-
-    private void Start()
-    {
-        
-    }
-
-    private void Update()
-    {
-        
-    }
+    public List<Effect_DataBase> Effect;
     #endregion
 
     #region Public Methods
-    public List<Effect_DataBase> Effect;
+
 
     public void CopyData(Effect_Data data)
     {
@@ -59,6 +34,4 @@ public class Effect_DataSo : ScriptableObject
 
     #endregion
 
-    #region Private Methods
-    #endregion
 }
