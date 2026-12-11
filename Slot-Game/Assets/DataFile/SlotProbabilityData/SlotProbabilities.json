@@ -71,6 +71,15 @@
             "probability_4": 0.1,
             "probability_5": 0.11,
             "probability_6": 0.12
+        },
+        {
+            "symbolname": "PREMIUM",
+            "probability_1": 0.001,
+            "probability_2": 0.002,
+            "probability_3": 0.003,
+            "probability_4": 0.004,
+            "probability_5": 0.005,
+            "probability_6": 0.006
         }
     ]
 }
