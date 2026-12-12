@@ -16,7 +16,6 @@ public class StageManager : MonoBehaviour
 
     [Header("Components")]
     [SerializeField] private BattleManager battleManager; // バトルマネージャー
-    [SerializeField] private Stage_DataAccessor stageDataAccessor; // ステージデータアクセサー
     [SerializeField] private BattleFader battleFader; // バトルフェーダー
 
     [Header("Settings")]
@@ -30,7 +29,6 @@ public class StageManager : MonoBehaviour
     private List<GameObject> gameObjects = new(); // 生成したステージや背景、プレイヤーの参照
     private const int initStageNumber = 0; // ステージの初期番号
     private int currentStageNumber = initStageNumber; // 現在のステージ番号
-    private string waveName = "wave"; // ウェーブの名前
     #endregion
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -91,16 +89,6 @@ public class StageManager : MonoBehaviour
         gameObjects.Add(stage);
 
         GeneratePlayer(stageMovement);
-    }
-
-    /// ウェーブのデータを設定します
-    private int SetWaveData(int waveNumber)
-    {
-        string dataName = waveName + $"{waveNumber}";
-        int enemyId = 0;
-        stageDataAccessor.TryGetStage(dataName, out enemyId);
-
-        return enemyId;
     }
 
     /// @brief プレイヤーを生成します

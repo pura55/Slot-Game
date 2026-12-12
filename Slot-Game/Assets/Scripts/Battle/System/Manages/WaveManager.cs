@@ -20,9 +20,6 @@ public class WaveManager : MonoBehaviour
     #endregion
 
     #region State
-    //private BattleManager battleManager; // バトルマネージャー
-    //public BattleManager Buttle { set { battleManager = value; } }
-
     public static event Action<List<GameObject>, GameObject, Vector3> OnStart; // ウェーブバトルを始めるイベント 
     #endregion
 
@@ -45,6 +42,21 @@ public class WaveManager : MonoBehaviour
             OnStart?.Invoke(waveEnemies, collider.gameObject, position);
 
             battleEvent?.EventStartBattle();
+        }
+    }
+
+    /// @brief ウェーブで生成する敵を設定します
+    public void SetWaveEnemy(int firstEnemy, int secondEnemy)
+    {
+        // 敵のIDが0の時は生成させないため安全弁で判定します
+        if(firstEnemy != 0)
+        {
+            waveEnemies.Add(enemyPrefabData.GetEnemyPrefab(firstEnemy));
+        }
+
+        if(secondEnemy != 0)
+        {
+            waveEnemies.Add(enemyPrefabData.GetEnemyPrefab(secondEnemy));
         }
     }
 }

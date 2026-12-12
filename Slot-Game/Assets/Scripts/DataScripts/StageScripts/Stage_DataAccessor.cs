@@ -10,6 +10,10 @@ public class Stage_DataAccessor : MonoBehaviour
     [SerializeField] private Stage_DataSo stage_data;
     #endregion
 
+    #region Propaty
+    public int WaveCount { get { return stage_data.Stage.Count; } } // ウェーブ数を返します
+    #endregion
+
 
     #region Public Methods
     public bool TryGetStage(string wave, out int ID)

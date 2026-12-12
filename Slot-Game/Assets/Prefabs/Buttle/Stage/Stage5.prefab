@@ -318,6 +318,7 @@ GameObject:
   - component: {fileID: 2700824001624633532}
   - component: {fileID: -1849010000696327916}
   - component: {fileID: -1613163690457654103}
+  - component: {fileID: -4854407327926569327}
   m_Layer: 0
   m_Name: Stage5
   m_TagString: Untagged
@@ -353,13 +354,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03000cf2d7ed8624bad9527e939e46db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveGenerater
-  waves:
-  - {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
-  - {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
-  - {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
-  - {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
-  - {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
-  - {fileID: 578724562456445869, guid: 587b5d1ff8736004dab5a3453a6a3d47, type: 3}
+  dataAccessor: {fileID: -4854407327926569327}
+  wave: {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
   waveDistance: 5
   firstGeneratePosition: {x: 9, y: 0, z: 0}
 --- !u!114 &-1613163690457654103
@@ -375,3 +371,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StageMovement
   moveSpeed: 2
+--- !u!114 &-4854407327926569327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6674513159994892422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90e3dc7dfc9f9da49a8638e34d463798, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stage_DataAccessor
+  stage_data: {fileID: 11400000, guid: 830fe0352356f6b47be33412ded3c755, type: 2}

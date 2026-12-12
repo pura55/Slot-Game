@@ -20,7 +20,7 @@ public class EnemyPrefabData : ScriptableObject
     // member values
     #region State
     /// <summary>
-    /// エネミープレハブデータ
+    /// 敵単体のプレハブデータ
     /// </summary>
     [Serializable]
     public class EnemyPrefabDatum
@@ -30,11 +30,23 @@ public class EnemyPrefabData : ScriptableObject
     }
     #endregion
 
-    // (ex) get,set
-    #region Properties
-    #endregion
-
     #region Public Methods
+    /// @brief 敵のプレハブを返します
+    /// @param id 敵のID
+    public GameObject GetEnemyPrefab(int id)
+    {
+        foreach(EnemyPrefabDatum datum in enemyPrefabData)
+        {
+            if(datum.id != id)
+            {
+                continue;
+            }
+
+            return datum.enemyPrefab;
+        }
+
+        return null;
+    }
     #endregion
 
     #region Private Methods

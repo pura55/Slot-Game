@@ -45,8 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5df534cd4bf73f4c9fa551f618a1128, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveManager
-  waveEnemies:
-  - {fileID: 8723584746571827974, guid: 82975b6abd8920e4cb7c9e2cb1d664b0, type: 3}
+  waveEnemies: []
   enemyPrefabData: {fileID: 11400000, guid: 48e27daa11b30a1418d3c12588e24e9a, type: 2}
   enemyGeneratePosition: {x: 4, y: 0, z: 0}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
