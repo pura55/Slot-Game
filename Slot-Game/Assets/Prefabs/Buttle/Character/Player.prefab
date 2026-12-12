@@ -287,6 +287,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4895394629953821852}
     m_Modifications:
+    - target: {fileID: 62872497079727128, guid: dd75f512c6c84a1488727182869cd224, type: 3}
+      propertyPath: m_SortingOrder
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 513850579513653065, guid: dd75f512c6c84a1488727182869cd224, type: 3}
       propertyPath: m_Name
       value: LevelUpUI

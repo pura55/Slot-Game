@@ -1701,6 +1701,18 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7593644641110859006}
+    - target: {fileID: 2309267992427245652, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_Name
+      value: StopButton_R
+      objectReference: {fileID: 0}
+    - target: {fileID: 2518161494287069109, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7593644641110859006}
+    - target: {fileID: 2518161494287069109, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StopCenter
+      objectReference: {fileID: 0}
     - target: {fileID: 5136749891795064907, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1708,6 +1720,22 @@ PrefabInstance:
     - target: {fileID: 5789490210101241080, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
       propertyPath: m_Name
       value: StopButtons
+      objectReference: {fileID: 0}
+    - target: {fileID: 6409720874027916479, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_Name
+      value: StopButton_C
+      objectReference: {fileID: 0}
+    - target: {fileID: 6488986280005010270, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7593644641110859006}
+    - target: {fileID: 6488986280005010270, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StopRight
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442837091967471100, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
+      propertyPath: m_Name
+      value: StopButton_L
       objectReference: {fileID: 0}
     - target: {fileID: 7944729857751020495, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -1775,7 +1803,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9175764848637977448, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.000030517578
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 9175764848637977448, guid: 6331ab91a993f7f489fa5c453d5040f8, type: 3}
       propertyPath: m_AnchoredPosition.y
