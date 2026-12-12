@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 //キーボードの入力を、スロットの操作につなぐスクリプトです
 public class SlotKeyInput : MonoBehaviour
@@ -8,35 +9,42 @@ public class SlotKeyInput : MonoBehaviour
     [SerializeField] private Button betButton;
     [SerializeField] private CoinManager coinManager;
 
-    [SerializeField] private KeyCode betKey = KeyCode.F;
-    [SerializeField] private KeyCode leverKey = KeyCode.Space;
-    [SerializeField] private KeyCode stopLeftKey = KeyCode.G;
-    [SerializeField] private KeyCode stopCenterKey = KeyCode.H;
-    [SerializeField] private KeyCode stopRightKey = KeyCode.J;
+    [SerializeField] private Key betKey = Key.LeftArrow;
+    [SerializeField] private Key leverKey = Key.Space;
+    [SerializeField] private Key stopLeftKey = Key.Digit1;
+    [SerializeField] private Key stopCenterKey = Key.Digit2;
+    [SerializeField] private Key stopRightKey = Key.Digit3;
 
     void Update()
     {
-        if(Input.GetKeyDown(betKey))
+        Keyboard kb = Keyboard.current;
+
+        if (kb == null)
+        {
+            return;
+        }
+
+        if(kb[betKey].wasPressedThisFrame)
         {
             Bet();
         }
 
-        if (Input.GetKeyDown(leverKey))
+        if (kb[leverKey].wasPressedThisFrame)
         {
             stopButton.StartAll();
         }
 
-        if (Input.GetKeyDown(stopLeftKey))
+        if (kb[stopLeftKey].wasPressedThisFrame)
         {
             stopButton.StopLeft();
         }
 
-        if (Input.GetKeyDown(stopCenterKey))
+        if (kb[stopCenterKey].wasPressedThisFrame)
         {
             stopButton.StopCenter();
         }
 
-        if (Input.GetKeyDown(stopRightKey))
+        if (kb[stopRightKey].wasPressedThisFrame)
         {
             stopButton.StopRight();
         }
