@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 612e76fbb42ad084b9e31629022e3b0e, type: 3}
   m_Name: BattleFinishState
   m_EditorClassIdentifier: Assembly-CSharp::BattleFinishState
-  stateType: 2
+  stateType: 1
+  participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}

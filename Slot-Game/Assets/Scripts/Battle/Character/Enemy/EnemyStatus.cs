@@ -44,6 +44,12 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
         }
     }
 
+    private void Start()
+    {
+        enemyHealth.ResetHealth();
+        RegisterForBattle();
+    }
+
     #endregion
 
     // ==========================================
@@ -52,6 +58,7 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
 
     #region Config
     [SerializeField] private BattleParticipantManager battleParticipantManager; // バトル登録管理者
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
 
     #region State
@@ -61,6 +68,8 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     public IDamageable Damageable { get { return enemyHealth; } } // ダメージ
 
     public Vector3 Position { get { return transform.position; } } // 座標
+
+    public BattleEvent Event { get { return battleEvent; } } // イベント
     #endregion
 
     #region Method

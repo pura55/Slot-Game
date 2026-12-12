@@ -7,22 +7,11 @@ using System.Collections.Generic;
 public enum BattleState
 { 
     IDLE,      // 待機
-    RUNNING,   // 実行
     FINISHING,        // 終了
     START,
     PLAYER_ACTION,
     ENEMY_ACTION,
     TURN_END
-}
-
-/// <summary>
-/// 状態の入力
-/// </summary>
-public enum BattleStateInput
-
-{ 
-    START,     // 開始
-    END
 }
 
 public abstract class BattleStateBase : ScriptableObject, IBattleState

@@ -118,3 +118,4 @@ MonoBehaviour:
   damagePoolSize: 10
   healText: {fileID: -1886818555498114329, guid: d56c3a336b7957a47a81adb9a3ccc73c, type: 3}
   healPoolSize: 3
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}

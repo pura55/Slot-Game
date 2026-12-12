@@ -27,11 +27,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
     public event Action<Vector3, int> OnHealed; // 回復テキスト表示用イベント
     #endregion
 
-    private void Start()
-    {
-        ResetHealth();
-    }
-
     /// @brief ダメージ処理を行います
     public void Damaged(int amount)
     {
@@ -40,6 +35,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
 
         // ダメージ演出
         playerAnimation.SetDamagedPresentation();
+        playerStatus.Event.EventShowDamage(transform.position, amount, DamagedTarget.PLAYER);
         OnDamaged?.Invoke(transform.position, amount, DamagedTarget.PLAYER);
 
         Debug.Log("ダメージ(プレイヤー）：" + amount);
@@ -67,6 +63,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
         }
 
         GenerateHealVFX();
+        playerStatus.Event.EventShowHeal(transform.position, amount);
         OnHealed?.Invoke(transform.position, amount);
     }
 

@@ -188,7 +188,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
     /// @brief スポーンエフェクトを生成します
     private void GenerateSpawnVFX()
     {
-        Instantiate(spawnVFX, transform.position + spawnVFX.transform.position, spawnVFX.transform.rotation, stageMovement.StageTransfrom);
+        Instantiate(spawnVFX, transform.position + spawnVFX.transform.position, spawnVFX.transform.rotation, stageMovement.StageTransform);
     }
     
     private void GenerateLevelUpVFX()

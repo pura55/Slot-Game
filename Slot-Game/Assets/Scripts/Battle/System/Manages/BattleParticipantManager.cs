@@ -9,7 +9,7 @@ public class BattleParticipantManager : ScriptableObject
 {
     public IBattleParticipant player; // 参加するプレイヤー
 
-    public List<IBattleParticipant> enemies; // 参加する敵
+    public List<IBattleParticipant> enemies = new List<IBattleParticipant>(); // 参加する敵
 
     /// @brief プレイヤーを登録します
     public void RegisterPlayer(IBattleParticipant participant)

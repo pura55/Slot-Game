@@ -13,7 +13,7 @@ public class StageMovement : MonoBehaviour
 
     #region
     // トランスフォームを返します
-    public Transform StageTransfrom{ get{return gameObject.transform;} } 
+    public Transform StageTransform{ get{return gameObject.transform;} } 
 
     private const float stopMovement = 0f; // 移動停止
     private float currentVelocity = 0f; // 現在の速度

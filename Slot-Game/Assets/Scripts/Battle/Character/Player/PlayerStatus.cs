@@ -46,6 +46,7 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
     private void Start()
     {
         InitStatus();
+        RegisterForBattle();
     }
 
     /// @brief ステータスの初期化を行います
@@ -77,7 +78,7 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
 
     #region Config
     [SerializeField] private BattleParticipantManager battleParticipantManager; // バトル登録管理者
-    [SerializeField] private BattleEvent battleEvent;
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
 
     #region State
@@ -87,6 +88,8 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
     public IDamageable Damageable { get { return playerHealth; } } // ダメージ
 
     public Vector3 Position { get { return transform.position; } } // 座標
+
+    public BattleEvent Event {  get { return battleEvent; } }
     #endregion
 
     #region Method

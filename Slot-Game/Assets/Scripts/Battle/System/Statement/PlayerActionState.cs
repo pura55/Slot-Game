@@ -9,10 +9,15 @@ using System.Collections.Generic;
 [CreateAssetMenu(menuName = "BattleState/PlayerActionState_Create")]
 public class PlayerActionState : BattleStateBase
 {
+    #region Config
+    [SerializeField] private BattleParticipantManager participantManager; // 参加者マネージャー
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
+    #endregion
     /// @brief 状態突入を行います
     public override void Enter()
     {
-
+        CheckTarget();
+        //BattleStateObserver.PlayerBattleState
     }
 
     /// @brief 状態処理を行います
@@ -23,6 +28,36 @@ public class PlayerActionState : BattleStateBase
     /// @brief 状態離脱を行います
     public override void Exit()
     {
+        //BattleStateObserver.PlayerBattleState
+        CheckTarget();
+    }
 
+    /// @brief 攻撃する場合のターゲット確認を行います
+    private void CheckTarget()
+    {
+        if (participantManager.enemies.Count == 0)
+        {
+            Debug.Log("勝ちました!");
+            battleEvent.EventBattleEnd();
+            //if (isBoss)
+            //{
+            //    stageManager.ChangeNextStage();
+            //    isBoss = false;
+            //}
+            return;
+        }
+
+        if (participantManager.player.Battleable.EffectTargets.Count == 
+            participantManager.enemies.Count)
+        {
+            return;
+        }
+        participantManager.player.Battleable.EffectTargets.Clear();
+        //participantManager.player.Battleable.EffectTargets = new List<IBattleable>();
+
+        foreach (IBattleParticipant participant in participantManager.enemies)
+        {
+            participantManager.player.Battleable.EffectTargets.Add(participant.Battleable);
+        }
     }
 }

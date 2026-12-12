@@ -15,7 +15,6 @@ public class StageManager : MonoBehaviour
     [SerializeField] private List<GameObject> stageBackGrounds; // 背景
 
     [Header("Components")]
-    [SerializeField] private BattleManager battleManager; // バトルマネージャー
     [SerializeField] private BattleFader battleFader; // バトルフェーダー
 
     [Header("Settings")]

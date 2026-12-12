@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb2d6d26163f9234cb38b32f8d85a691, type: 3}
   m_Name: PlayerAction
   m_EditorClassIdentifier: Assembly-CSharp::PlayerActionState
-  stateType: 4
+  stateType: 3
+  participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}

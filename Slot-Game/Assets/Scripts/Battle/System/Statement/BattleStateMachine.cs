@@ -19,10 +19,4 @@ public class BattleStateMachine : MonoBehaviour
 
         currentState?.Enter();
     }
-
-    /// @brief ó‘Ôˆ—‚ğs‚¢‚Ü‚·
-    public void TickState()
-    {
-        currentState?.Tick();
-    }
 }

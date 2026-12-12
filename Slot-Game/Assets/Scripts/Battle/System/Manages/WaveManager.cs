@@ -23,11 +23,6 @@ public class WaveManager : MonoBehaviour
     public static event Action<List<GameObject>, GameObject, Vector3> OnStart; // ウェーブバトルを始めるイベント 
     #endregion
 
-    void Start()
-    {
-
-    }
-
     private void OnTriggerEnter2D(Collider2D collider)
     {
         if(collider.gameObject.CompareTag("Player"))
@@ -35,11 +30,9 @@ public class WaveManager : MonoBehaviour
             Debug.Log("プレイヤーが入りました。");
             Vector3 position = transform.position + enemyGeneratePosition;
 
-            // バトルのスタートをイベント処理に変更
-            // 不具合が起きた場合は参照取得型に戻します
-            //battleManager.StartWaveBattle(waveEnemies, collider.gameObject, position);
+            //OnStart?.Invoke(waveEnemies, collider.gameObject, position);
 
-            OnStart?.Invoke(waveEnemies, collider.gameObject, position);
+            GenerateEnemy(position);
 
             battleEvent?.EventStartBattle();
         }
@@ -57,6 +50,15 @@ public class WaveManager : MonoBehaviour
         if(secondEnemy != 0)
         {
             waveEnemies.Add(enemyPrefabData.GetEnemyPrefab(secondEnemy));
+        }
+    }
+
+    /// @brief 敵を生成します
+    private void GenerateEnemy(Vector3 position)
+    {
+        foreach (GameObject enemy in waveEnemies)
+        {
+            GameObject enemyObj = Instantiate(enemy, position, Quaternion.identity);
         }
     }
 }

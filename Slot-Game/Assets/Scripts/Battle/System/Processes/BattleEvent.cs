@@ -1,5 +1,8 @@
-using UnityEngine;
 using System;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// バトルイベント
@@ -15,8 +18,9 @@ public class BattleEvent : ScriptableObject
     public event Action OnEnemyAction; // 敵の行動
     public event Action OnTurnEnd; // ターン終了
     public event Action OnBattleEnd; // バトル終了イベント
-    public event Action OnRegisterEnemies; // 敵登録絵イベント
-    public event Action<GameObject> OnUnregisterEnemy; // 敵登録解除イベント
+
+    public event Action<Vector3, int, DamagedTarget> OnShowDamage; // ダメージイベント
+    public event Action<Vector3, int> OnShowHeal; // 回復イベント
     #endregion
 
     /// @brief バトル開始イベントを発動します
@@ -31,7 +35,7 @@ public class BattleEvent : ScriptableObject
         OnPlayerAction?.Invoke();
     }
 
-    /// @brief 敵の堂々イベントを発動します
+    /// @brief 敵の行動イベントを発動します
     public void EventEnemyAction()
     {
         OnEnemyAction?.Invoke();
@@ -49,15 +53,15 @@ public class BattleEvent : ScriptableObject
         OnBattleEnd?.Invoke();
     }
 
-    /// @brief 敵の登録イベントを発動します
-    public void EventRegisterEnemies()
+    /// @brief ダメージイベントを開始します
+    public void EventShowDamage(Vector3 position, int damageAmount, DamagedTarget target)
     {
-        OnRegisterEnemies?.Invoke();
+        OnShowDamage?.Invoke(position, damageAmount, target);
     }
 
-    /// @brief 敵の登録解除イベントを発動します
-    public void EventUnregisterEnemy(GameObject enemy)
+    /// @brief 回復イベントを開始します
+    public void EventShowHeal(Vector3 position, int healAmount)
     {
-        OnUnregisterEnemy.Invoke(enemy);
+        OnShowHeal?.Invoke(position, healAmount);
     }
 }

@@ -28,9 +28,6 @@ public class BattleManager : MonoBehaviour
     private List<IBattleable> joinEnemies = new(); // 参加している敵
     public List<IBattleable> JoinEnemies { get { return joinEnemies; } }
 
-    private PlayerHealth damagedPlayer; // ダメージを受けるプレイヤー
-    private List<IDamageable> damagedEnemies = new(); // ダメージを受ける敵
-
     // イベント // 
     public event Action StartBossBattle; // ボスバトルのイベント
     public event Action StartNormalBattle; // 通常バトルのイベント
@@ -56,9 +53,7 @@ public class BattleManager : MonoBehaviour
         // 参加者のクリア
         joinPlayer = null;
         playerManager = null;
-        damagedPlayer = null;
         joinEnemies.Clear();
-        damagedEnemies.Clear();
 
         // プレイヤー参加者登録
         joinPlayer = player.GetComponent<IBattleable>();
@@ -74,13 +69,8 @@ public class BattleManager : MonoBehaviour
         // プレイヤーマネージャーの取得
         playerManager = player.GetComponent<PlayerManager>();
 
-        // プレイヤーダメージ表示の登録
-        damagedPlayer = player.GetComponent<PlayerHealth>();
-        damagedPlayer.OnDamaged += CharacterShowDamage;
-        damagedPlayer.OnHealed += CharacterShowHeal;
 
-
-        // 敵の参加者・ダメージ表示登録
+        // 敵の参加者登録
         foreach (GameObject enemy in enemies)
         {
             if(enemy == null)
@@ -93,10 +83,6 @@ public class BattleManager : MonoBehaviour
             joinEnemies.Add(battleable);
             battleable.OnDead += EnemyLeaveBattle;
             battleable.OnAct += EnemyAction;
-
-            IDamageable damageable = enemyObj.GetComponent<IDamageable>();
-            damagedEnemies.Add(damageable);
-            damageable.OnDamaged += CharacterShowDamage;
 
             // ボスかどうかを確認します
             if(enemy.GetComponent<IAmEnemy>().IsBoss)
@@ -156,15 +142,12 @@ public class BattleManager : MonoBehaviour
         // イベントの解除
         joinPlayer.OnAct -= PlayerAction;
         joinPlayer.OnDead -= PlayerDead;
-        damagedPlayer.OnDamaged -= CharacterShowDamage;
-        damagedPlayer.OnHealed -= CharacterShowHeal;
 
 
         // 敵の参照を削除
         joinPlayer.EffectTargets.Clear();
 
         joinPlayer = null;
-        damagedPlayer = null;
 
     }
 
@@ -212,31 +195,6 @@ public class BattleManager : MonoBehaviour
             joinEnemies.Remove(join);
             break;
         }
-
-        // ダメージ表示登録を解除します
-        foreach (IDamageable enemy in damagedEnemies)
-        {
-            if (enemy != battleable.GameObject.GetComponent<IDamageable>())
-            {
-                continue;
-            }
-
-            enemy.OnDamaged -= CharacterShowDamage;
-            damagedEnemies.Remove(enemy);
-            break;
-        }
-    }
-
-    /// @brief キャラクターのダメージを表示します
-    private void CharacterShowDamage(Vector3 position, int damage, DamagedTarget target)
-    {
-        damageTextManager.ShowDamageText(position, damage, target);
-    }
-
-    /// @brief キャラクターの回復を表示します
-    private void CharacterShowHeal(Vector3 position, int heal)
-    {
-        damageTextManager.ShowHealText(position, heal);
     }
 
     /// @brief プレイヤー行動時の処理を行います
@@ -264,7 +222,7 @@ public class BattleManager : MonoBehaviour
         enemy.EffectTargets.Clear();
         enemy.EffectTargets.Add(joinPlayer);
     }
-
+    
     /// @brief ステージの再スタート待機
     IEnumerator WaitRestartStage()
     {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 /// <summary>
@@ -9,6 +10,10 @@ using System.Collections.Generic;
 [CreateAssetMenu(menuName = "BattleState/IdleState_Create")]
 public class IdleState : BattleStateBase
 {
+    #region State
+    public event Action OnRegister; // ƒoƒgƒ‹“o˜^‚ğs‚¢‚Ü‚·
+    #endregion
+
     /// @brief ó‘Ô“Ë“ü‚ğs‚¢‚Ü‚·
     public override void Enter()
     {
@@ -24,6 +29,6 @@ public class IdleState : BattleStateBase
     /// @brief ó‘Ô—£’E‚ğs‚¢‚Ü‚·
     public override void Exit()
     {
-
+        OnRegister?.Invoke();
     }
 }

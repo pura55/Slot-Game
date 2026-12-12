@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39653c6305cdb234c94c926192d10f01, type: 3}
   m_Name: TurnEnd
   m_EditorClassIdentifier: Assembly-CSharp::TurnEndState
-  stateType: 6
+  stateType: 5

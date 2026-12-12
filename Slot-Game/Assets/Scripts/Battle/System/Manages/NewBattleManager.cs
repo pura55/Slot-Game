@@ -1,5 +1,6 @@
-using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// 新バトルマネージャー
@@ -16,6 +17,16 @@ public class NewBattleManager : MonoBehaviour
 
     [Header("ParticipantManager")]
     [SerializeField] private BattleParticipantManager participantManager; // 参加者管理マネジャー
+
+    [Header("UI")]
+    [SerializeField] private BattleFader battleFader; // バトルフェーダー
+    [SerializeField] private GameObject DeadText; // 死亡時のテキスト
+    [SerializeField] private float reloadTime = 1f; // リロードまでの時間
+    [SerializeField] private float fadeInTime = 1f; // フェードインの時間
+    #endregion
+
+    #region State
+    private bool isBoss = false;
     #endregion
 
     private void OnEnable()
@@ -55,19 +66,21 @@ public class NewBattleManager : MonoBehaviour
             return;
         }
 
+        Debug.Log("スタートに入ります");
         battleStateMachine.ChangeState(NextState(BattleState.START));
     }
 
     /// @brief プレイヤーのターンを開始します
     private void ActPlayer()
     {
-        if (battleStateMachine.CurrentState.State != BattleState.START ||
-            battleStateMachine.CurrentState.State != BattleState.TURN_END
-            )
+        if (battleStateMachine.CurrentState.State != BattleState.START)
         {
+
+            Debug.Log("プレイヤーのターンに入れませんでした");
             return;
         }
 
+        Debug.Log("プレイヤーのターンに入ります。");
         battleStateMachine.ChangeState(NextState(BattleState.PLAYER_ACTION));
     }
 
@@ -79,7 +92,13 @@ public class NewBattleManager : MonoBehaviour
             return;
         }
 
-        battleStateMachine.ChangeState(NextState(BattleState.ENEMY_ACTION));
+        if(participantManager.enemies.Count != 0)
+        {
+            battleStateMachine.ChangeState(NextState(BattleState.ENEMY_ACTION));
+            return;
+        }
+
+        battleStateMachine.ChangeState(NextState(BattleState.FINISHING));
     }
 
     /// @brief ターンを終了します
@@ -98,10 +117,10 @@ public class NewBattleManager : MonoBehaviour
     /// @brief バトルを終了します
     private void FinishBattle()
     {
-        if (battleStateMachine.CurrentState.State != BattleState.TURN_END)
-        {
-            return;
-        }
+        //if (battleStateMachine.CurrentState.State != BattleState.TURN_END)
+        //{
+        //    return;
+        //}
 
         battleStateMachine.ChangeState(NextState(BattleState.FINISHING));
     }
@@ -122,5 +141,36 @@ public class NewBattleManager : MonoBehaviour
 
         Debug.LogError("ステートがありません");
         return null;
+    }
+
+    private void BattleReset()
+    {
+        StartCoroutine(WaitRestartStage());
+    }
+
+    /// @brief ステージの再スタート待機
+    IEnumerator WaitRestartStage()
+    {
+        battleFader.OrderFadeIn();
+
+        yield return new WaitForSeconds(fadeInTime);
+
+        //foreach (IBattleable enemy in JoinEnemies)
+        //{
+        //    enemy.ObjectReset();
+        //}
+
+        isBoss = false;
+
+        //joinPlayer.ObjectReset();
+        //PlayerLeaveBattle();
+
+        yield return new WaitForSeconds(reloadTime);
+
+        DeadText.SetActive(false);
+
+        battleFader.OrderFadeOut();
+
+        Debug.Log("ステージを再スタートします");
     }
 }

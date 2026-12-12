@@ -12,10 +12,11 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [Header("EnemyComponents")]
     [SerializeField] private SimpleEnemyAI simpleEnemyAI; // 敵AI
     [SerializeField] private CharacterAnimation enemyAnimation; // 敵のアニメーション
+    [SerializeField] private EnemyStatus enemyStatus;
     #endregion
 
     #region State
-    private int hitPoint = 20; // 体力
+    private int currentHitPoint = 20; // 体力
 
     public event Action<Vector3, int, DamagedTarget> OnDamaged; // ダメージ表示用イベント
     #endregion
@@ -24,28 +25,35 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     public void Damaged(int amount)
     {
         // 体力が既に0の場合処理を抜けます
-        if(hitPoint == 0)
+        if(currentHitPoint == 0)
         {
             return;
         }
 
-        hitPoint -= amount;
+        currentHitPoint -= amount;
 
         enemyAnimation.SetDamagedPresentation();
+        enemyStatus.Event.EventShowDamage(transform.position, amount, DamagedTarget.ENEMY);
         OnDamaged?.Invoke(transform.position, amount, DamagedTarget.ENEMY);
 
         Debug.Log("ダメージ(敵）：" + amount);
 
         // 0未満にならないよう固定
-        if (hitPoint < 0)
+        if (currentHitPoint < 0)
         {
-            hitPoint = 0;
+            currentHitPoint =  0;
         }
 
-        if(hitPoint == 0)
+        if(currentHitPoint == 0)
         {
             Debug.Log("体力がありません");
             simpleEnemyAI.SetState(CharacterStateInput.DEAD);
         }
+    }
+
+    /// @brief 体力をリセットします
+    public void ResetHealth()
+    {
+        currentHitPoint = enemyStatus.EnemyHp;
     }
 }

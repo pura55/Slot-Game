@@ -131,6 +131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   simpleEnemyAI: {fileID: 465761687370443322}
   enemyAnimation: {fileID: -1568373045482908422}
+  enemyStatus: {fileID: -1120774790248341698}
 --- !u!114 &2386428596268596660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,6 +197,7 @@ MonoBehaviour:
   enemyHealth: {fileID: -4193948984193464853}
   dataAccessor: {fileID: 5651526094662827138}
   battleParticipantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
 --- !u!114 &5651526094662827138
 MonoBehaviour:
   m_ObjectHideFlags: 0

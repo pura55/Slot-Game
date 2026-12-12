@@ -13,12 +13,26 @@ public class DamageTextManager : MonoBehaviour
 
     [SerializeField] private HealText healText; // 回復テキスト
     [SerializeField] private uint healPoolSize = 3; // 回復用プールサイズ
+
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
 
     #region State
     private ObjectPool<DamageText> damageTextPool; // ダメージテキストのプール
     private ObjectPool<HealText> healTextPool; // 回復テキストのプール
     #endregion
+
+    private void OnEnable()
+    {
+        battleEvent.OnShowDamage += ShowDamageText;
+        battleEvent.OnShowHeal += ShowHealText;
+    }
+
+    private void OnDisable()
+    {
+        battleEvent.OnShowDamage -= ShowDamageText;
+        battleEvent.OnShowHeal -= ShowHealText;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
