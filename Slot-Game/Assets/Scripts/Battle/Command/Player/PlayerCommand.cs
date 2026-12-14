@@ -10,10 +10,11 @@ public class PlayerCommand : CommandBase
 {
     #region Config
     public PlayerCommandType playerCommandType; // コマンドの種類
+    [SerializeField] private BattleParticipantManager battleParticipantManager;
     #endregion
 
     /// @brief コマンドを実行します
-    public override void Execute(GameObject user, List<GameObject> target)
+    public override void Execute(IBattleParticipant user, List<IBattleParticipant> target)
     {
         // ターゲットの参照先が存在しない場合処理を抜けます
         if(target.Count < 1)
@@ -26,7 +27,7 @@ public class PlayerCommand : CommandBase
     }
 
     /// @brief コマンド発生の遅延を待機します
-    protected override async void CommandDelayAsync(GameObject user, List<GameObject> target, CancellationToken token)
+    protected override async void CommandDelayAsync(IBattleParticipant user, List<IBattleParticipant> target, CancellationToken token)
     {
         await Awaitable.WaitForSecondsAsync(commandDelay, token);
 
@@ -36,6 +37,6 @@ public class PlayerCommand : CommandBase
             effect.ApplyEffect(user, target);
         }
 
-        BattleStateObserver.PlayerBattleState = CharacterBattleState.IDLE;
+        battleParticipantManager.player.ActionFinished();
     }
 }

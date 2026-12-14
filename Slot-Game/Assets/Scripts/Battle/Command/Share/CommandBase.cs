@@ -16,9 +16,9 @@ public abstract class CommandBase : ScriptableObject
     [SerializeField] protected float commandDelay = 0f; // コマンドの遅延
     #endregion
     /// @brief コマンド実行関数
-    public abstract void Execute(GameObject user, List<GameObject> target);
+    public abstract void Execute(IBattleParticipant user, List<IBattleParticipant> target);
 
     /// @brief コマンド発生の遅延を待機します
-    protected abstract void CommandDelayAsync(GameObject user, List<GameObject> target, CancellationToken token);
+    protected abstract void CommandDelayAsync(IBattleParticipant user, List<IBattleParticipant> target, CancellationToken token);
 
 }

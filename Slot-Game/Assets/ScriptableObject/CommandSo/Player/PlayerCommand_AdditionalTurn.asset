@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bec85986b16fcfb489ba8fc6d5d120f7, type: 3}
   m_Name: PlayerCommand_AdditionalTurn
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCommand
-  playerCommandType: 3
   commandDescription: "\u8FFD\u52A0\u30BF\u30FC\u30F3\u3092\u53D6\u5F97\u3057\u3001\u5F31\u653B\u6483\u3092\u4E0E\u3048\u307E\u3059"
   commandEffects:
   - {fileID: 11400000, guid: cb9b609b3c5106040a45485fcecba7a0, type: 2}
   - {fileID: 11400000, guid: d5836d3b6a43e8e4d92e9f8187642f9b, type: 2}
   commandDelay: 0.3
+  playerCommandType: 3
+  battleParticipantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}

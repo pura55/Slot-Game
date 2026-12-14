@@ -7,5 +7,5 @@ using System.Collections.Generic;
 public abstract class CommandEffect : ScriptableObject
 {
     /// @brief Œø‰Ê‚ğÀsˆ—‚ğs‚¢‚Ü‚·
-    public abstract void ApplyEffect(GameObject user, List<GameObject> target);
+    public abstract void ApplyEffect(IBattleParticipant user, List<IBattleParticipant> target);
 }

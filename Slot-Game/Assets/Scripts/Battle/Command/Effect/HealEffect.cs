@@ -9,10 +9,13 @@ public class HealEffect : CommandEffect
 {
     public  int healAmount = 50; // ‰ñ•œ—Ê
 
-    public override void ApplyEffect(GameObject user, List<GameObject> targets)
+    public override void ApplyEffect(IBattleParticipant user, List<IBattleParticipant> targets)
     {
-        IHealable healable = user.GetComponent<IHealable>();
-
-        healable.Healed(healAmount);
+        IHealable healable;
+        
+        if (user.TryGet<IHealable>(out healable))
+        {
+            healable.Healed(healAmount);
+        }
     }
 }

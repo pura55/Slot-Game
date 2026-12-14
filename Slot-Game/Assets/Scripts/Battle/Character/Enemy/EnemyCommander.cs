@@ -16,23 +16,24 @@ public class EnemyCommander : MonoBehaviour
     [Header("EnemyComponents")]
     [SerializeField] private SimpleEnemyAI enemyAI; // 敵AI
     [SerializeField] private EnemyStatus enemyStatus;
+    [SerializeField] private BattleParticipantManager participantManager;
     #endregion
 
     #region State
     public event Action OnAttack; // 攻撃イベント
+
+    private List<IBattleParticipant> player = new List<IBattleParticipant>();
     #endregion
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        player.Add(participantManager.player);
     }
 
     /// @brief コマンドを指令します
     public void OperateCommand(EnemyCommandType type)
     {
-        enemyAI.ExecuteAction();
-
         OnAttack?.Invoke();
 
         // 指令されたコマンドが存在する場合実行します
@@ -43,22 +44,8 @@ public class EnemyCommander : MonoBehaviour
                 continue;
             }
 
-            command.Execute(gameObject, GetPlayer());
+            command.Execute(enemyStatus, player);
             return;
         }
-    }
-
-    /// @brief 参加している敵を取得します
-    private List<GameObject> GetPlayer()
-    {
-        List<GameObject> player = new List<GameObject>();
-
-        // 参加している敵を追加します
-        foreach (IBattleable joinTarget in enemyAI.EffectTargets)
-        {
-            player.Add(joinTarget.GameObject);
-        }
-
-        return player;
     }
 }

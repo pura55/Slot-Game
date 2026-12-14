@@ -24,7 +24,10 @@ public class PlayerActionState : BattleStateBase
         isEntered = true;
 
         isFinished = false;
-        //BattleStateObserver.PlayerBattleState
+
+        BattleStateObserver.PlayerBattleState = CharacterBattleState.TURN;
+
+        participantManager.player.OnActionFinished += OnActed;
     }
 
     /// @brief 状態処理を行います
@@ -48,8 +51,9 @@ public class PlayerActionState : BattleStateBase
     /// @brief 状態離脱を行います
     public override void Exit()
     {
-        //BattleStateObserver.PlayerBattleState
         CheckTarget();
+
+        participantManager.player.OnActionFinished -= OnActed;
     }
 
     /// @brief 攻撃する場合のターゲット確認を行います
@@ -81,5 +85,6 @@ public class PlayerActionState : BattleStateBase
         }
     }
 
+    /// @brief フラグを行動済みにします
     private void OnActed() => isFinished = true;
 }

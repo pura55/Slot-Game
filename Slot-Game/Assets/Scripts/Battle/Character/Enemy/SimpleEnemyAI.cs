@@ -30,7 +30,6 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
 
     public event Action<IBattleable> OnDead; // 死亡イベント
-    public event Action<IBattleable> OnAct; // 行動時のイベント
     public event Action OnMove; // 移動のイベント
     public event Action OnStop; // 移動停止イベント
 
@@ -82,12 +81,6 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
                 ExecuteDead(true);
                 break;
         }
-    }
-
-    /// @brief 行動実行処理を行います
-    public void ExecuteAction()
-    {
-        OnAct?.Invoke(this);
     }
 
     /// @brief ターン減少処理を行います

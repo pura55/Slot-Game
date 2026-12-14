@@ -16,6 +16,8 @@ public class PlayerCommander : MonoBehaviour
 
     [Header("PlayerComponents")]
     [SerializeField] private PlayerManager playerManager; // プレイヤー管理者
+
+    [SerializeField] private BattleParticipantManager participantManager;
     #endregion
 
     #region State
@@ -44,9 +46,12 @@ public class PlayerCommander : MonoBehaviour
             return;
         }
 
-        BattleStateObserver.PlayerBattleState = CharacterBattleState.ACTION;
+        if(BattleStateObserver.PlayerBattleState != CharacterBattleState.TURN)
+        {
+            return;
+        }
 
-        playerManager.ExecuteAction();
+        BattleStateObserver.PlayerBattleState = CharacterBattleState.ACTION;
 
         // コマンドに攻撃効果が含まれる場合はイベントを呼び出します
         if(type == PlayerCommandType.LIGHT_ATTACK ||
@@ -73,23 +78,9 @@ public class PlayerCommander : MonoBehaviour
                 return;
             }
 
-            command.Execute(gameObject, GetEnemies());
+            command.Execute(participantManager.player, participantManager.enemies);
             return;
         }
-    }
-
-    /// @brief 参加している敵を取得します
-    private List<GameObject> GetEnemies()
-    {
-        List<GameObject> enemies = new List<GameObject>();
-
-        // 参加している敵を追加します
-        foreach (IBattleable joinTarget in playerManager.EffectTargets)
-        {
-            enemies.Add(joinTarget.GameObject);
-        }
-
-        return enemies;
     }
 
     /// @brief デバック時のキー入力を行います 

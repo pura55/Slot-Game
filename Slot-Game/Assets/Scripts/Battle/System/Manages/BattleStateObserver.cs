@@ -1,4 +1,4 @@
-/// <summary>
+　/// <summary>
 /// キャラクターバトルステート
 ///
 /// キャラクターのバトル状態
@@ -6,6 +6,7 @@
 public enum CharacterBattleState
 {
     IDLE,
+    TURN,
     ACTION
 }
 

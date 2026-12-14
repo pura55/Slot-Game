@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 /// <summary>
 /// エネミーステータス
@@ -70,9 +71,14 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     public Vector3 Position { get { return transform.position; } } // 座標
 
     public BattleEvent Event { get { return battleEvent; } } // イベント
+
+    public event Action OnActionFinished; // 行動終了イベント
     #endregion
 
     #region Method
+
+    /// @brief 特定の処理を実行したいときにクラスの参照を取得します
+    public bool TryGet<T>(out T ability) where T : class => TryGetComponent(out ability);
 
     /// @brief バトルへ登録します
     public void RegisterForBattle()
@@ -102,6 +108,12 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     public void LeaveBattle()
     {
 
+    }
+
+    /// @brief 行動を終了を伝えます
+    public void ActionFinished()
+    {
+        OnActionFinished?.Invoke();
     }
     #endregion
 }

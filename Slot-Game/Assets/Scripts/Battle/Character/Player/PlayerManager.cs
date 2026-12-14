@@ -30,7 +30,6 @@ public class PlayerManager : MonoBehaviour, IBattleable
     public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
 
     public event Action<IBattleable> OnDead; // 死亡時のイベント
-    public event Action<IBattleable> OnAct; // 行動時のイベント
 
     // プレイヤー状態
     private PlayerState playerState = PlayerState.SPAWN;
@@ -148,12 +147,6 @@ public class PlayerManager : MonoBehaviour, IBattleable
         }
 
         stageMovement.SetSpeed(state);
-    }
-
-    /// @brief 行動実行処理を行います
-    public void ExecuteAction()
-    {
-        OnAct?.Invoke(this);
     }
 
     /// @brief 死亡時の処理を実行します

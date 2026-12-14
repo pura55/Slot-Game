@@ -14,16 +14,16 @@ public class VisualEffect : CommandEffect
     [SerializeField] private GameObject generateVisualEffect; // エフェクト
     #endregion
 
-    public override void ApplyEffect(GameObject user, List<GameObject> targets)
+    public override void ApplyEffect(IBattleParticipant user, List<IBattleParticipant> targets)
     {
-        foreach (GameObject target in targets)
+        foreach (IBattleParticipant target in targets)
         {
             if (target == null)
             {
                 continue;
             }
 
-            Vector3 targetPosition = target.transform.position;
+            Vector3 targetPosition = target.Position;
 
             Instantiate(generateVisualEffect, targetPosition, Quaternion.identity);
         }

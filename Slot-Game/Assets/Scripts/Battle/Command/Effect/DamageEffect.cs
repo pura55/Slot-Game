@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Threading;
 using UnityEngine;
 
 /// <summary>
@@ -16,17 +15,16 @@ public class DamageEffect : CommandEffect
     public int DamageAmount { set { damageAmount = value; } }
     #endregion
 
-    public override void ApplyEffect(GameObject user, List<GameObject> targets)
+    public override void ApplyEffect(IBattleParticipant user, List<IBattleParticipant> targets)
     {
-        foreach (GameObject target in targets)
+        foreach (IBattleParticipant target in targets)
         {
             if (target == null)
             {
                 continue;
             }
 
-            IDamageable damageable = target.GetComponent<IDamageable>();
-
+            IDamageable damageable = target.Damageable;
             damageable.Damaged(damageAmount);
         }
     }

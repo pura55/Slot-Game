@@ -11,18 +11,21 @@ public class TurnReductionEffect : CommandEffect
 {
     [SerializeField] private int reductionTurn = 1; // å∏è≠É^Å[Éì
 
-    public override void ApplyEffect(GameObject user, List<GameObject> targets)
+    public override void ApplyEffect(IBattleParticipant user, List<IBattleParticipant> targets)
     {
-        foreach (GameObject target in targets)
+        foreach (IBattleParticipant target in targets)
         {
             if(target == null)
             {
                 continue;
             }
 
-            SimpleEnemyAI enemyAI = target.GetComponent<SimpleEnemyAI>();
+            SimpleEnemyAI enemyAI;
 
-            enemyAI.ReduceTurn(reductionTurn);
+            if (target.TryGet<SimpleEnemyAI>(out enemyAI))
+            {
+                enemyAI.ReduceTurn(reductionTurn);
+            }
         }
     }
 }

@@ -64,7 +64,6 @@ public class BattleManager : MonoBehaviour
         }
 
         joinPlayer.OnDead += PlayerDead;
-        joinPlayer.OnAct += PlayerAction;
 
         // プレイヤーマネージャーの取得
         playerManager = player.GetComponent<PlayerManager>();
@@ -82,7 +81,6 @@ public class BattleManager : MonoBehaviour
             IBattleable battleable = enemyObj.GetComponent<IBattleable>();
             joinEnemies.Add(battleable);
             battleable.OnDead += EnemyLeaveBattle;
-            battleable.OnAct += EnemyAction;
 
             // ボスかどうかを確認します
             if(enemy.GetComponent<IAmEnemy>().IsBoss)
@@ -140,7 +138,6 @@ public class BattleManager : MonoBehaviour
     {
         Debug.Log("プレイヤーの参加登録を解除します");
         // イベントの解除
-        joinPlayer.OnAct -= PlayerAction;
         joinPlayer.OnDead -= PlayerDead;
 
 
@@ -190,37 +187,10 @@ public class BattleManager : MonoBehaviour
             }
 
             join.OnDead -= EnemyLeaveBattle;
-            join.OnAct -= EnemyAction;
 
             joinEnemies.Remove(join);
             break;
         }
-    }
-
-    /// @brief プレイヤー行動時の処理を行います
-    private void PlayerAction(IBattleable player)
-    {
-        // ターゲット数が変化していない場合
-        if (player.EffectTargets.Count == JoinEnemies.Count)
-        {
-            return;
-        }
-
-        player.EffectTargets.Clear();
-        player.EffectTargets = new List<IBattleable>(JoinEnemies);
-    }
-
-    /// @brief 敵行動時の処理を行います
-    private void EnemyAction(IBattleable enemy)
-    {
-        // プレイヤーが既に入っている場合処理を行わない
-        if (0 < enemy.EffectTargets.Count)
-        {
-            return;
-        }
-
-        enemy.EffectTargets.Clear();
-        enemy.EffectTargets.Add(joinPlayer);
     }
     
     /// @brief ステージの再スタート待機
