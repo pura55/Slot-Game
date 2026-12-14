@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 /// <summary>
 /// エネミーアクションステート
@@ -19,18 +18,24 @@ public class EnemyActionState : BattleStateBase
         {
             CheckTarget(participant.Battleable);
         }
+        isEntered = true;
     }
 
     /// @brief 状態処理を行います
-    public override void Tick()
+    public override BattleStateBase Tick()
     {
+        if (!isEntered)
+        {
+            return null;
+        }
 
+        return null;
     }
 
     /// @brief 状態離脱を行います
     public override void Exit()
     {
-
+        isEntered = false;
     }
 
     /// @brief 攻撃する場合のターゲット確認を行います

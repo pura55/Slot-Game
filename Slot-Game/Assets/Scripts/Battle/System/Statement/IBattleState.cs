@@ -8,7 +8,7 @@ public interface IBattleState
     void Enter();
 
     /// @brief ó‘Ôˆ—‚ğs‚¢‚Ü‚·
-    void Tick();
+    BattleStateBase Tick();
 
     /// @brief ó‘Ô—£’E‚ğs‚¢‚Ü‚·
     void Exit();

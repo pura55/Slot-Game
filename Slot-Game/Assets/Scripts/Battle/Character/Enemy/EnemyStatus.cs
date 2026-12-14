@@ -42,12 +42,12 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
         {
             Debug.Log("“Gƒf[ƒ^‚Ìæ“¾¬Œ÷");
         }
+        RegisterForBattle();
     }
 
     private void Start()
     {
         enemyHealth.ResetHealth();
-        RegisterForBattle();
     }
 
     #endregion

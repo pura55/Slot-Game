@@ -34,4 +34,10 @@ public class BattleParticipantManager : ScriptableObject
     {
         enemies.Remove(participant);
     }
+
+    /// @brief Q‰ÁÒi“Gj‚ğ‹ó‚É‚µ‚Ü‚·
+    public void ClearEnemies()
+    {
+        enemies.Clear();
+    }
 }

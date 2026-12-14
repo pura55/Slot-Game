@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 /// <summary>
 /// バトル状態
@@ -14,16 +13,29 @@ public enum BattleState
     TURN_END
 }
 
+/// <summary>
+/// バトルステートの基底クラス
+/// </summary>
 public abstract class BattleStateBase : ScriptableObject, IBattleState
 {
     public abstract void Enter();
 
-    public abstract void Tick();
+    public abstract BattleStateBase Tick();
 
     public abstract void Exit();
 
-    [SerializeField] protected BattleState stateType;
+    #region Config
+    [SerializeField] protected BattleState stateType; // ステートの種類
 
-    public BattleState State{ get { return stateType;}}
+    [SerializeField] protected BattleStateBase nextState; // 次のステート
+    #endregion
+
+    #region State
+    protected bool isEntered = false; // 遷移完了フラグ
+    #endregion
+
+    #region Property
+    public BattleState State { get { return stateType; } }
+    #endregion
 }
 

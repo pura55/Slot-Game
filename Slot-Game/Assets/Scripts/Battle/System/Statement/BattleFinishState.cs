@@ -12,18 +12,24 @@ public class BattleFinishState : BattleStateBase
     /// @brief ó‘Ô“Ë“ü‚ğs‚¢‚Ü‚·
     public override void Enter()
     {
-
+        isEntered = true;
     }
 
     /// @brief ó‘Ôˆ—‚ğs‚¢‚Ü‚·
-    public override void Tick()
+    public override BattleStateBase Tick()
     {
+        if (!isEntered)
+        {
+            return null;
+        }
 
+        return null;
     }
 
     /// @brief ó‘Ô—£’E‚ğs‚¢‚Ü‚·
     public override void Exit()
     {
         participantManager.player.LeaveBattle();
+        isEntered = false;
     }
 }

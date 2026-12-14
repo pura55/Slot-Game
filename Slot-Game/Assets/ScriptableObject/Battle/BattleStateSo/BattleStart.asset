@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BattleStart
   m_EditorClassIdentifier: Assembly-CSharp::BattleStartState
   stateType: 2
+  nextState: {fileID: 11400000, guid: 49f2337632a3fa945a58483994894550, type: 2}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
   waitStart: 2

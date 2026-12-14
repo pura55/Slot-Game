@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 /// <summary>
 /// プレイヤーアクションステート
@@ -13,16 +12,37 @@ public class PlayerActionState : BattleStateBase
     [SerializeField] private BattleParticipantManager participantManager; // 参加者マネージャー
     [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
+
+    #region State
+    private bool isFinished; // 終了フラグ
+    #endregion
+
     /// @brief 状態突入を行います
     public override void Enter()
     {
         CheckTarget();
+        isEntered = true;
+
+        isFinished = false;
         //BattleStateObserver.PlayerBattleState
     }
 
     /// @brief 状態処理を行います
-    public override void Tick()
+    public override BattleStateBase Tick()
     {
+        if (!isEntered)
+        {
+            return null;
+        }
+
+        if (isFinished)
+        {
+            return nextState;
+        }
+        else
+        {
+            return null;
+        }
     }
 
     /// @brief 状態離脱を行います
@@ -60,4 +80,6 @@ public class PlayerActionState : BattleStateBase
             participantManager.player.Battleable.EffectTargets.Add(participant.Battleable);
         }
     }
+
+    private void OnActed() => isFinished = true;
 }

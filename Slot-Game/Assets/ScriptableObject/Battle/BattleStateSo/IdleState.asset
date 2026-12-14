@@ -13,3 +13,6 @@ MonoBehaviour:
   m_Name: IdleState
   m_EditorClassIdentifier: Assembly-CSharp::IdleState
   stateType: 0
+  nextState: {fileID: 11400000, guid: 9531cd952fc36a648a09a5c22734f664, type: 2}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
+  battleParticipantManager: {fileID: 0}

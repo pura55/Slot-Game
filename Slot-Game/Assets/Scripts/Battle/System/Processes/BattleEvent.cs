@@ -1,8 +1,5 @@
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEngine.GraphicsBuffer;
 
 /// <summary>
 /// バトルイベント
@@ -14,9 +11,6 @@ public class BattleEvent : ScriptableObject
 {
     #region State
     public event Action OnBattleStart; // バトル開始イベント
-    public event Action OnPlayerAction; // プレイヤーの行動
-    public event Action OnEnemyAction; // 敵の行動
-    public event Action OnTurnEnd; // ターン終了
     public event Action OnBattleEnd; // バトル終了イベント
 
     public event Action<Vector3, int, DamagedTarget> OnShowDamage; // ダメージイベント
@@ -27,24 +21,6 @@ public class BattleEvent : ScriptableObject
     public void EventStartBattle()
     {
         OnBattleStart?.Invoke();
-    }
-
-    /// @brief プレイヤーの行動イベントを発動します
-    public void EventPlayerAction()
-    {
-        OnPlayerAction?.Invoke();
-    }
-
-    /// @brief 敵の行動イベントを発動します
-    public void EventEnemyAction()
-    {
-        OnEnemyAction?.Invoke();
-    }
-
-    /// @brief ターン終了イベントを発動します
-    public void EventTurnEnd()
-    {
-        OnTurnEnd?.Invoke();
     }
 
     /// @brief バトル終了イベントを発動します
