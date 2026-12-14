@@ -38,5 +38,7 @@ public class PlayerCommand : CommandBase
         }
 
         battleParticipantManager.player.ActionFinished();
+
+        BattleStateObserver.PlayerBattleState = CharacterBattleState.IDLE;
     }
 }

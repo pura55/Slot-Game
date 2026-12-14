@@ -15,4 +15,4 @@ MonoBehaviour:
   stateType: 0
   nextState: {fileID: 11400000, guid: 9531cd952fc36a648a09a5c22734f664, type: 2}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
-  battleParticipantManager: {fileID: 0}
+  battleParticipantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}

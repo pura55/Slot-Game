@@ -157,6 +157,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: af6b7fccc20b803458ec1ba0813cf4ed, type: 2}
   - {fileID: 11400000, guid: 4528933692a30a14c972346e87ff3b19, type: 2}
   playerManager: {fileID: 5075082389928881493}
+  participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
 --- !u!114 &6309702127871437713
 MonoBehaviour:
   m_ObjectHideFlags: 0

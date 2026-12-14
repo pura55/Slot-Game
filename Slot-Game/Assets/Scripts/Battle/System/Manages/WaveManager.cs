@@ -11,7 +11,6 @@ public class WaveManager : MonoBehaviour
 {
     #region Config
     [Header("ENEMY")]
-    [SerializeField] private List<GameObject> waveEnemies; // ウェーブの敵
     [SerializeField] private EnemyPrefabData enemyPrefabData; // 敵プレハブのデータ
     [SerializeField] private Vector3 enemyGeneratePosition = new Vector3(2f, 0f, 0f); // 生成座標
 
@@ -20,6 +19,7 @@ public class WaveManager : MonoBehaviour
     #endregion
 
     #region State
+    private List<GameObject> waveEnemies = new List<GameObject>(); // ウェーブの敵
     public static event Action<List<GameObject>, GameObject, Vector3> OnStart; // ウェーブバトルを始めるイベント 
     #endregion
 

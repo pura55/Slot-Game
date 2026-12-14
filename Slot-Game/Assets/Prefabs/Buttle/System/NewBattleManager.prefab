@@ -71,3 +71,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d53a36fcc2de594597cc2e1eebbb2e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleStateMachine
+  initialState: {fileID: 11400000, guid: 9fabed679e28ff74892db3e162eab4e3, type: 2}
