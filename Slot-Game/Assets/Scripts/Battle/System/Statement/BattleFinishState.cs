@@ -1,18 +1,21 @@
 using UnityEngine;
 
 /// <summary>
-/// バトルスタートステート
+/// バトルフィニッシュステート
 /// 
-/// バトル開始状態を管理します
+/// バトル終了状態を管理します
 /// </summary>
 [CreateAssetMenu(menuName = "BattleState/BattleFinishState_Create")]
 public class BattleFinishState : BattleStateBase
 {
     [SerializeField] private BattleParticipantManager participantManager;
+    [SerializeField] private BattleEvent battleEvent;
+
     /// @brief 状態突入を行います
     public override void Enter()
     {
         isEntered = true;
+        battleEvent.ShowState(BattleState.IDLE);
     }
 
     /// @brief 状態処理を行います

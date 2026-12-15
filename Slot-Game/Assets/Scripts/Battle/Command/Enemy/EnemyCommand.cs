@@ -36,6 +36,8 @@ public class EnemyCommand : CommandBase
             effect.ApplyEffect(user, target);
         }
 
+        user.ActionFinished();
+
         BattleStateObserver.EnemyBattleState = CharacterBattleState.IDLE;
     }
 }

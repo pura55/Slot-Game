@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// class explanation
+/// バトルステータスUI
 /// </summary>
 public class BattleStateUI : MonoBehaviour
 {
@@ -21,19 +21,16 @@ public class BattleStateUI : MonoBehaviour
     [SerializeField] private Sprite enemyTurn; // 敵ターンスプライト
 
     [Header("Settings")]
-    [SerializeField] private Vector3 movementStartingPosition = new Vector3(0, 320, 0); // 開始座標
-    [SerializeField] private Vector3 stopPosition = new Vector3(-390, 320,0); // 停止座標
+    [SerializeField] private Vector3 movementStartingPosition = new Vector3(0, 380, 0); // 開始座標
+    [SerializeField] private Vector3 stopPosition = new Vector3(-350, 380,0); // 停止座標
     [SerializeField] private float startAlpha = 0f; // 演出開始時のα値
-    [SerializeField] private float startSpeed = 500f; // 演出開始時のスピード
-    [SerializeField] private float decelerateSpeed = 30f; // 減速スピード
+    [SerializeField] private float duration = 0.5f;
     #endregion
 
     // member values
     #region State
-    private Vector3 currentSpeed = new Vector3(); // 現在の速度
-    private BattleState battleState = BattleState.IDLE;
-    private Color changeAlphaRate = new Color (0f, 0f, 0f, 0.3f) ; // α値の変更速度
-    private Color currentColor = new Color(1f, 1f, 1f, 0f);
+    private float elapsed;
+    private float alpha = 0f;
     private bool isStop = false; // 停止フラグ
     #endregion
 
@@ -43,9 +40,20 @@ public class BattleStateUI : MonoBehaviour
 
     // default method
     #region Unity Lifecycle
+
+    private void OnEnable()
+    {
+        battleEvent.OnShowState += OnEnterState;
+    }
+
+    private void OnDisable()
+    {
+        battleEvent.OnShowState -= OnEnterState;
+    }
+
     private void Awake()
     {
-        SetState(BattleState.IDLE);
+        OnEnterState(BattleState.IDLE);
     }
 
     private void Start()
@@ -60,35 +68,17 @@ public class BattleStateUI : MonoBehaviour
     #endregion
 
     #region Public Methods
-    /// @brief 状態設定を行います
-    public void SetState(BattleState input)
-    {
-        battleState = (battleState, input) switch
-        {
-            (BattleState.IDLE, BattleState.START) => BattleState.START,
-            (BattleState.START, BattleState.PLAYER_ACTION) => BattleState.PLAYER_ACTION,
-            (BattleState.ENEMY_ACTION, BattleState.PLAYER_ACTION) => BattleState.PLAYER_ACTION,
-            (BattleState.PLAYER_ACTION, BattleState.ENEMY_ACTION) =>BattleState.ENEMY_ACTION,
-            (BattleState.PLAYER_ACTION, BattleState.IDLE) => BattleState.IDLE,
-            (BattleState.ENEMY_ACTION, BattleState.IDLE) => BattleState.IDLE,
-            _ => battleState
-        };
-
-        OnEnterState(battleState);
-    }
-    #endregion
-
-    #region Private Methods
     /// @brief 各状態に入った際の処理を行います
-    private void OnEnterState(BattleState state)
+    public void OnEnterState(BattleState state)
     {
+
         switch (state)
         {
             case BattleState.IDLE:
                 stateUI.sprite = null;
                 isStop = true;
-                currentColor = new Color(1f, 1f, 1f, startAlpha);
-                stateUI.color = currentColor;
+                alpha = startAlpha;
+                stateUI.color = new Color(1f, 1f, 1f, alpha);
                 break;
             case BattleState.START:
                 SetMovementEffect(battleStart);
@@ -101,54 +91,33 @@ public class BattleStateUI : MonoBehaviour
                 break;
         }
     }
+    #endregion
+
+    #region Private Methods
+
 
     /// @brief 演出の設定をします
     private void SetMovementEffect(Sprite sprite)
     {
         isStop = false;
-        currentColor = new Color(1f, 1f, 1f, startAlpha);
+        elapsed = 0f;
         stateUI.sprite = sprite;
-        currentSpeed.y = startSpeed;
-        rectTransform.position = movementStartingPosition;
+        rectTransform.anchoredPosition = movementStartingPosition;
+        stateUI.color = new Color(1f, 1f, 1f, 0f);
     }
-
     /// @brief 演出を反映します
     private void ApplyEffect()
     {
-        if(isStop)
-        {
-            return;
-        }
+        if (isStop) return;
 
-        ChangeAlpha();
+        elapsed += Time.unscaledDeltaTime;
+        float t = Mathf.Clamp01(elapsed / duration);
+        float eased = 1f - (1f - t) * (1f - t); // 終わりに向けて減速
 
-        if (rectTransform.position.y <= stopPosition.y)
-        {
-            isStop = true;
-            return;
-        }
+        rectTransform.anchoredPosition = Vector2.Lerp(movementStartingPosition, stopPosition, eased);
+        stateUI.color = new Color(1f, 1f, 1f, t);
 
-        rectTransform.position -= currentSpeed * Time.deltaTime;
-
-
-        if (currentSpeed.y > 0f)
-        {
-            currentSpeed.y -= decelerateSpeed * Time.deltaTime;
-        }
-
-    }
-
-    /// @brief α値を変更します
-    private void ChangeAlpha()
-    {
-        currentColor += changeAlphaRate * Time.deltaTime;
-
-        if (currentColor.a >= 1f)
-        {
-            currentColor.a = 1f;
-        }
-
-        stateUI.color = currentColor;
+        if (t >= 1f) isStop = true;
     }
     #endregion
 }

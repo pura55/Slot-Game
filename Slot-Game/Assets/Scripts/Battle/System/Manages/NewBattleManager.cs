@@ -51,8 +51,8 @@ public class NewBattleManager : MonoBehaviour
 
         isBoss = false;
 
-        //joinPlayer.ObjectReset();
-        //PlayerLeaveBattle();
+        participantManager.player.Battleable.ObjectReset();
+        participantManager.player.LeaveBattle();
 
         battleStateMachine.ResetState();
 

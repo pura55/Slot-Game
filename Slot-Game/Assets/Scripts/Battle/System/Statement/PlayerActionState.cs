@@ -20,9 +20,9 @@ public class PlayerActionState : BattleStateBase
     /// @brief ó‘Ô“Ë“ü‚ğs‚¢‚Ü‚·
     public override void Enter()
     {
-        isEntered = true;
-
         isFinished = false;
+
+        battleEvent.ShowState(BattleState.PLAYER_ACTION);
 
         BattleStateObserver.PlayerBattleState = CharacterBattleState.TURN;
 
@@ -34,11 +34,6 @@ public class PlayerActionState : BattleStateBase
     /// @brief ó‘Ôˆ—‚ğs‚¢‚Ü‚·
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
-        {
-            return null;
-        }
-
         if (isFinished)
         {
             return nextState;

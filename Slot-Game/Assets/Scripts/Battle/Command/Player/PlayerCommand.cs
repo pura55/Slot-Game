@@ -37,7 +37,7 @@ public class PlayerCommand : CommandBase
             effect.ApplyEffect(user, target);
         }
 
-        battleParticipantManager.player.ActionFinished();
+        user.ActionFinished();
 
         BattleStateObserver.PlayerBattleState = CharacterBattleState.IDLE;
     }

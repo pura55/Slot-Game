@@ -134,18 +134,15 @@ public class PlayerManager : MonoBehaviour, IBattleable
         switch (state)
         {
             case PlayerState.SPAWN:
-                StageMovementObserver.StageStop();
                 break;
             case PlayerState.IDLE:
-                StageMovementObserver.StageStop();
+
                 playerAnimation.ChangeClip(MotionClipName.IDLE);
                 break;
             case PlayerState.MOVE:
-                StageMovementObserver.StageMove();
                 playerAnimation.ChangeClip(MotionClipName.MOVE);
                 break;
             case PlayerState.BATTLE:
-                StageMovementObserver.StageStop();
                 playerAnimation.ChangeClip(MotionClipName.IDLE);
                 break;
             case PlayerState.DEAD:

@@ -38,12 +38,15 @@ public class StageMovement : MonoBehaviour
         switch (state)
         {
             case PlayerState.MOVE:
+                StageMovementObserver.StageMove();
                 currentVelocity = moveSpeed;
                 break;
             case PlayerState.BATTLE:
+                StageMovementObserver.StageStop();
                 currentVelocity = stopMovement;
                 break;
             default:
+                StageMovementObserver.StageStop();
                 currentVelocity = stopMovement;
                 break;
         }

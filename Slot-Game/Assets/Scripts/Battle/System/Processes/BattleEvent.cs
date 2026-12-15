@@ -15,6 +15,8 @@ public class BattleEvent : ScriptableObject
 
     public event Action<Vector3, int, DamagedTarget> OnShowDamage; // ダメージイベント
     public event Action<Vector3, int> OnShowHeal; // 回復イベント
+
+    public event Action<BattleState> OnShowState; // ステートUIを表示します
     #endregion
 
     /// @brief バトル開始イベントを発動します
@@ -39,5 +41,11 @@ public class BattleEvent : ScriptableObject
     public void EventShowHeal(Vector3 position, int healAmount)
     {
         OnShowHeal?.Invoke(position, healAmount);
+    }
+
+    /// @brief ステートを表示します
+    public void ShowState(BattleState state)
+    {
+        OnShowState?.Invoke(state);
     }
 }

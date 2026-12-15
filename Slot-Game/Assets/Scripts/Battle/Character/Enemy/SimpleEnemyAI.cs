@@ -108,7 +108,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         if (currentWaitTurn == activeTurn)
         {
             canAction = true;
-            StartCoroutine(WaitAction());
+            //StartCoroutine(WaitAction());
         }
     }
 
@@ -119,6 +119,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         {
             return;
         }
+        canAction = false;
 
         StartCoroutine(WaitAction());
     }

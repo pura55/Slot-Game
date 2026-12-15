@@ -26,9 +26,9 @@ public class BattleStartState : BattleStateBase
         startedAt = Time.time;
         participantManager.player.Ready();
 
-        CheckTarget();
 
         Debug.Log("バトル準備に入ります！");
+        battleEvent.ShowState(BattleState.START);
     }
 
     /// @brief 状態処理を行います
@@ -73,21 +73,4 @@ public class BattleStartState : BattleStateBase
         }
     }
 
-    /// @brief 攻撃する場合のターゲット確認を行います
-    private void CheckTarget()
-    {
-        participantManager.player.Battleable.EffectTargets.Clear();
-
-        foreach (IBattleParticipant participant in participantManager.enemies)
-        {
-            participantManager.player.Battleable.EffectTargets.Add(participant.Battleable);
-        }
-
-        foreach (IBattleParticipant participant in participantManager.enemies)
-        {
-            participant.Battleable.EffectTargets.Clear();
-            participant.Battleable.EffectTargets.Add(participantManager.player.Battleable);
-        }
-
-    }
 }

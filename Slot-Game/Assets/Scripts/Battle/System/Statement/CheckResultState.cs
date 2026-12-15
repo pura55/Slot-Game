@@ -16,10 +16,6 @@ public class CheckResultState : BattleStateBase
     [SerializeField] private BattleStateBase enemyAction;
     #endregion
 
-    #region State
-    private int currentEnemyCount; // 現在の敵の数
-    #endregion
-
 
     public override void Enter()
     {
@@ -41,6 +37,7 @@ public class CheckResultState : BattleStateBase
     {
         if(participantManager == null)
         {
+            Debug.LogError("参加者マネージャーがありません");
             return null;
         }
 
@@ -66,7 +63,7 @@ public class CheckResultState : BattleStateBase
     private bool CheckEnemiesDead()
     {
         // 敵の参加人数全員が倒れているか判定するため
-        currentEnemyCount = participantManager.enemies.Count;
+        int currentEnemyCount = participantManager.enemies.Count;
         int deadCount = 0;
 
         for(int i = currentEnemyCount; 0 < i; i--)
@@ -94,7 +91,7 @@ public class CheckResultState : BattleStateBase
         foreach (IBattleParticipant enemy in participantManager.enemies)
         {
             SimpleEnemyAI enemyAI;
-            if (enemy.TryGet<SimpleEnemyAI>(out enemyAI))
+            if (!enemy.TryGet<SimpleEnemyAI>(out enemyAI))
             {
                 continue;
             }
