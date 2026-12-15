@@ -27,6 +27,8 @@ public class PlayerActionState : BattleStateBase
         BattleStateObserver.PlayerBattleState = CharacterBattleState.TURN;
 
         participantManager.player.OnActionFinished += OnActed;
+
+        Debug.Log("プレイヤーのターンを開始します。");
     }
 
     /// @brief 状態処理を行います
@@ -50,6 +52,7 @@ public class PlayerActionState : BattleStateBase
     /// @brief 状態離脱を行います
     public override void Exit()
     {
+        Debug.Log("プレイヤーのターンを終了します。");
         BattleStateObserver.PlayerBattleState = CharacterBattleState.IDLE;
 
         participantManager.player.OnActionFinished -= OnActed;

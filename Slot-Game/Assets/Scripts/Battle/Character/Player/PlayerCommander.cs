@@ -27,7 +27,7 @@ public class PlayerCommander : MonoBehaviour
     private void Update()
     {
         // 敵の行動中やプレイヤーが既に行動中の場合、処理を受け付けない
-        if (BattleStateObserver.EnemyBattleState != CharacterBattleState.IDLE || BattleStateObserver.PlayerBattleState != CharacterBattleState.IDLE)
+        if (BattleStateObserver.EnemyBattleState != CharacterBattleState.IDLE || BattleStateObserver.PlayerBattleState != CharacterBattleState.TURN)
         {
             return;
         }
@@ -46,10 +46,12 @@ public class PlayerCommander : MonoBehaviour
             return;
         }
 
-        if(BattleStateObserver.PlayerBattleState != CharacterBattleState.TURN)
+
+        if (BattleStateObserver.PlayerBattleState != CharacterBattleState.TURN)
         {
             return;
         }
+
 
         BattleStateObserver.PlayerBattleState = CharacterBattleState.ACTION;
 

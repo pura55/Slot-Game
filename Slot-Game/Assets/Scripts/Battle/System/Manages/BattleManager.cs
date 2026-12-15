@@ -39,12 +39,10 @@ public class BattleManager : MonoBehaviour
 
     private void OnEnable()
     {
-        WaveManager.OnStart += StartWaveBattle;
     }
 
     private void OnDisable()
     {
-        WaveManager.OnStart -= StartWaveBattle;
     }
 
     /// @brief ウェーブバトルを開始します

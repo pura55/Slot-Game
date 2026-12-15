@@ -42,6 +42,7 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
     private void OnDisable()
     {
         PlayerLevelManager.OnLevelUp -= UpdateStatus;
+        UnregisterForBattle();
     }
 
     private void Start()
@@ -98,7 +99,7 @@ public class PlayerStatus : MonoBehaviour ,IBattleParticipant
     #region Method
 
     /// @brief 特定の処理を実行したいときにクラスの参照を取得します
-   　public bool TryGet<T>(out T ability) where T : class => TryGetComponent(out ability);
+    public bool TryGet<T>(out T ability) where T : class => TryGetComponent(out ability);
 
     /// @brief バトルへ登録します
     public void RegisterForBattle()

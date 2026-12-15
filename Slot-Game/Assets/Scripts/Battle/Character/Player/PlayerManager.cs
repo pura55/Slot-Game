@@ -26,18 +26,25 @@ public class PlayerManager : MonoBehaviour, IBattleable
     #endregion
 
     #region State
-    public GameObject GameObject { get { return gameObject; } } // このオブジェクトの取得用ゲッター
-    public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
 
     public event Action<IBattleable> OnDead; // 死亡時のイベント
 
     // プレイヤー状態
     private PlayerState playerState = PlayerState.SPAWN;
-    public PlayerState State { get { return playerState; } private set { playerState = value; } }
 
     // ステージの移動（ステージの移動であるが実質的なプレイヤーの移動）
     private StageMovement stageMovement;
+    private bool isDead = false;
+    #endregion
+
+    #region Property
+    public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
+
+    public PlayerState State { get { return playerState; } private set { playerState = value; } }
+
     public StageMovement Movement { set { stageMovement = value; } }
+
+    public bool IsDead { get { return isDead; } } // 死亡フラグ
     #endregion
 
     private void OnEnable()

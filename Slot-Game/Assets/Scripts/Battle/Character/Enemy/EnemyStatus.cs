@@ -107,7 +107,8 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     /// @brief バトルから離脱します
     public void LeaveBattle()
     {
-
+        UnregisterForBattle();
+        simpleEnemyAI.ExecuteDead(true);
     }
 
     /// @brief 行動を終了を伝えます

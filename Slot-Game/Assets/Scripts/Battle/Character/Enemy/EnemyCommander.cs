@@ -23,6 +23,8 @@ public class EnemyCommander : MonoBehaviour
     public event Action OnAttack; // 攻撃イベント
 
     private List<IBattleParticipant> player = new List<IBattleParticipant>();
+
+    private EnemyCommandType usingCommand = EnemyCommandType.LIGHT_ATTACK; // 使用するコマンド
     #endregion
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -32,14 +34,14 @@ public class EnemyCommander : MonoBehaviour
     }
 
     /// @brief コマンドを指令します
-    public void OperateCommand(EnemyCommandType type)
+    public void OperateCommand()
     {
         OnAttack?.Invoke();
 
         // 指令されたコマンドが存在する場合実行します
         foreach (EnemyCommand command in enemyCommands)
         {
-            if (command.enemyCommandType != type)
+            if (command.enemyCommandType != usingCommand)
             {
                 continue;
             }

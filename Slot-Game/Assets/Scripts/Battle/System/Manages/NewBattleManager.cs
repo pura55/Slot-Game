@@ -10,7 +10,6 @@ public class NewBattleManager : MonoBehaviour
     #region Config
     [Header("State")]
     [SerializeField] private BattleStateMachine battleStateMachine; // ステートマシーン
-    [SerializeField] private List<BattleStateBase> battleStates; // 各ステート
 
     [Header("Event")]
     [SerializeField] private BattleEvent battleEvent; // バトルイベント

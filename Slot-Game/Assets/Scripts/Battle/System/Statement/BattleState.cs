@@ -7,9 +7,10 @@ public enum BattleState
 { 
     IDLE,      // 待機
     FINISHING,        // 終了
-    START,
-    PLAYER_ACTION,
-    ENEMY_ACTION,
+    START, // 開始
+    PLAYER_ACTION, // プレイヤーの行動
+    ENEMY_ACTION, // 敵の行動
+    CHECK_RESULT, // 結果確認
     TURN_END
 }
 

@@ -7,9 +7,9 @@ using System.Collections.Generic;
 /// </summary>
 public interface IBattleable
 {
-    GameObject GameObject { get; } // ゲームオブジェクトを返す
-
     List<IBattleable> EffectTargets { get; set; }
+
+    bool IsDead { get;} // 死亡フラグ
 
     event Action<IBattleable> OnDead; // 死亡時のイベント処理
 

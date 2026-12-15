@@ -20,7 +20,6 @@ public class WaveManager : MonoBehaviour
 
     #region State
     private List<GameObject> waveEnemies = new List<GameObject>(); // ウェーブの敵
-    public static event Action<List<GameObject>, GameObject, Vector3> OnStart; // ウェーブバトルを始めるイベント 
     #endregion
 
     private void OnTriggerEnter2D(Collider2D collider)

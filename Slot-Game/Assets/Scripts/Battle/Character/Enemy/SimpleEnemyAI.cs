@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -26,8 +27,6 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     #endregion
 
     #region State
-    public GameObject GameObject { get { return gameObject; } } // このオブジェクトの取得用ゲッター
-    public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
 
     public event Action<IBattleable> OnDead; // 死亡イベント
     public event Action OnMove; // 移動のイベント
@@ -40,12 +39,24 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
 
     private const float resetTime = 0.5f; // リセット時間
 
-    public bool IsBoss { get {return isBoss; } } // ボスかどうかのフラグ
+    private bool canAction = false; // 行動可能フラグ
+    private bool isDead = false;
     #endregion
+
+    #region Property
+    public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
+    public bool IsBoss { get { return isBoss; } } // ボスかどうかのフラグ
+
+    public bool CanAction { get { return canAction; } }
+
+    public bool IsDead { get { return isDead; } } // 死亡フラグ
+    #endregion
+
     void Start()
     {
         EffectTargets = new List<IBattleable>();
         SetState(CharacterStateInput.MOVE);
+        canAction = false;
     }
 
     /// @brief 状態設定を行います
@@ -78,7 +89,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
                 leftTurnManager.ChangeLeftTurn(currentWaitTurn);
                 break;
             case EnemyState.DEAD:
-                ExecuteDead(true);
+                isDead = true;
                 break;
         }
     }
@@ -96,6 +107,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
 
         if (currentWaitTurn == activeTurn)
         {
+            canAction = true;
             StartCoroutine(WaitAction());
         }
     }
@@ -109,15 +121,15 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         Debug.Log("条件が満たされました！処理を再開します。");
 
         BattleStateObserver.EnemyBattleState = CharacterBattleState.ACTION;
-
-        enemyCommander.OperateCommand(EnemyCommandType.LIGHT_ATTACK);
+        
+        enemyCommander.OperateCommand();
         currentWaitTurn = waitingTurn;
         leftTurnManager.ChangeLeftTurn(currentWaitTurn);
     }
 
     /// @brief 死亡時の処理を実行します
     /// @param isDefeated 討伐されたかどうかのフラグ
-    private void ExecuteDead(bool isDefeated)
+    public void ExecuteDead(bool isDefeated)
     {
         Debug.Log("敵が死亡します");
         OnDead?.Invoke(this);

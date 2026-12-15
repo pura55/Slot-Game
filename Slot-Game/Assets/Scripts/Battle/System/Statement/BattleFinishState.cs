@@ -23,12 +23,13 @@ public class BattleFinishState : BattleStateBase
             return null;
         }
 
-        return null;
+        return nextState;
     }
 
     /// @brief 状態離脱を行います
     public override void Exit()
     {
+        Debug.Log("バトルを終了します");
         participantManager.player.LeaveBattle();
         isEntered = false;
     }
