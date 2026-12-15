@@ -112,6 +112,17 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         }
     }
 
+    /// @brief 行動を実行します
+    public void ExecuteAction()
+    {
+        if (!canAction)
+        {
+            return;
+        }
+
+        StartCoroutine(WaitAction());
+    }
+
     // @brief 行動待機を行います
     IEnumerator WaitAction()
     {

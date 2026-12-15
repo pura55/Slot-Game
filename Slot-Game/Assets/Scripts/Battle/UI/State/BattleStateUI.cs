@@ -13,6 +13,7 @@ public class BattleStateUI : MonoBehaviour
     [Header("Components")]
     [SerializeField] private RectTransform rectTransform; // UIのトランスフォーム
     [SerializeField] private Image stateUI;
+    [SerializeField] private BattleEvent battleEvent;
 
     [Header("Sprites")]
     [SerializeField] private Sprite battleStart; // バトル開始スプライト

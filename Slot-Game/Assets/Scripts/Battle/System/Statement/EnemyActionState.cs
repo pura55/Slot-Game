@@ -14,10 +14,6 @@ public class EnemyActionState : BattleStateBase
     /// @brief 状態突入を行います
     public override void Enter()
     {
-        foreach(IBattleParticipant participant in participantManager.enemies)
-        {
-            CheckTarget(participant.Battleable);
-        }
         isEntered = true;
     }
 
@@ -29,7 +25,7 @@ public class EnemyActionState : BattleStateBase
             return null;
         }
 
-        return null;
+        return ActEnemy();
     }
 
     /// @brief 状態離脱を行います
@@ -39,14 +35,24 @@ public class EnemyActionState : BattleStateBase
     }
 
     /// @brief 攻撃する場合のターゲット確認を行います
-    private void CheckTarget(IBattleable battleable)
+    private BattleStateBase ActEnemy()
     {
-        if (battleable.EffectTargets.Count ==
-            participantManager.enemies.Count)
+        SimpleEnemyAI enemyAI;
+        foreach(IBattleParticipant participant in participantManager.enemies)
         {
-            return;
+
+           if(!participant.TryGet<SimpleEnemyAI>(out  enemyAI))
+            {
+                continue;
+            }
+           
+           if(enemyAI.CanAction)
+            {
+                enemyAI.ExecuteAction();
+                break;
+            }
         }
-        battleable.EffectTargets.Clear();
-        battleable.EffectTargets.Add(participantManager.player.Battleable);
+
+        return nextState;
     }
 }
