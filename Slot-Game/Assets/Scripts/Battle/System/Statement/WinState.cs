@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -8,30 +9,44 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/WinState_Create")]
 public class WinState : BattleStateBase
 {
-    [SerializeField] private BattleParticipantManager participantManager;
+
+    #region State
+    private bool isFinished;
+    #endregion
 
     /// @brief 状態突入を行います
     public override void Enter()
     {
-        isEntered = true;
+        isFinished = false;
+
+        if(!participantManager.WasBossBattle)
+        {
+            isFinished = true;
+            return;
+        }
+
+        battleEvent.OnWonBoss += OnFinishedWin;
+        battleEvent.WinBoss();
     }
 
     /// @brief 状態処理を行います
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
+        if(isFinished)
         {
-            return null;
+            return nextState;
         }
 
-        return nextState;
+        return null;
     }
 
     /// @brief 状態離脱を行います
     public override void Exit()
     {
         Debug.Log("バトルを終了します");
-        participantManager.player.LeaveBattle();
-        isEntered = false;
+        battleEvent.OnWonBoss -= OnFinishedWin;
     }
+
+    /// @brief 勝利状態の終了フラグを設定します
+    public void OnFinishedWin() => isFinished = true;
 }

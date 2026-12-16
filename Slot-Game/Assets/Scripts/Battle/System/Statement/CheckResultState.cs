@@ -9,9 +9,9 @@ using UnityEngine;
 public class CheckResultState : BattleStateBase
 {
     #region Config
-    [SerializeField] private BattleParticipantManager participantManager; // 参加者マネージャー
     [Header("本ステートの遷移先は以下の3つです")]
-    [SerializeField] private BattleStateBase battleFinish;
+    [SerializeField] private BattleStateBase winBattle;
+    [SerializeField] private BattleStateBase loseBattle;
     [SerializeField] private BattleStateBase playerAction;
     [SerializeField] private BattleStateBase enemyAction;
     #endregion
@@ -43,12 +43,12 @@ public class CheckResultState : BattleStateBase
 
         if(CheckEnemiesDead())
         {
-            return battleFinish;
+            return winBattle;
         }
 
         if (participantManager.player.Battleable.IsDead)
         {
-            return battleFinish;
+            return loseBattle;
         }
 
         if(CheckEnemiesAction())

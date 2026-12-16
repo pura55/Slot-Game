@@ -8,10 +8,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/EnemyActionState_Create")]
 public class EnemyActionState : BattleStateBase
 {
-    #region Config
-    [SerializeField] private BattleParticipantManager participantManager; // 参加者マネージャー
-    [SerializeField] private BattleEvent battleEvent; // バトルイベント
-    #endregion
 
     #region State
     private IBattleParticipant actor; // 行動する敵

@@ -10,8 +10,6 @@ using System.Threading;
 public class BattleStartState : BattleStateBase
 {
     #region Config
-    [SerializeField] private BattleEvent battleEvent; // バトルイベント
-    [SerializeField] private BattleParticipantManager participantManager; // 参加者マネージャー
     [SerializeField] private float waitStart = 2f; // スタート待機時間
     #endregion
 
@@ -25,7 +23,6 @@ public class BattleStartState : BattleStateBase
         isEntered = true;
         startedAt = Time.time;
         participantManager.player.Ready();
-
 
         Debug.Log("バトル準備に入ります！");
         battleEvent.ShowState(BattleState.START);
@@ -52,6 +49,11 @@ public class BattleStartState : BattleStateBase
     /// @brief 状態離脱を行います
     public override void Exit()
     {
+        if(participantManager.WasBossBattle)
+        {
+            battleEvent.StartBossBattle();
+        }
+
         participantManager.player.StartBattle();
         foreach (IBattleParticipant enemy in participantManager.enemies)
         {

@@ -11,6 +11,8 @@ public class BattleParticipantManager : ScriptableObject
 
     public List<IBattleParticipant> enemies = new List<IBattleParticipant>(); // 参加する敵
 
+    public bool WasBossBattle {  get; private set; } // ボス戦のフラグ
+
     /// @brief プレイヤーを登録します
     public void RegisterPlayer(IBattleParticipant participant)
     {
@@ -21,6 +23,16 @@ public class BattleParticipantManager : ScriptableObject
     public void RegisterEnemy(IBattleParticipant participant)
     {
         enemies.Add(participant);
+
+        IAmEnemy enemy;
+
+        if(participant.TryGet<IAmEnemy>(out enemy))
+        {
+            if(enemy.IsBoss)
+            {
+                WasBossBattle = true;
+            }
+        }
     }
 
     /// @brief プレイヤーの登録を解除します
@@ -40,4 +52,7 @@ public class BattleParticipantManager : ScriptableObject
     {
         enemies.Clear();
     }
+
+    /// @brief ボスフラグをリセットします
+    public void ResetBossFlag() => WasBossBattle = false;
 }

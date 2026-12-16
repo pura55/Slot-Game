@@ -17,6 +17,9 @@ public class StageManager : MonoBehaviour
     [Header("Components")]
     [SerializeField] private BattleFader battleFader; // バトルフェーダー
 
+    [Header("Event")]
+    [SerializeField] private BattleEvent battleEvent; // イベント
+
     [Header("Settings")]
     [SerializeField] private GameObject player; // プレイヤー 
     [SerializeField] private Vector3 floorGeneratePosition = new Vector3(0, 0, 0f);
@@ -30,7 +33,6 @@ public class StageManager : MonoBehaviour
     private int currentStageNumber = initStageNumber; // 現在のステージ番号
     #endregion
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         GenerateStage();
@@ -46,9 +48,11 @@ public class StageManager : MonoBehaviour
     }
 
     /// @brief ステージ遷移の待機をします
-   IEnumerator WaitNextStage()
-    {
+    IEnumerator WaitNextStage()
+   {
         yield return new WaitForSeconds(nextStageInterval);
+
+        battleEvent.WonBoss();
 
         currentStageNumber++;
 
@@ -71,7 +75,7 @@ public class StageManager : MonoBehaviour
         GenerateStage();
 
         battleFader.OrderFadeOut();
-    }
+   }
 
     /// @brief ステージを生成します
     /// @param stageNum ステージ番号

@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +9,7 @@ public class NewBattleManager : MonoBehaviour
     #region Config
     [Header("State")]
     [SerializeField] private BattleStateMachine battleStateMachine; // ステートマシーン
+    [SerializeField] private StageManager stageManager; // ステージマネージャー
 
     [Header("Event")]
     [SerializeField] private BattleEvent battleEvent; // バトルイベント
@@ -24,14 +24,25 @@ public class NewBattleManager : MonoBehaviour
     [SerializeField] private float fadeInTime = 1f; // フェードインの時間
     #endregion
 
-    #region State
-    private bool isBoss = false;
-    #endregion
-
-    private void Start()
+    private void OnEnable()
     {
+        battleEvent.OnLose += BattleReset;
+        battleEvent.OnWinBoss += NextStage;
     }
 
+    private void OnDisable()
+    {
+        battleEvent.OnLose -= BattleReset;
+        battleEvent.OnWinBoss -= NextStage;
+    }
+
+    /// @brief 次のステージへ遷移します
+    private void NextStage()
+    {
+        stageManager.ChangeNextStage();
+    }
+
+    /// @brief バトルをリセットします
     private void BattleReset()
     {
         StartCoroutine(WaitRestartStage());
@@ -44,12 +55,12 @@ public class NewBattleManager : MonoBehaviour
 
         yield return new WaitForSeconds(fadeInTime);
 
-        //foreach (IBattleable enemy in JoinEnemies)
-        //{
-        //    enemy.ObjectReset();
-        //}
+        battleEvent.PlayerLost();
 
-        isBoss = false;
+        foreach (IBattleParticipant enemy in participantManager.enemies)
+        {
+            enemy.Battleable.ObjectReset();
+        }
 
         participantManager.player.Battleable.ObjectReset();
         participantManager.player.LeaveBattle();

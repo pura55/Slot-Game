@@ -47,7 +47,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     public List<IBattleable> EffectTargets { get; set; } // 行動によって効果を受ける対象
     public bool IsBoss { get { return isBoss; } } // ボスかどうかのフラグ
 
-    public bool CanAction { get { return canAction; } }
+    public bool CanAction { get { return canAction; } } // 行動フラグ
 
     public bool IsDead { get { return isDead; } } // 死亡フラグ
     #endregion

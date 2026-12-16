@@ -11,7 +11,11 @@ public class BattleEvent : ScriptableObject
 {
     #region State
     public event Action OnBattleStart; // バトル開始イベント
-    public event Action OnBattleEnd; // バトル終了イベント
+    public event Action OnLose; // 敗北イベント
+    public event Action OnLost;
+    public event Action OnBossBattle; // ボスバトルのイベント
+    public event Action OnWinBoss; // ボス勝利イベント
+    public event Action OnWonBoss; // ボス勝利終了イベント
 
     public event Action<Vector3, int, DamagedTarget> OnShowDamage; // ダメージイベント
     public event Action<Vector3, int> OnShowHeal; // 回復イベント
@@ -23,12 +27,6 @@ public class BattleEvent : ScriptableObject
     public void EventStartBattle()
     {
         OnBattleStart?.Invoke();
-    }
-
-    /// @brief バトル終了イベントを発動します
-    public void EventBattleEnd()
-    {
-        OnBattleEnd?.Invoke();
     }
 
     /// @brief ダメージイベントを開始します
@@ -48,4 +46,36 @@ public class BattleEvent : ScriptableObject
     {
         OnShowState?.Invoke(state);
     }
+
+    /// @brief ボスバトルを開始します
+    public void StartBossBattle()
+    {
+        OnBossBattle?.Invoke();
+    }
+
+    /// @brief ボス勝利イベントを開始します
+    public void WinBoss()
+    {
+        OnWinBoss?.Invoke();
+    }
+
+
+    /// @brief ボス勝利イベントを終了します
+    public void WonBoss()
+    {
+        OnWonBoss?.Invoke();
+    }
+
+    /// @brief プレイヤー敗北イベントを開始します
+    public void PlayerLose()
+    {
+        OnLose?.Invoke();
+    }
+
+    /// @brief プレイヤー敗北イベントを終了します
+    public void PlayerLost()
+    {
+        OnLost?.Invoke();
+    }
+
 }

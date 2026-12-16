@@ -29,6 +29,9 @@ public abstract class BattleStateBase : ScriptableObject, IBattleState
     [SerializeField] protected BattleState stateType; // ステートの種類
 
     [SerializeField] protected BattleStateBase nextState; // 次のステート
+
+    [SerializeField] protected BattleParticipantManager participantManager; // 参加者管理者
+    [SerializeField] protected BattleEvent battleEvent; // バトルイベント
     #endregion
 
     #region State

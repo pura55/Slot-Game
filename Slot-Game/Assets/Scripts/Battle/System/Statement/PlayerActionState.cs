@@ -8,10 +8,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/PlayerActionState_Create")]
 public class PlayerActionState : BattleStateBase
 {
-    #region Config
-    [SerializeField] private BattleParticipantManager participantManager; // 参加者マネージャー
-    [SerializeField] private BattleEvent battleEvent; // バトルイベント
-    #endregion
 
     #region State
     private bool isFinished; // 終了フラグ

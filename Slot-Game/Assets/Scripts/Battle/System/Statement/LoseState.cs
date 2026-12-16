@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -8,30 +9,43 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/LoseState_Create")]
 public class LoseState : BattleStateBase
 {
-    [SerializeField] private BattleParticipantManager participantManager;
+
+    #region State
+    private bool isFinished = true;
+    #endregion
 
     /// @brief 状態突入を行います
     public override void Enter()
     {
-        isEntered = true;
+        isFinished = false;
+
+        battleEvent.OnLost += OnFinishedLose;
+
+        battleEvent.PlayerLose();
     }
 
     /// @brief 状態処理を行います
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
+        if (isFinished)
         {
-            return null;
+            return nextState;
         }
 
-        return nextState;
+        return null;
     }
 
     /// @brief 状態離脱を行います
     public override void Exit()
     {
         Debug.Log("バトルを終了します");
+
+        battleEvent.OnLost -= OnFinishedLose;
+
         participantManager.player.LeaveBattle();
         isEntered = false;
     }
+
+    /// @brief 勝利状態の終了フラグを設定します
+    public void OnFinishedLose() => isFinished = true;
 }

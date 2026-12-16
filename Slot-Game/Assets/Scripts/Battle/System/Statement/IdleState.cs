@@ -8,10 +8,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/IdleState_Create")]
 public class IdleState : BattleStateBase
 {
-    #region Config
-    [SerializeField] private BattleEvent battleEvent; // イベント
-    [SerializeField] private BattleParticipantManager battleParticipantManager; // 参加者管理
-    #endregion 
 
     #region State
     private bool isStartRequested; // 開始リクエストが来たかどうか
@@ -23,7 +19,8 @@ public class IdleState : BattleStateBase
         isEntered = true;
         isStartRequested = false;
 
-        battleParticipantManager.ClearEnemies();
+        participantManager.ClearEnemies();
+        participantManager.ResetBossFlag();
 
         battleEvent.OnBattleStart += OnStartRequested;
     }

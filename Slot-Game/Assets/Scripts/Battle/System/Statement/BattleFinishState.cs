@@ -8,9 +8,6 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/BattleFinishState_Create")]
 public class BattleFinishState : BattleStateBase
 {
-    [SerializeField] private BattleParticipantManager participantManager;
-    [SerializeField] private BattleEvent battleEvent;
-
     /// @brief ó‘Ô“Ë“ü‚ğs‚¢‚Ü‚·
     public override void Enter()
     {
@@ -21,11 +18,6 @@ public class BattleFinishState : BattleStateBase
     /// @brief ó‘Ôˆ—‚ğs‚¢‚Ü‚·
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
-        {
-            return null;
-        }
-
         return nextState;
     }
 

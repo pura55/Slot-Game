@@ -15,6 +15,8 @@ MonoBehaviour:
   stateType: 5
   nextState: {fileID: 11400000, guid: eb6ef6ca03446c24a8c9066823125b6f, type: 2}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
-  battleFinish: {fileID: 11400000, guid: 03bd4b75379c7fd4bbbaa0af9f36a3e1, type: 2}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
+  winBattle: {fileID: 11400000, guid: 531e5faab27360b49869d3c42bb7208e, type: 2}
+  loseBattle: {fileID: 11400000, guid: 9830d2e8b40a9444cbbd9c294901e9da, type: 2}
   playerAction: {fileID: 11400000, guid: 49f2337632a3fa945a58483994894550, type: 2}
   enemyAction: {fileID: 11400000, guid: eb6ef6ca03446c24a8c9066823125b6f, type: 2}

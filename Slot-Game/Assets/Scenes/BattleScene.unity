@@ -308,6 +308,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 33728151}
     - target: {fileID: 2878083779747600371, guid: e747e7db6f1a7aa4ea9109f02f373168, type: 3}
+      propertyPath: stageManager
+      value: 
+      objectReference: {fileID: 5625871949289776991}
+    - target: {fileID: 2878083779747600371, guid: e747e7db6f1a7aa4ea9109f02f373168, type: 3}
       propertyPath: battleStates.Array.size
       value: 6
       objectReference: {fileID: 0}
@@ -825,6 +829,10 @@ PrefabInstance:
       value: StageManager
       objectReference: {fileID: 0}
     - target: {fileID: 7863625227185544363, guid: c9d7e9979d54f6b4684a2a380c23862b, type: 3}
+      propertyPath: battleEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
+    - target: {fileID: 7863625227185544363, guid: c9d7e9979d54f6b4684a2a380c23862b, type: 3}
       propertyPath: battleFader
       value: 
       objectReference: {fileID: 33728151}
@@ -833,6 +841,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c9d7e9979d54f6b4684a2a380c23862b, type: 3}
+--- !u!114 &5625871949289776991 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7863625227185544363, guid: c9d7e9979d54f6b4684a2a380c23862b, type: 3}
+  m_PrefabInstance: {fileID: 5625871949289776990}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c579f07c0c1f6014e86a3f967e2bd936, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageManager
 --- !u!1001 &6920157949461109303
 PrefabInstance:
   m_ObjectHideFlags: 0
