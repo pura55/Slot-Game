@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: light_overlay
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 7105436657649231154, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: 8147456387405935461, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: -1181392668543756994, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: -8120370386129202839, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: -7036175142340110027, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: 9183507484981712433, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: 6362094575752040800, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}
+  - {fileID: -2687837961268627466, guid: 44c8349bbf7a2bc41bc6141dec79f6f9, type: 3}

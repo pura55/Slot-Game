@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Bowl_great
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 7678792549888252434, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: 4529741303507024592, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: -7116318501198510313, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: 4138817830636962870, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: -625710778457540130, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: -1633461870622961458, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: -7690948230903821133, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}
+  - {fileID: 3763092735123055578, guid: 645404997c9357f4ab0c175eb34998fa, type: 3}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Brazier_large
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: 4826346827514395387, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: 7985200889129921787, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: 4256441617628054531, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: 2726010935887626537, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: 4877551998175943427, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: 2578019827930702217, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: -1465596485443022420, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}
+  - {fileID: -4429458990370436355, guid: a0566fb26b790df4e8a0964cf2de082a, type: 3}

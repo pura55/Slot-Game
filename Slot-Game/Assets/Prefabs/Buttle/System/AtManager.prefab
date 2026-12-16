@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7140920166776962606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6956331432715299660}
+  - component: {fileID: 7863625227185544363}
+  - component: {fileID: 4787236904504515031}
+  m_Layer: 0
+  m_Name: AtManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6956331432715299660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7140920166776962606}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.27157, y: -0.18775, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7863625227185544363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7140920166776962606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c579f07c0c1f6014e86a3f967e2bd936, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StageManager
+  stages:
+  - {fileID: 6674513159994892422, guid: b72796df559870742b4716b12792597f, type: 3}
+  - {fileID: 6674513159994892422, guid: ff635a572bf6b204bb91db684ab49acf, type: 3}
+  - {fileID: 6674513159994892422, guid: 36fd64f2948606b46b3382deb4d044da, type: 3}
+  - {fileID: 6674513159994892422, guid: 5887fc0078525a64bb5bff5eb0568f79, type: 3}
+  - {fileID: 6674513159994892422, guid: d786370e1cc20064e83f74f81a6cf3be, type: 3}
+  stageBackGrounds:
+  - {fileID: 7893053266596974328, guid: 0557d4f5a31fd7c4cb1dbbd87ddcab02, type: 3}
+  - {fileID: 7893053266596974328, guid: 62a82df67f146104abba4b6aaa5578f4, type: 3}
+  - {fileID: 7893053266596974328, guid: c0d10336f793cfb458087e5f318c19a1, type: 3}
+  - {fileID: 7893053266596974328, guid: 45a7e24c6b139fa41b072597772cad29, type: 3}
+  - {fileID: 7893053266596974328, guid: 837ad16cdd564a64a8730f4bc0c96e96, type: 3}
+  battleFader: {fileID: 0}
+  battleEvent: {fileID: 0}
+  player: {fileID: 6135197554462265708, guid: f6143f3c10eddf34f8d51d2171da57d2, type: 3}
+  floorGeneratePosition: {x: 0, y: -1, z: 0}
+  playerGeneratePosition: {x: -2, y: 0, z: 0}
+  nextStageInterval: 1
+--- !u!114 &4787236904504515031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7140920166776962606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d53a36fcc2de594597cc2e1eebbb2e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleStateMachine
+  initialState: {fileID: 0}

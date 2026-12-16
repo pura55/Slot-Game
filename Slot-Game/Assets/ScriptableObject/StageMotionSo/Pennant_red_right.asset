@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e10738172feb4e4a84d8118f0f16359, type: 3}
+  m_Name: Pennant_red_right
+  m_EditorClassIdentifier: Assembly-CSharp::MotionClip
+  clip:
+  - {fileID: -3779765903155489126, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: 3357133447780096320, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: -251604954197473131, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: -2850066564300523068, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: -8841608926522260294, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: 5029938438816459302, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: 6186403388432490643, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}
+  - {fileID: -4827549275178148872, guid: 4dd9ea90891a09a4cba15cd4e229e2cf, type: 3}

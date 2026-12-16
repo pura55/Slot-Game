@@ -37,9 +37,5 @@ public abstract class BattleStateBase : ScriptableObject, IBattleState
     #region State
     protected bool isEntered = false; // ‘JˆÚŠ®—¹ƒtƒ‰ƒO
     #endregion
-
-    #region Property
-    public BattleState State { get { return stateType; } }
-    #endregion
 }
 

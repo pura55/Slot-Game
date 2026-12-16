@@ -10,7 +10,7 @@ public class PlayerActionState : BattleStateBase
 {
 
     #region State
-    private bool isFinished; // 終了フラグ
+    protected bool isFinished; // 終了フラグ
     #endregion
 
     /// @brief 状態突入を行います
@@ -50,5 +50,5 @@ public class PlayerActionState : BattleStateBase
     }
 
     /// @brief フラグを行動済みにします
-    private void OnActed() => isFinished = true;
+    protected void OnActed() => isFinished = true;
 }

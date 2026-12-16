@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 /// <summary>
@@ -8,26 +9,38 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/TurnEndState_Create")]
 public class TurnEndState : BattleStateBase
 {
+    #region Config
+    [SerializeField] private BattleStateBase finishBattle;
+    #endregion
+
+    #region State
+    private int currentTurn = 2;
+    #endregion
+
     /// @brief ó‘Ô“Ë“ü‚ðs‚¢‚Ü‚·
     public override void Enter()
     {
-        isEntered = true;
     }
 
     /// @brief ó‘Ôˆ—‚ðs‚¢‚Ü‚·
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
-        {
-            return null;
-        }
 
-        return null;
+        return CheckTurn();
     }
 
     /// @brief ó‘Ô—£’E‚ðs‚¢‚Ü‚·
     public override void Exit()
     {
-        isEntered = false;
+    }
+
+    private BattleStateBase CheckTurn()
+    {
+        if(currentTurn >= 0)
+        {
+            return nextState;
+        }
+
+        return finishBattle;
     }
 }
