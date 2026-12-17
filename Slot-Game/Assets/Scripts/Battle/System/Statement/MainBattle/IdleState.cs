@@ -1,26 +1,24 @@
 using UnityEngine;
 
 /// <summary>
-/// バトルスタートステート
+/// アイドルステート
 /// 
-/// バトル開始状態を管理します
+/// 待機状態を管理します
 /// </summary>
 [CreateAssetMenu(menuName = "BattleState/IdleState_Create")]
 public class IdleState : BattleStateBase
 {
 
     #region State
-    private bool isStartRequested; // 開始リクエストが来たかどうか
+    protected bool isStartRequested; // 開始リクエストが来たかどうか
     #endregion
 
     /// @brief 状態突入を行います
     public override void Enter()
     {
-        isEntered = true;
         isStartRequested = false;
 
-        participantManager.ClearEnemies();
-        participantManager.ResetBossFlag();
+        ParticipantReset();
 
         battleEvent.OnBattleStart += OnStartRequested;
     }
@@ -28,11 +26,6 @@ public class IdleState : BattleStateBase
     /// @brief 状態処理を行います
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
-        {
-            return null;
-        }
-
         if(isStartRequested)
         {
             return nextState;
@@ -50,5 +43,12 @@ public class IdleState : BattleStateBase
     }
 
     /// @brief スターとのリクエストを行います
-    private void OnStartRequested() => isStartRequested = true;
+    protected void OnStartRequested() => isStartRequested = true;
+    
+    /// @brief 参加者のリセットを行います
+    protected void ParticipantReset()
+    {
+        participantManager.ClearEnemies();
+        participantManager.ResetBossFlag();
+    }
 }
