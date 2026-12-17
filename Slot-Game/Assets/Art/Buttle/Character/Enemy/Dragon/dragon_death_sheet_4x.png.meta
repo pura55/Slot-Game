@@ -1,37 +1,37 @@
 fileFormatVersion: 2
-guid: 220040c07cb7e8e47baa4e70f123ddfc
+guid: 543cb1296dcbd594ca775c350d5f25b5
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5027522821150389128
-    second: dragon_death_sheet_0
+      213: -6135070633891478280
+    second: dragon_death_sheet_4x_0
   - first:
-      213: -1736754702969376003
-    second: dragon_death_sheet_1
+      213: -9106273369871831237
+    second: dragon_death_sheet_4x_1
   - first:
-      213: 7453946248376653376
-    second: dragon_death_sheet_2
+      213: -1744974262159545922
+    second: dragon_death_sheet_4x_2
   - first:
-      213: -2340745976897558446
-    second: dragon_death_sheet_3
+      213: 3580565794852723067
+    second: dragon_death_sheet_4x_3
   - first:
-      213: 2742321727939460755
-    second: dragon_death_sheet_4
+      213: 3955472759239920648
+    second: dragon_death_sheet_4x_4
   - first:
-      213: 7133190320723011059
-    second: dragon_death_sheet_5
+      213: 7527219849807463946
+    second: dragon_death_sheet_4x_5
   - first:
-      213: 802957690713570599
-    second: dragon_death_sheet_6
+      213: 5662119146436589131
+    second: dragon_death_sheet_4x_6
   - first:
-      213: -4343761490624607834
-    second: dragon_death_sheet_7
+      213: -5072905128048601686
+    second: dragon_death_sheet_4x_7
   - first:
-      213: -7191139651759652392
-    second: dragon_death_sheet_8
+      213: -9083864689240406029
+    second: dragon_death_sheet_4x_8
   - first:
-      213: 8721213822580866856
-    second: dragon_death_sheet_9
+      213: -2247391450354812729
+    second: dragon_death_sheet_4x_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,13 +140,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: dragon_death_sheet_0
+      name: dragon_death_sheet_4x_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -155,20 +155,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 87c492191a6aa3ab0800000000000000
-      internalID: -5027522821150389128
+      spriteID: 8f4c7f273c9dbdaa0800000000000000
+      internalID: -6135070633891478280
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_death_sheet_1
+      name: dragon_death_sheet_4x_1
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fa0310e9400a180800000000000000
+      internalID: -9106273369871831237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_death_sheet_4x_2
       rect:
         serializedVersion: 2
         x: 1728
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -177,20 +199,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: df27583accec5e7e0800000000000000
-      internalID: -1736754702969376003
+      spriteID: eb9e7c1672b98c7e0800000000000000
+      internalID: -1744974262159545922
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_death_sheet_2
+      name: dragon_death_sheet_4x_3
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b795c19ae99b0b130800000000000000
+      internalID: 3580565794852723067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_death_sheet_4x_4
       rect:
         serializedVersion: 2
         x: 3456
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -199,20 +243,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0469855ce9cb17760800000000000000
-      internalID: 7453946248376653376
+      spriteID: 80cca3d7489a4e630800000000000000
+      internalID: 3955472759239920648
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_death_sheet_3
+      name: dragon_death_sheet_4x_5
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a060b0e829e067860800000000000000
+      internalID: 7527219849807463946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_death_sheet_4x_6
       rect:
         serializedVersion: 2
         x: 5184
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -221,20 +287,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 258a8919feff38fd0800000000000000
-      internalID: -2340745976897558446
+      spriteID: b467a4f4d53e39e40800000000000000
+      internalID: 5662119146436589131
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_death_sheet_4
+      name: dragon_death_sheet_4x_7
       rect:
         serializedVersion: 2
-        x: 6912
+        x: 6048
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -243,74 +309,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 39ebaa5051fae0620800000000000000
-      internalID: 2742321727939460755
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_death_sheet_5
-      rect:
-        serializedVersion: 2
-        x: 8640
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3f523fdadce2ef260800000000000000
-      internalID: 7133190320723011059
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_death_sheet_6
-      rect:
-        serializedVersion: 2
-        x: 10368
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 72d76a4f3cda42b00800000000000000
-      internalID: 802957690713570599
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_death_sheet_7
-      rect:
-        serializedVersion: 2
-        x: 12096
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6a98c4240fbd7b3c0800000000000000
-      internalID: -4343761490624607834
+      spriteID: aa5d767d9ab6999b0800000000000000
+      internalID: -5072905128048601686
       vertices: []
       indices: 
       edges: []
@@ -319,7 +319,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 32320c9d11793b54ba62228f01335b6e
+    spriteID: 2357310d08a913445a4ef68ef9f94d20
     internalID: 0
     vertices: []
     indices: 
@@ -329,16 +329,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1728.0,"y":1120.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":864.0,"y":560.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      dragon_death_sheet_0: -5027522821150389128
-      dragon_death_sheet_1: -1736754702969376003
-      dragon_death_sheet_2: 7453946248376653376
-      dragon_death_sheet_3: -2340745976897558446
-      dragon_death_sheet_4: 2742321727939460755
-      dragon_death_sheet_5: 7133190320723011059
-      dragon_death_sheet_6: 802957690713570599
-      dragon_death_sheet_7: -4343761490624607834
+      dragon_death_sheet_4x_0: -6135070633891478280
+      dragon_death_sheet_4x_1: -9106273369871831237
+      dragon_death_sheet_4x_2: -1744974262159545922
+      dragon_death_sheet_4x_3: 3580565794852723067
+      dragon_death_sheet_4x_4: 3955472759239920648
+      dragon_death_sheet_4x_5: 7527219849807463946
+      dragon_death_sheet_4x_6: 5662119146436589131
+      dragon_death_sheet_4x_7: -5072905128048601686
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

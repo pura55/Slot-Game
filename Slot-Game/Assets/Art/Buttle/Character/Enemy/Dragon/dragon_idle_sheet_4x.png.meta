@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: db2a2b70b32d2be48aad096d03b108de
+guid: 38a6c5eedec64574db9529392cb6b190
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1168300119333214706
-    second: dragon_idle_sheet_0
+      213: 284803194845074110
+    second: dragon_idle_sheet_4x_0
   - first:
-      213: 595362422810100410
-    second: dragon_idle_sheet_1
+      213: -8892866167199102500
+    second: dragon_idle_sheet_4x_1
   - first:
-      213: -5419679470168869965
-    second: dragon_idle_sheet_2
+      213: -4580883184262519369
+    second: dragon_idle_sheet_4x_2
   - first:
-      213: 7575772775309803012
-    second: dragon_idle_sheet_3
+      213: 5258733083523505326
+    second: dragon_idle_sheet_4x_3
   - first:
-      213: -520066831253438595
-    second: dragon_idle_sheet_4
+      213: 1424496986856434807
+    second: dragon_idle_sheet_4x_4
   - first:
-      213: 6521470623679651225
-    second: dragon_idle_sheet_5
+      213: -9208904652193982521
+    second: dragon_idle_sheet_4x_5
   - first:
-      213: -6134809259655492044
-    second: dragon_idle_sheet_6
+      213: -929289779108424525
+    second: dragon_idle_sheet_4x_6
   - first:
-      213: 4756062407610207177
-    second: dragon_idle_sheet_7
+      213: 3036156922092863121
+    second: dragon_idle_sheet_4x_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -58,7 +58,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -134,13 +134,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: dragon_idle_sheet_0
+      name: dragon_idle_sheet_4x_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,20 +149,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e06e81c3b3d59cfe0800000000000000
-      internalID: -1168300119333214706
+      spriteID: eb213ab2ff2d3f300800000000000000
+      internalID: 284803194845074110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_idle_sheet_1
+      name: dragon_idle_sheet_4x_1
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd9020d5651369480800000000000000
+      internalID: -8892866167199102500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_idle_sheet_4x_2
       rect:
         serializedVersion: 2
         x: 1728
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,20 +193,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ab2463c18f6234800800000000000000
-      internalID: 595362422810100410
+      spriteID: 7b5e874b30f6d60c0800000000000000
+      internalID: -4580883184262519369
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_idle_sheet_2
+      name: dragon_idle_sheet_4x_3
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac5304a0e5caf840800000000000000
+      internalID: 5258733083523505326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_idle_sheet_4x_4
       rect:
         serializedVersion: 2
         x: 3456
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,20 +237,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3b37b109c3e69c4b0800000000000000
-      internalID: -5419679470168869965
+      spriteID: 77c21355674d4c310800000000000000
+      internalID: 1424496986856434807
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_idle_sheet_3
+      name: dragon_idle_sheet_4x_5
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c7198b7206633080800000000000000
+      internalID: -9208904652193982521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_idle_sheet_4x_6
       rect:
         serializedVersion: 2
         x: 5184
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,20 +281,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 40e7a63733d822960800000000000000
-      internalID: 7575772775309803012
+      spriteID: 3b457d69edf7a13f0800000000000000
+      internalID: -929289779108424525
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_idle_sheet_4
+      name: dragon_idle_sheet_4x_7
       rect:
         serializedVersion: 2
-        x: 6912
+        x: 6048
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,74 +303,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d7ffcafe8f958c8f0800000000000000
-      internalID: -520066831253438595
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_idle_sheet_5
-      rect:
-        serializedVersion: 2
-        x: 8640
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 99d1291eafae08a50800000000000000
-      internalID: 6521470623679651225
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_idle_sheet_6
-      rect:
-        serializedVersion: 2
-        x: 10368
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 43e05716b77ccdaa0800000000000000
-      internalID: -6134809259655492044
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_idle_sheet_7
-      rect:
-        serializedVersion: 2
-        x: 12096
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9cb023f9f8de00240800000000000000
-      internalID: 4756062407610207177
+      spriteID: 19e30b762a8922a20800000000000000
+      internalID: 3036156922092863121
       vertices: []
       indices: 
       edges: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 750ffa3920b10f1488f5c6f2b5683032
+    spriteID: a6933f73de86a4c49afd97753dc57855
     internalID: 0
     vertices: []
     indices: 
@@ -323,16 +323,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1728.0,"y":1120.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":864.0,"y":560.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      dragon_idle_sheet_0: -1168300119333214706
-      dragon_idle_sheet_1: 595362422810100410
-      dragon_idle_sheet_2: -5419679470168869965
-      dragon_idle_sheet_3: 7575772775309803012
-      dragon_idle_sheet_4: -520066831253438595
-      dragon_idle_sheet_5: 6521470623679651225
-      dragon_idle_sheet_6: -6134809259655492044
-      dragon_idle_sheet_7: 4756062407610207177
+      dragon_idle_sheet_4x_0: 284803194845074110
+      dragon_idle_sheet_4x_1: -8892866167199102500
+      dragon_idle_sheet_4x_2: -4580883184262519369
+      dragon_idle_sheet_4x_3: 5258733083523505326
+      dragon_idle_sheet_4x_4: 1424496986856434807
+      dragon_idle_sheet_4x_5: -9208904652193982521
+      dragon_idle_sheet_4x_6: -929289779108424525
+      dragon_idle_sheet_4x_7: 3036156922092863121
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

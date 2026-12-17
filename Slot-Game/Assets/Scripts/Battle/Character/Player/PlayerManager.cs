@@ -2,7 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
+
+/// <summary>
+/// プレイヤーが戦うバトルモード
+/// </summary>
+public enum BattleMode
+{
+    NORMAL,
+    AT
+}
+
 
 /// <summary>
 /// プレイヤーマネージャー
@@ -23,6 +32,9 @@ public class PlayerManager : MonoBehaviour, IBattleable
 
     [Header("SpawnTime")]
     [SerializeField] private float spawnPresentationTime = 2f; // スポーンの演出時間
+
+    [Header("Mode")]
+    [SerializeField] private BattleMode battleMode; // バトルモード
     #endregion
 
     #region State
@@ -90,7 +102,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
     /// @brief 入力処理を行います
     private void InputMovement()
     {
-        if (playerState != PlayerState.IDLE)
+        if (playerState != PlayerState.IDLE || battleMode != BattleMode.NORMAL)
         {
             return;
         }
@@ -117,6 +129,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
         {
             (PlayerState.SPAWN, CharacterStateInput.IDLE) => PlayerState.IDLE,
             (PlayerState.IDLE, CharacterStateInput.MOVE) => PlayerState.MOVE,
+            (PlayerState.IDLE, CharacterStateInput.READY) => PlayerState.READY,
             (PlayerState.MOVE, CharacterStateInput.READY) => PlayerState.READY,
             (PlayerState.READY, CharacterStateInput.BATTLE) => PlayerState.BATTLE,
             (PlayerState.BATTLE, CharacterStateInput.LEAVE) => PlayerState.IDLE,
@@ -136,7 +149,6 @@ public class PlayerManager : MonoBehaviour, IBattleable
             case PlayerState.SPAWN:
                 break;
             case PlayerState.IDLE:
-
                 playerAnimation.ChangeClip(MotionClipName.IDLE);
                 break;
             case PlayerState.MOVE:

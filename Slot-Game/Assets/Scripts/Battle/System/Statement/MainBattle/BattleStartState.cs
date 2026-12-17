@@ -10,17 +10,16 @@ using System.Threading;
 public class BattleStartState : BattleStateBase
 {
     #region Config
-    [SerializeField] private float waitStart = 2f; // スタート待機時間
+    [SerializeField] protected float waitStart = 2f; // スタート待機時間
     #endregion
 
     #region State
-    private float startedAt; // 状態開始時間
+    protected float startedAt; // 状態開始時間
     #endregion
 
     /// @brief 状態突入を行います
     public override void Enter()
     {
-        isEntered = true;
         startedAt = Time.time;
         participantManager.player.Ready();
 
@@ -31,11 +30,6 @@ public class BattleStartState : BattleStateBase
     /// @brief 状態処理を行います
     public override BattleStateBase Tick()
     {
-        if (!isEntered)
-        {
-            return null;
-        }
-
         if(WaitForStart())
         {
             return nextState;
@@ -59,11 +53,10 @@ public class BattleStartState : BattleStateBase
         {
             enemy.StartBattle();
         }
-        isEntered = false;
     }
 
     /// @brief スタートを待機します
-    private bool WaitForStart()
+    protected bool WaitForStart()
     {
         if(waitStart <= Time.time - startedAt)
         {
@@ -74,5 +67,4 @@ public class BattleStartState : BattleStateBase
             return false;
         }
     }
-
 }

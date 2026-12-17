@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c87b03ccf9cab747af785d3e7334de1, type: 3}
+  m_Name: CharacterTable
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  entries:
+  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+    weight: 7
+  - character: {fileID: 11400000, guid: 6224eccd9ef6a744fac48c21c76bda36, type: 2}
+    weight: 4
+  - character: {fileID: 11400000, guid: 70cecd57f592f514aa797c6e6b5bb0e5, type: 2}
+    weight: 1

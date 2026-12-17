@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: 1e8bce96c324b154285374a0b0105103
+guid: 581429f5d2ca68849a6719835e59d516
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6445637565672801950
-    second: dragon_attack_sheet_0
+      213: -5931129430073749233
+    second: dragon_attack_sheet_4x_0
   - first:
-      213: 1384975661111430681
-    second: dragon_attack_sheet_1
+      213: -2137356854473611033
+    second: dragon_attack_sheet_4x_1
   - first:
-      213: 6315544201221495663
-    second: dragon_attack_sheet_2
+      213: 3733540885806292667
+    second: dragon_attack_sheet_4x_2
   - first:
-      213: 2729760469343114672
-    second: dragon_attack_sheet_3
+      213: 835777042322557322
+    second: dragon_attack_sheet_4x_3
   - first:
-      213: -6265312963582550363
-    second: dragon_attack_sheet_4
+      213: -8488678186366691364
+    second: dragon_attack_sheet_4x_4
   - first:
-      213: -8084288135224698350
-    second: dragon_attack_sheet_5
+      213: 7135643229846437318
+    second: dragon_attack_sheet_4x_5
   - first:
-      213: -306604848075686441
-    second: dragon_attack_sheet_6
+      213: -7726683542609882090
+    second: dragon_attack_sheet_4x_6
   - first:
-      213: -4507883521510819223
-    second: dragon_attack_sheet_7
+      213: 8233319343162062717
+    second: dragon_attack_sheet_4x_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -134,13 +134,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: dragon_attack_sheet_0
+      name: dragon_attack_sheet_4x_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -149,20 +149,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e9647dc2731837950800000000000000
-      internalID: 6445637565672801950
+      spriteID: f01d693353560bda0800000000000000
+      internalID: -5931129430073749233
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_attack_sheet_1
+      name: dragon_attack_sheet_4x_1
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8aadad3459652e0800000000000000
+      internalID: -2137356854473611033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_attack_sheet_4x_2
       rect:
         serializedVersion: 2
         x: 1728
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -171,20 +193,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 91ecb1f960c683310800000000000000
-      internalID: 1384975661111430681
+      spriteID: bbe91ec87a330d330800000000000000
+      internalID: 3733540885806292667
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_attack_sheet_2
+      name: dragon_attack_sheet_4x_3
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a890017bac6499b00800000000000000
+      internalID: 835777042322557322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_attack_sheet_4x_4
       rect:
         serializedVersion: 2
         x: 3456
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -193,20 +237,42 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f6bd5156df155a750800000000000000
-      internalID: 6315544201221495663
+      spriteID: cd791091a28223a80800000000000000
+      internalID: -8488678186366691364
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_attack_sheet_3
+      name: dragon_attack_sheet_4x_5
+      rect:
+        serializedVersion: 2
+        x: 4320
+        y: 0
+        width: 864
+        height: 560
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cdfae616b5e60360800000000000000
+      internalID: 7135643229846437318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dragon_attack_sheet_4x_6
       rect:
         serializedVersion: 2
         x: 5184
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -215,20 +281,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0b599191fae02e520800000000000000
-      internalID: 2729760469343114672
+      spriteID: 61491e6714e45c490800000000000000
+      internalID: -7726683542609882090
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: dragon_attack_sheet_4
+      name: dragon_attack_sheet_4x_7
       rect:
         serializedVersion: 2
-        x: 6912
+        x: 6048
         y: 0
-        width: 1728
-        height: 1120
+        width: 864
+        height: 560
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,74 +303,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5ae130ffd032d09a0800000000000000
-      internalID: -6265312963582550363
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_attack_sheet_5
-      rect:
-        serializedVersion: 2
-        x: 8640
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 21ad60ef5c6decf80800000000000000
-      internalID: -8084288135224698350
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_attack_sheet_6
-      rect:
-        serializedVersion: 2
-        x: 10368
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7dd3900e388bebbf0800000000000000
-      internalID: -306604848075686441
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: dragon_attack_sheet_7
-      rect:
-        serializedVersion: 2
-        x: 12096
-        y: 0
-        width: 1728
-        height: 1120
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 96ab28b22d7c071c0800000000000000
-      internalID: -4507883521510819223
+      spriteID: d77f6831250a24270800000000000000
+      internalID: 8233319343162062717
       vertices: []
       indices: 
       edges: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 0d4b745d0d291714c94a779d5a72c4e6
+    spriteID: ac608a932e4a8d741aa1708c5072728c
     internalID: 0
     vertices: []
     indices: 
@@ -323,16 +323,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1728.0,"y":1120.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":864.0,"y":560.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      dragon_attack_sheet_0: 6445637565672801950
-      dragon_attack_sheet_1: 1384975661111430681
-      dragon_attack_sheet_2: 6315544201221495663
-      dragon_attack_sheet_3: 2729760469343114672
-      dragon_attack_sheet_4: -6265312963582550363
-      dragon_attack_sheet_5: -8084288135224698350
-      dragon_attack_sheet_6: -306604848075686441
-      dragon_attack_sheet_7: -4507883521510819223
+      dragon_attack_sheet_4x_0: -5931129430073749233
+      dragon_attack_sheet_4x_1: -2137356854473611033
+      dragon_attack_sheet_4x_2: 3733540885806292667
+      dragon_attack_sheet_4x_3: 835777042322557322
+      dragon_attack_sheet_4x_4: -8488678186366691364
+      dragon_attack_sheet_4x_5: 7135643229846437318
+      dragon_attack_sheet_4x_6: -7726683542609882090
+      dragon_attack_sheet_4x_7: 8233319343162062717
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

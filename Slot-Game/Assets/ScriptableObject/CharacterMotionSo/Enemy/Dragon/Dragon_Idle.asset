@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Dragon_Idle
   m_EditorClassIdentifier: Assembly-CSharp::MotionClip
   clip:
-  - {fileID: -1168300119333214706, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: 595362422810100410, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: -5419679470168869965, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: 7575772775309803012, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: -520066831253438595, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: 6521470623679651225, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: -6134809259655492044, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
-  - {fileID: 4756062407610207177, guid: db2a2b70b32d2be48aad096d03b108de, type: 3}
+  - {fileID: 284803194845074110, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: -8892866167199102500, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: -4580883184262519369, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: 5258733083523505326, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: 1424496986856434807, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: -9208904652193982521, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: -929289779108424525, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
+  - {fileID: 3036156922092863121, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
