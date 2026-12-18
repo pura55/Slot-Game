@@ -476,6 +476,7 @@ GameObject:
   - component: {fileID: 4411319549451450294}
   - component: {fileID: 1936904793486841815}
   - component: {fileID: 393343826110802499}
+  - component: {fileID: 3355919193356617550}
   m_Layer: 6
   m_Name: SlotManager
   m_TagString: Untagged
@@ -519,7 +520,6 @@ MonoBehaviour:
   bonus: {fileID: 4411319549451450294}
   coinManager: {fileID: 7118804425181596252}
   betLight: {fileID: 6799440804338649320}
-  betButton: {fileID: 0}
   leverLight: {fileID: 4021410865451376152}
   stopLight:
   - {fileID: 4116401933788815270}
@@ -544,8 +544,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BonusManager
   lampFirstRate: 0.5
-  bonusLamp: {fileID: 7800629735086781979}
-  attackLamp: {fileID: 0}
+  bonusLamp: {fileID: 0}
+  attackLamp: {fileID: 7800629735086781979}
   rotate: 20
   premiumAttackRate: 0.5
   premiumBonusRate: 0.5
@@ -585,7 +585,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReelStopSolver
   maxSlip: 4
-  bonusMaxSlip: 3
+  CTMaxSlip: 2
+  ATMaxSlip: 2
+--- !u!114 &3355919193356617550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2269286199632595155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd710c0427370874cbe414539d0685fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackFlagTrigger
+  killTracker: {fileID: 11400000, guid: 5b3f5437372f0ba429dc60ff51447658, type: 2}
+  bonus: {fileID: 4411319549451450294}
+  killsForAttack: 10
 --- !u!1 &2336155551775908176
 GameObject:
   m_ObjectHideFlags: 0
@@ -1537,7 +1553,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7097137110846030034, guid: 77c58d2e89cf944438618ffc90ef0075, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8240922856701798372, guid: 77c58d2e89cf944438618ffc90ef0075, type: 3}
       propertyPath: m_SizeDelta.x

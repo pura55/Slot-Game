@@ -36,22 +36,11 @@ public class Reelcontroller : MonoBehaviour
     //リールを回す
     public void StartSpin()
     {
-        if(coinManager == null)
-        {
-            Debug.LogError("コインマネジャーが設定されていません");
-        }
-
-        // 3枚消費していなければ回さない
-        if (!coinManager.IsUsed)
-        {
-            Debug.Log("先に3枚消費してください");
-            return;
-        }
-
+        //BETの確認は StopButton.StartAll で済んでいるので、ここでは行わない
         stopping = false;
         spinning = true;
 
-        // 回転イベント開始
+        //回転イベント開始
         OnSpin?.Invoke();
     }
 

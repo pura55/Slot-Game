@@ -10,7 +10,18 @@ using UnityEngine.InputSystem;
 public class CoinManager : MonoBehaviour
 {
     [Header("コイン枚数")]
-    [SerializeField] private int coinsOwned = 0; // コイン保有数
+    [SerializeField] private int coinsOwned = 15000; // コイン保有数(はじめの枚数)
+
+    [Header("BET(企画が調整する値)")]
+    [SerializeField] private int betCost = 300;         // 1回のBETで引かれる枚数
+
+    [Header("払い出し枚数(企画が調整する値)")]
+    [SerializeField] private int coinPayout = 900;      // COIN(小)が入賞したときに増える枚数
+    [SerializeField] private int bigCoinPayout = 1500;  // BIG_COIN(大)が入賞したときに増える枚数
+
+    [Header("増えるときの演出")]
+    [SerializeField] private float coinsPerSecond = 300f;   // 数字が増える速さ(1秒に何枚)
+    [SerializeField] private float maxCountSeconds = 3.0f;  // 増え終わるまでの最大秒数(大量のときは、これに合わせて速くする)
 
     [Header("TMP")]
     [SerializeField] private TMP_Text numberText;
@@ -19,14 +30,25 @@ public class CoinManager : MonoBehaviour
     private bool isUsed = false;
     public bool IsUsed => isUsed;
 
+    // BETを受け付けない状態か(リプレイのあとの無料ゲーム中や、ゲーム中)
+    public bool BetLocked { get; set; }
+
+    // BETに必要な枚数を持っているか
+    public bool HasEnoughCoins => coinsOwned >= betCost;
+
+    // 画面に表示している枚数(実際の枚数に向かって、少しずつ近づく)
+    private float displayedCoins;
+
     void Start()
     {
-        AddGold();
+        displayedCoins = coinsOwned;
         UpdateText();
     }
 
     private void Update()
     {
+        UpdateDisplay();
+
         if (!DebugManager.IsDebug)
         {
             return;
@@ -39,30 +61,35 @@ public class CoinManager : MonoBehaviour
     public void AddGold()
     {
         ChangeCoinsNumber(100);
-        UpdateText();
     }
 
-    // ボタンで3枚消費（1回だけ）
+    // ボタンでBET分を消費（1回だけ）
     public void UseCoin()
     {
+        // BETを受け付けない間は、何もしない
+        if (BetLocked)
+        {
+            return;
+        }
+
         // すでに消費していたら何もしない
         if (isUsed)
+        {
             return;
+        }
 
-        // 3枚未満なら消費できない
-        if (coinsOwned < 3)
+        // 足りなければ消費できない
+        if (coinsOwned < betCost)
         {
             Debug.Log("枚数が足りません");
             return;
         }
 
-        // 3枚消費
-        ChangeCoinsNumber(-3);
+        // BET分を消費
+        ChangeCoinsNumber(-betCost);
         isUsed = true;
 
-        UpdateText();
-
-        Debug.Log("3枚消費しました");
+        Debug.Log(betCost + "枚消費しました");
     }
 
     /// @brief ベットの許可を行います
@@ -71,18 +98,67 @@ public class CoinManager : MonoBehaviour
         isUsed = false;
     }
 
+    /// @brief 入賞した役に応じて、コインを増やします
+    public void PayOut(Role role)
+    {
+        int amount = 0;
+
+        if (role == Role.COIN)
+        {
+            amount = coinPayout;
+        }
+        else if (role == Role.BIG_COIN)
+        {
+            amount = bigCoinPayout;
+        }
+
+        if (amount <= 0)
+        {
+            return;
+        }
+
+        ChangeCoinsNumber(amount);
+
+        Debug.Log(role + " 入賞:" + amount + "枚 増えました");
+    }
+
+    /// @brief 表示する数字を、実際の枚数に向かって、少しずつ近づけます
+    private void UpdateDisplay()
+    {
+        if (Mathf.Approximately(displayedCoins, coinsOwned))
+        {
+            return;
+        }
+
+        // 残りが多いときは、最大秒数で終わるように、速くする
+        float remaining = Mathf.Abs(coinsOwned - displayedCoins);
+        float speed = Mathf.Max(coinsPerSecond, remaining / Mathf.Max(0.01f, maxCountSeconds));
+
+        displayedCoins = Mathf.MoveTowards(displayedCoins, coinsOwned, speed * Time.deltaTime);
+        UpdateText();
+    }
+
     void UpdateText()
     {
         if (numberText == null)
+        {
             return;
+        }
 
-        numberText.text = $"{coinsOwned}";
+        numberText.text = $"{Mathf.RoundToInt(displayedCoins)}";
     }
 
     /// @brief コインの枚数を変更します
     private void ChangeCoinsNumber(int amount)
     {
         coinsOwned += amount;
+
+        // 減ったときは、すぐに表示を変える(増えたときは、少しずつ増やす)
+        if (amount < 0)
+        {
+            displayedCoins = coinsOwned;
+            UpdateText();
+        }
     }
 
     /// @brief デバックインプットを行います。
@@ -94,4 +170,3 @@ public class CoinManager : MonoBehaviour
         }
     }
 }
-

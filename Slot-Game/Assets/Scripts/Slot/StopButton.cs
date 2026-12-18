@@ -18,7 +18,6 @@ public class StopButton : MonoBehaviour
 
     [Header("ボタンの光")]
     [SerializeField] private ButtonLight betLight;          // BETボタン
-    [SerializeField] private Button betButton;              // BETボタン(押せない間は無効にする)
     [SerializeField] private ButtonLight leverLight;        // レバー(Start)
     [SerializeField] private ButtonLight[] stopLight;       // 左・中・右の順(要素数3)
     [SerializeField] private bool glowAllStopButtons;       // ONなら3つ全部を光らせる(OFFなら次に押すボタンだけ)
@@ -42,6 +41,7 @@ public class StopButton : MonoBehaviour
     private bool[] decided = new bool[3];                   // 各リールを止める操作が済んだか
     private bool waitJudge;                                 // 全リールが止まるのを待っているか
     private bool freeNextGame;
+    private Button betButton;                               // BETボタンの Button(自動で探す)
     #endregion
 
     // (ex) get,set
@@ -57,6 +57,14 @@ public class StopButton : MonoBehaviour
 
     // default method
     #region Unity Lifecycle
+    private void Start()
+    {
+        // BETボタンの Button を、betLight の中(自分か子)から探す
+        if (betLight != null)
+        {
+            betButton = betLight.GetComponentInChildren<Button>();
+        }
+    }
     private void Update()
     {
         UpdateBetLight();
@@ -226,69 +234,42 @@ public class StopButton : MonoBehaviour
         return !battling;
     }
 
-    //BETできる状態なら、BETボタンを光らせる
+    //BETできる状態なら、BETボタンを光らせる(BETできない間は、クリックも受け付けない)
     private void UpdateBetLight()
     {
-        if (betLight == null || coinManager == null)
+        if (coinManager == null)
         {
             return;
         }
 
-        //まだBETしていない状態か
-        bool canBet = !coinManager.IsUsed;
+        //BETを受け付けない状態か(無料ゲームの前・ゲーム中)
+        bool locked = freeNextGame || waitJudge;
 
-        //ゲーム中はBETできない
-        if (waitJudge)
-        {
-            canBet = false;
-        }
-
-        foreach (var r in reels)
-        {
-            if(r.IsSpinning)
-            {
-                canBet = false;
-                break;
-            }
-        }
-
-        if(betLight.IsGlowing != canBet)
-        {
-            betLight.SetGlow(canBet);
-        }
-    }
-
-    //レバーを今押せるか調べて、押せるなら光らせる
-    private void UpdateLeverLight()
-    {
-        if (leverLight == null)
-        {
-            return;
-        }
-
-        bool canStart = !waitJudge && CanPressByBattleState();
-
-        //BETしていなければ押せない
-        if (coinManager != null && !coinManager.IsUsed)
-        {
-            canStart = false;
-        }
-
-        //リールが回っている間は押せない
         foreach (var r in reels)
         {
             if (r.IsSpinning)
             {
-                canStart = false;
+                locked = true;
                 break;
             }
         }
 
-        //表示が変わるときだけ切り替える
-        if (leverLight.IsGlowing != canStart)
+        //CoinManager にも伝える(ボタンでもキーでも、コインが引かれなくなる)
+        coinManager.BetLocked = locked;
+
+        //まだBETしていなくて、ロックされていないときだけ、BETできる
+        bool canBet = !coinManager.IsUsed && !locked;
+
+        if (betLight != null && betLight.IsGlowing != canBet)
         {
-            leverLight.SetGlow(canStart);
+            betLight.SetGlow(canBet);
         }
+
+        ////BETできない間は、押されている状態のまま、クリックも受け付けない
+        //if (betButton != null && betButton.interactable != canBet)
+        //{
+        //    betButton.interactable = canBet;
+        //}
     }
 
     //ストップボタンの光を、今の状態にそろえる
@@ -382,8 +363,14 @@ public class StopButton : MonoBehaviour
             Debug.Log("取りこぼし: " + currentRole);
         }
 
+        //コインが入賞したら、枚数を増やす   ← ここ
+        if (hit && coinManager != null)
+        {
+            coinManager.PayOut(currentRole);
+        }
+
         //リプレイが入賞したら、次のゲームはBET不要
-        if(hit && (currentRole == Role.REPLAY))
+        if (hit && (currentRole == Role.REPLAY))
         {
             freeNextGame = true;
             Debug.Log("リプレイで入賞：次のゲームはBET不要");
