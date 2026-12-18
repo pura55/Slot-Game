@@ -256,42 +256,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &871386868 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2269286199632595155, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-  m_PrefabInstance: {fileID: 7928672613378257307}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &871386870 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4411319549451450294, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-  m_PrefabInstance: {fileID: 7928672613378257307}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871386868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94e80d39037cbb54d8fd6ce67399f820, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BonusManager
---- !u!114 &871386872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871386868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd710c0427370874cbe414539d0685fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttackFlagTrigger
-  killTracker: {fileID: 11400000, guid: 5b3f5437372f0ba429dc60ff51447658, type: 2}
-  bonus: {fileID: 871386870}
-  killsForAttack: 10
---- !u!1 &914040810 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7800629735086781979, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-  m_PrefabInstance: {fileID: 7928672613378257307}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7928672613378257307
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -340,41 +304,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4411319549451450294, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      propertyPath: bonusLamp
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 4411319549451450294, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      propertyPath: attackFlag
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4411319549451450294, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      propertyPath: attackLamp
-      value: 
-      objectReference: {fileID: 914040810}
-    - target: {fileID: 4419422121504243612, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -5668518402485374812, guid: 1a07205485fbd034ebcc5e457cf0bc3d, type: 3}
     - target: {fileID: 7215640004254384045, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
       propertyPath: m_Name
       value: Slot
       objectReference: {fileID: 0}
-    - target: {fileID: 7593644641110859006, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      propertyPath: setting
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7800629735086781979, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2269286199632595155, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 871386872}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

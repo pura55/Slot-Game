@@ -1,34 +1,65 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-//ボーナス待ち・ランプ・CZ / AT を管理するスクリプトです
+/// <summary>
+/// ボーナス待ち・ランプ・CZ / AT を管理する
+/// </summary>
 public class BonusManager : MonoBehaviour
 {
+    // setting values: (ex)[SerializeField]
+    #region Config
     [Header("ランプ")]
     [FormerlySerializedAs("pekaFirstRate")]
-    [SerializeField] private float lampFirstRate = 0.5f;    //ボーナス当選時に、すぐランプが点く割合(残りは、停止後に点く)
+    [SerializeField] private float lampFirstRate = 0.5f;    // ボーナス当選時に、すぐランプを点ける確率(残りは、停止後に点く)
     [FormerlySerializedAs("pekaLamp")]
-    [SerializeField] private GameObject bonusLamp;          //金色(ボーナス待ち)
-    [SerializeField] private GameObject attackLamp;         //赤色(AT待ち)
+    [SerializeField] private GameObject bonusLamp;          // 金色(CT待ち)
+    [SerializeField] private GameObject attackLamp;         // 赤色(AT待ち)
 
     [Header("CZ・ATの長さ")]
-    [SerializeField] private int rotate = 20;               //続くゲーム数(7 7 BAR は半分)
+    [SerializeField] private int rotate = 20;               // 消化ゲーム数(7 7 BAR は半分)
 
     [Header("プレミアリプレイ(BAR/7/BARなど)が揃ったとき")]
-    [SerializeField] private float premiumAttackRate = 0.5f;    //赤ランプ(AT待ち)になる確率
-    [SerializeField] private float premiumBonusRate = 0.5f;     //金ランプ(ボーナス待ち)になる確率
-    [SerializeField] private float premiumBigRate = 0.5f;       //金ランプのとき777(大)になる割合
+    [SerializeField] private float premiumAttackRate = 0.5f;    // 赤ランプ(AT待ち)になる確率
+    [SerializeField] private float premiumBonusRate = 0.5f;     // 金ランプ(ボーナス待ち)になる確率
+    [SerializeField] private float premiumBigRate = 0.5f;       // 金ランプのとき777(大)になる割合
+    #endregion
 
-    public Role bonusFlag = Role.None;                      //ボーナス待ち(BIG_BONUS/BONUS)
-    public bool attackFlag;                                 //AT待ち(戦闘側から true にされる)
+    // member values
+    #region State
+    public Role bonusFlag = Role.None;      // ボーナス待ち(BIG_BONUS/BONUS)
+    public bool attackFlag;                 // AT待ち(戦闘側から true にされる)
 
-    public BonusMode Mode { get; private set; }             //今の状態(通常・CZ・AT)
-    public int GamesLeft { get; private set; }              //残りゲーム数
+    private bool lampAfterStop;             // 停止後にランプを点けるか
+    private BonusMode lastGameMode;         // 最後のゲームを遊んでいるモード(通常のときは None)
+    #endregion
 
-    bool lampAfterStop;                                     //停止後にランプを点けるか
+    // (ex) get,set
+    #region Properties
+    //今の状態(通常・CZ・AT)。最後のゲームの最中は、通常になる
+    public BonusMode Mode { get; private set; }
 
-    //---------------- ボーナス当選 ----------------
+    //残りゲーム数
+    public int GamesLeft { get; private set; }
 
+    //今のゲームで有効なモード(最後のゲームの最中も、消えない)
+    public BonusMode ActiveMode
+    {
+        get { return Mode != BonusMode.None ? Mode : lastGameMode; }
+    }
+
+    //CZ・ATが始まったとき(引数:始まったモード)
+    public static event System.Action<BonusMode> OnModeStarted;
+
+    //CZ・ATが終わったとき(最後のゲームが終わった直後。引数:終わったモード)
+    public static event System.Action<BonusMode> OnModeEnded;
+    #endregion
+
+    // default method
+    #region Unity Lifecycle
+    #endregion
+
+    #region Public Methods
+    //当選役が決まったとき(ボーナスなら、ボーナス待ちにする)
     public void OnRoleDrawn(Role role)
     {
         bool isBonusRole = role == Role.BIG_BONUS || role == Role.BONUS;
@@ -40,16 +71,14 @@ public class BonusManager : MonoBehaviour
 
             if (Random.value < lampFirstRate)
             {
-                SetBonusLamp(true);         //すぐ点く
+                SetBonusLamp(true);         // すぐ点く
             }
             else
             {
-                lampAfterStop = true;       //停止後に点く
+                lampAfterStop = true;       // 停止後に点く
             }
         }
     }
-
-    //---------------- CZ / AT の1ゲーム ----------------
 
     //CZ・ATのゲームを1つ消化する(スタートのときに呼ぶ)
     public void ConsumeModeGame()
@@ -64,14 +93,14 @@ public class BonusManager : MonoBehaviour
 
         if (GamesLeft <= 0)
         {
-            Debug.Log(Mode + " 終了");
+            // このゲームが最後。終わりの合図は、ゲームが終わってから出す
+            lastGameMode = Mode;
             Mode = BonusMode.None;
             GamesLeft = 0;
         }
     }
 
-    //---------------- 揃ってよい並びか ----------------
-
+    //今、揃ってよい並びか
     public bool IsAllowedTriple(Symbol a, Symbol b, Symbol c)
     {
         if (SlotRules.MatchBonus(bonusFlag, a, b, c))
@@ -87,9 +116,7 @@ public class BonusManager : MonoBehaviour
         return false;
     }
 
-    //---------------- 揃ったとき ----------------
-
-    //ボーナス待ちの7(777/77BAR)が揃ったら、CZ に入る
+    //ボーナス待ちで7(777/77BAR)が揃ったら、CZ に入る
     public bool TryAlign(Symbol a, Symbol b, Symbol c)
     {
         if (!SlotRules.MatchBonus(bonusFlag, a, b, c))
@@ -97,11 +124,11 @@ public class BonusManager : MonoBehaviour
             return false;
         }
 
-        Debug.Log("ボーナス入賞：" + bonusFlag);
+        Debug.Log("ボーナス成立：" + bonusFlag);
 
         if (bonusFlag == Role.BIG_BONUS)
         {
-            StartMode(BonusMode.ChanceZone, rotate);                            // 大: 長い
+            StartMode(BonusMode.ChanceZone, rotate);                            // 大: 多い
         }
         else
         {
@@ -113,7 +140,7 @@ public class BonusManager : MonoBehaviour
         return true;
     }
 
-    //AT待ちのとき、BARBARBARが揃ったら、AT に入る
+    //AT待ちのとき、BARBARBAR が揃ったら、AT に入る
     public bool TryAlignAttack(Symbol a, Symbol b, Symbol c)
     {
         if (!attackFlag || !SlotRules.IsBarBarBar(a, b, c))
@@ -126,13 +153,6 @@ public class BonusManager : MonoBehaviour
         SetAttackLamp(false);
         StartMode(BonusMode.AttackTime, rotate);
         return true;
-    }
-
-    void StartMode(BonusMode mode, int games)
-    {
-        Mode = mode;
-        GamesLeft = games;
-        Debug.Log(mode + " 突入 " + games + "ゲーム");
     }
 
     //プレミアリプレイが揃ったとき(赤・金のランプを、それぞれ確率で点ける)
@@ -152,9 +172,7 @@ public class BonusManager : MonoBehaviour
         }
     }
 
-    //---------------- ランプ ----------------
-
-    //1ゲーム終わったとき(停止後に点けるランプ)
+    //1ゲーム終わったとき(停止後に点けるランプ、CZ・ATの終了の合図)
     public void OnGameEnd()
     {
         if (lampAfterStop)
@@ -166,6 +184,16 @@ public class BonusManager : MonoBehaviour
                 SetBonusLamp(true);
             }
         }
+
+        // 最後のゲームが終わったら、CZ・ATが終わったことを知らせる
+        if (lastGameMode != BonusMode.None)
+        {
+            BonusMode ended = lastGameMode;
+            lastGameMode = BonusMode.None;
+
+            Debug.Log(ended + " 終了");
+            OnModeEnded?.Invoke(ended);
+        }
     }
 
     //戦闘側から呼ぶ(敵をn体倒したとき): AT待ち(赤ランプ)にする
@@ -174,8 +202,21 @@ public class BonusManager : MonoBehaviour
         attackFlag = true;
         SetAttackLamp(true);
     }
+    #endregion
 
-    void SetBonusLamp(bool on)
+    #region Private Methods
+    //CZ・ATを始める
+    private void StartMode(BonusMode mode, int games)
+    {
+        Mode = mode;
+        GamesLeft = games;
+        Debug.Log(mode + " 突入 " + games + "ゲーム");
+
+        OnModeStarted?.Invoke(mode);
+    }
+
+    //金ランプ(ボーナス待ち)の表示を切り替える
+    private void SetBonusLamp(bool on)
     {
         if (bonusLamp != null)
         {
@@ -183,11 +224,13 @@ public class BonusManager : MonoBehaviour
         }
     }
 
-    void SetAttackLamp(bool on)
+    //赤ランプ(AT待ち)の表示を切り替える
+    private void SetAttackLamp(bool on)
     {
         if (attackLamp != null)
         {
             attackLamp.SetActive(on);
         }
     }
+    #endregion
 }
