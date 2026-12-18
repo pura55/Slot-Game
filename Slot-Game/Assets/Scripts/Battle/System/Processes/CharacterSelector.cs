@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections.Generic;
+using System.Collections;
 
 /// <summary>
 /// class explanation
@@ -8,8 +10,11 @@ public class CharacterSelector : MonoBehaviour
     // setting values: (ex)[SerializeField]
     #region Config
     [SerializeField] private LootTable table; // ルートテーブル
-    [SerializeField] private float changeSpeed = 0.5f; // アイコンの変更時間
-    [SerializeField] private int selectionCount;
+    [SerializeField] private float waitStart = 6f; // 開始待機
+    [SerializeField] private float changeSpeed = 1f;
+    [SerializeField] private float slowRate = 1.1f;      // 遅延倍率
+    [SerializeField] private float stopInterval = 0.5f;  // 停止待機時間の指標
+    [SerializeField] private List<CharacterIconSlot> characterIconSlots = new List<CharacterIconSlot>(); // キャラ選択アイコン
     #endregion
 
     // member values
@@ -42,8 +47,6 @@ public class CharacterSelector : MonoBehaviour
         {
             return;
         }
-
-        EffectSelection();
     }
     #endregion
 
@@ -51,33 +54,61 @@ public class CharacterSelector : MonoBehaviour
     #endregion
 
     #region Private Methods
-    /// @brief 選択演出を行います
-    private void EffectSelection()
+
+    /// @brief アイコンを設定します
+    private void SetIcon(int index, bool isBright)
     {
-        if (changeSpeed <= currentChanging)
+        CharacterData characterData = characterIconSlots[index].characterData;
+
+        if (isBright)
         {
-            currentChanging = 0f;
-
-            if (selectionCount <= currentCount)
-            {
-                currentElement++;
-                return;
-            }
+            characterIconSlots[index].image.sprite = characterData.brightIcon;
         }
-
-        currentChanging += Time.deltaTime;
-
- 
-
-
+        else
+        {
+            characterIconSlots[index].image.sprite = characterData.darkIcon;
+        }
     }
 
-    /// @brief 選択を開始します
-    private void OnSelectStart()
+    IEnumerator WaitStartCharacter()
     {
-        isSelectionStop = false;
-        currentChanging = 0f;
-        currentCount = 0;
+        yield return new WaitForSeconds(waitStart);
+
+        StartCoroutine(EffectSelect(table.Draw().characterIndex));
+    }
+
+    IEnumerator EffectSelect(int selectIndex)
+    {
+        float interval = changeSpeed;
+        selectIndex -= 13; // 選択するキャラの先頭IDが13であるため
+
+        // 全てを暗くして、先頭を光らせます
+        for (int i = 0; i < characterIconSlots.Count; i++)
+        {
+            SetIcon(i, false);
+        }
+
+        currentElement = 0;
+        SetIcon(currentElement, true);
+
+        while (true)
+        {
+            yield return new WaitForSeconds(interval);
+
+            // 現在のアイコンを明るくし次のアイコンを暗くします
+            SetIcon(currentElement, false);
+            currentElement = (currentElement + 1) % characterIconSlots.Count;
+            SetIcon(currentElement, true);
+
+            // 止める条件
+            if (interval >= stopInterval && currentElement == selectIndex)
+            {
+                break;
+            }
+
+            // インターバルに遅延を書けます
+            interval = Mathf.Min(interval * slowRate, stopInterval);
+        }
     }
     #endregion
 }
