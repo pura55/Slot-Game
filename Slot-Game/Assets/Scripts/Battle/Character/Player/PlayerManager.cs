@@ -4,16 +4,6 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// プレイヤーが戦うバトルモード
-/// </summary>
-public enum BattleMode
-{
-    NORMAL,
-    AT
-}
-
-
-/// <summary>
 /// プレイヤーマネージャー
 /// 
 /// プレイヤーの基本動作を管理します

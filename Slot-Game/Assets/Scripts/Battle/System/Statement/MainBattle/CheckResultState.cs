@@ -9,11 +9,13 @@ using UnityEngine;
 public class CheckResultState : BattleStateBase
 {
     #region Config
-    [Header("本ステートの遷移先は以下の3つです")]
-    [SerializeField] private BattleStateBase winBattle;
+    [Header("本ステートの遷移先は以下の項目で設定してください")]
+    [SerializeField] protected BattleStateBase playerAction;
+    [SerializeField] protected BattleStateBase enemyAction;
+    [SerializeField] protected BattleStateBase winBattle;
+    [Header("ATバトルでは敗北状態の設定はしないでください")]
     [SerializeField] private BattleStateBase loseBattle;
-    [SerializeField] private BattleStateBase playerAction;
-    [SerializeField] private BattleStateBase enemyAction;
+  
     #endregion
 
 
@@ -33,7 +35,7 @@ public class CheckResultState : BattleStateBase
     }
 
     /// @brief 結果の確認を行います
-    private BattleStateBase CheckResult()
+    protected virtual BattleStateBase CheckResult()
     {
         if(participantManager == null)
         {
@@ -60,7 +62,7 @@ public class CheckResultState : BattleStateBase
     }
 
     /// @brief 敵の死亡フラグを確認します
-    private bool CheckEnemiesDead()
+    protected bool CheckEnemiesDead()
     {
         // 敵の参加人数全員が倒れているか判定するため
         int currentEnemyCount = participantManager.enemies.Count;

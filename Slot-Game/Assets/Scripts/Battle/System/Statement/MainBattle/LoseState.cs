@@ -11,7 +11,7 @@ public class LoseState : BattleStateBase
 {
 
     #region State
-    private bool isFinished = true;
+    protected bool isFinished = true;
     #endregion
 
     /// @brief 状態突入を行います
@@ -43,7 +43,6 @@ public class LoseState : BattleStateBase
         battleEvent.OnLost -= OnFinishedLose;
 
         participantManager.player.LeaveBattle();
-        isEntered = false;
     }
 
     /// @brief 勝利状態の終了フラグを設定します

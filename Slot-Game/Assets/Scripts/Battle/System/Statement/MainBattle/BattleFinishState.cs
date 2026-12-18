@@ -11,7 +11,6 @@ public class BattleFinishState : BattleStateBase
     /// @brief 状態突入を行います
     public override void Enter()
     {
-        isEntered = true;
         battleEvent.ShowState(BattleState.IDLE);
     }
 
@@ -26,6 +25,5 @@ public class BattleFinishState : BattleStateBase
     {
         Debug.Log("バトルを終了します");
         participantManager.player.LeaveBattle();
-        isEntered = false;
     }
 }

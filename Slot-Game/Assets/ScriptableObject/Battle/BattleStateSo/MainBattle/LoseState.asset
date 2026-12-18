@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ed7c588fdd50bb4aa94be1841fc5562, type: 3}
   m_Name: LoseState
   m_EditorClassIdentifier: Assembly-CSharp::LoseState
-  stateType: 0
+  stateType: 7
   nextState: {fileID: 11400000, guid: 03bd4b75379c7fd4bbbaa0af9f36a3e1, type: 2}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}

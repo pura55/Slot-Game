@@ -23,11 +23,11 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     [SerializeField] private EnemyMovement enemyMovement; // 敵の移動
     [SerializeField] private EnemyStatus enemyStatus; //敵のステータス
 
-    [Header("UI")]
+    [Header("UI(ATバトルに出現する敵は設定しなくても問題ないです)")]
     [SerializeField] private LeftTurnManager leftTurnManager; // 待機ターン管理
 
-    [Header("Event")]
-    [SerializeField] private BattleEvent battleEvent; // バトルイベント
+    [Header("Mode")]
+    [SerializeField] private BattleMode battleMode; // バトルモード
     #endregion
 
     #region State
@@ -119,7 +119,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     /// @brief 行動を実行します
     public void ExecuteAction()
     {
-        if (!canAction)
+        if (!canAction  && battleMode == BattleMode.NORMAL)
         {
             return;
         }

@@ -3,7 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 
 /// <summary>
-/// class explanation
+/// ATバトルマネージャー
+/// 
+/// ATバトルを管理します
 /// </summary>
 public class AtBattleManager : MonoBehaviour
 {

@@ -19,3 +19,12 @@ public interface IBattleable
     /// @brief オブジェクトをリセットする処理を行います
     void ObjectReset();
 }
+
+/// <summary>
+/// キャラクターが戦うバトルモード
+/// </summary>
+public enum BattleMode
+{
+    NORMAL,
+    AT
+}

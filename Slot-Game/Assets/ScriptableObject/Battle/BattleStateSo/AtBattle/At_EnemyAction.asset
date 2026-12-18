@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b793f35dc0b97c438e2c1c4e270bd11, type: 3}
   m_Name: At_EnemyAction
   m_EditorClassIdentifier: Assembly-CSharp::EnemyActionState
-  stateType: 0
-  nextState: {fileID: 0}
+  stateType: 4
+  nextState: {fileID: 11400000, guid: cd0e79c6b8ae26b4da16613753bd9a87, type: 2}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}

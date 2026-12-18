@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPrefabData
   enemyPrefabData:
   - id: 13
-    enemyPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 8723584746571827974, guid: 3f9f7a2eee33a98458d8c32371d89fd9, type: 3}
   - id: 14
-    enemyPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 8723584746571827974, guid: 3f9f7a2eee33a98458d8c32371d89fd9, type: 3}
   - id: 15
-    enemyPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 8723584746571827974, guid: 3f9f7a2eee33a98458d8c32371d89fd9, type: 3}
   - id: 16
-    enemyPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 8723584746571827974, guid: 3f9f7a2eee33a98458d8c32371d89fd9, type: 3}
   - id: 17
-    enemyPrefab: {fileID: 0}
+    enemyPrefab: {fileID: 8723584746571827974, guid: 3f9f7a2eee33a98458d8c32371d89fd9, type: 3}
