@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using System;
 
 /// <summary>
@@ -17,6 +18,7 @@ public class StopButton : MonoBehaviour
 
     [Header("ボタンの光")]
     [SerializeField] private ButtonLight betLight;          // BETボタン
+    [SerializeField] private Button betButton;              // BETボタン(押せない間は無効にする)
     [SerializeField] private ButtonLight leverLight;        // レバー(Start)
     [SerializeField] private ButtonLight[] stopLight;       // 左・中・右の順(要素数3)
     [SerializeField] private bool glowAllStopButtons;       // ONなら3つ全部を光らせる(OFFなら次に押すボタンだけ)
@@ -39,12 +41,18 @@ public class StopButton : MonoBehaviour
     private int[] stopIndex = new int[3];                   // 各リールの止まる位置
     private bool[] decided = new bool[3];                   // 各リールを止める操作が済んだか
     private bool waitJudge;                                 // 全リールが止まるのを待っているか
+    private bool freeNextGame;
     #endregion
 
     // (ex) get,set
     #region Properties
     //<summary>戦闘側が受け取るイベント(1ゲームの結果を送る)</summary>
     public static event Action<PlayerCommandType> OnHit;
+
+    public bool IsFreeNextGame
+    {
+        get { return freeNextGame;}
+    }
     #endregion
 
     // default method
@@ -93,10 +101,24 @@ public class StopButton : MonoBehaviour
         }
 
         //BETしていなければ始めない
-        if (coinManager != null && !coinManager.IsUsed)
+        bool useFree = freeNextGame;
+
+        if (!useFree && coinManager != null && !coinManager)
         {
             Debug.Log("先にBETしてください");
             return;
+        }
+
+        freeNextGame = false;
+
+        if (useFree)
+        {
+            Debug.Log("リプレイ:BETなしで回します");
+        }
+
+        if (coinManager != null)
+        {
+            coinManager.ApplyBet();
         }
 
         //CZ・ATの最中なら、1ゲーム消化する(今のゲームの状態は、先に控えておく)
@@ -358,6 +380,13 @@ public class StopButton : MonoBehaviour
         if (hasTarget && !hit)
         {
             Debug.Log("取りこぼし: " + currentRole);
+        }
+
+        //リプレイが入賞したら、次のゲームはBET不要
+        if(hit && (currentRole == Role.REPLAY))
+        {
+            freeNextGame = true;
+            Debug.Log("リプレイで入賞：次のゲームはBET不要");
         }
 
         //プレミアリプレイが揃ったら、赤・金のランプを確率で点ける
