@@ -10,7 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6572a704d5d05b4a98857d75a7dcc4a, type: 3}
-  m_Name: BatData
+  m_Name: DragonData
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  characterName: Bat
-  icon: {fileID: 8456452323609559212, guid: 40a253db32578e441b4d80ffdbda5ea1, type: 3}
+  characterName: Dragon
+  brightIcon: {fileID: 2113472264277305133, guid: 0648f6ee865321643a0c5c709f872359, type: 3}
+  darkIcon: {fileID: 7002912974029605402, guid: 73fee35b417446e43ab8cbad737dda55, type: 3}

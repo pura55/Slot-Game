@@ -14,8 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootTable
   entries:
   - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+    weight: 10
+  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
     weight: 7
-  - character: {fileID: 11400000, guid: 6224eccd9ef6a744fac48c21c76bda36, type: 2}
-    weight: 4
-  - character: {fileID: 11400000, guid: 70cecd57f592f514aa797c6e6b5bb0e5, type: 2}
+  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+    weight: 5
+  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+    weight: 3
+  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
     weight: 1
