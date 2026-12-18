@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 05c2ad5aabd1f0a40bb4543724890e21
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - characterCutIn: {instanceID: 0}
+  - rainbowMaterial: {instanceID: 0}
+  - stageNameEffect: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
