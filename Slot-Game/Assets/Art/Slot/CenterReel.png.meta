@@ -1,15 +1,15 @@
 fileFormatVersion: 2
-guid: 62d1257156ee41141a19f624273d4a18
+guid: 807b6594c40c9dc409977fca8fda1b54
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -579469157525990893
-    second: reel_3_0
+      213: -6656282528680904483
+    second: CenterReel_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 0
+    enableMipMap: 1
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -72,10 +72,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 2
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: reel_3_0
+      name: CenterReel_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 240
-        height: 2880
+        width: 800
+        height: 10366
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3125e531fdf45f7f0800000000000000
-      internalID: -579469157525990893
+      spriteID: dd8f5518e4220a3a0800000000000000
+      internalID: -6656282528680904483
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      reel_3_0: -579469157525990893
+      CenterReel_0: -6656282528680904483
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

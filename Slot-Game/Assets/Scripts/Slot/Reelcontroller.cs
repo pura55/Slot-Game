@@ -12,7 +12,7 @@ public class Reelcontroller : MonoBehaviour
 
     public string layoutText;               //並びを文字で貼り入れるための欄
 
-    [SerializeField] private CoinManager coinManager; //　コインマネジャー
+    [SerializeField] private CoinManager coinManager;   //コインマネジャー
 
     bool spinning;
     bool stopping;                          //停止位置へ滑っている途中
@@ -25,7 +25,7 @@ public class Reelcontroller : MonoBehaviour
     public bool IsSpinning { get { return spinning; } }
     public bool IsStopping { get { return stopping; } }
 
-    // 回転イベント
+    //回転イベント
     public static event Action OnSpin; 
 
     void Start()
