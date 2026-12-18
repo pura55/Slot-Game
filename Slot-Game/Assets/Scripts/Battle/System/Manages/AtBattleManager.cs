@@ -77,12 +77,12 @@ public class AtBattleManager : MonoBehaviour
 
     private void GeneratePlayer()
     {
-        Instantiate(player, playerGeneratePosition.position, Quaternion.identity);
+        SceneSpawn.Spawn(player, playerGeneratePosition.position, Quaternion.identity, this);
     }
 
     private void GenerateEnemy(int id)
     {
-        Instantiate(enemyPrefabData.GetEnemyPrefab(id), enemyGeneratePosition.position, Quaternion.identity);
+        SceneSpawn.Spawn(enemyPrefabData.GetEnemyPrefab(id), enemyGeneratePosition.position, Quaternion.identity, this);
     }
     #endregion
 }

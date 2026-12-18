@@ -467,6 +467,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2501824916378393138}
   - component: {fileID: 43432070657607702}
+  - component: {fileID: 4679091898915602331}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -507,6 +508,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f02e57bf2b10071449293cdfaa3a3ad2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+--- !u!114 &4679091898915602331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7396854839593985613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f03e816c6b70a4b41bc4673ea3c72aa6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
 --- !u!1001 &287223979961527930
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -515,6 +528,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2501824916378393138}
     m_Modifications:
+    - target: {fileID: 2347222406126018578, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4166219509558530495, guid: c6c918df4170a0b48bad25e7bf8079eb, type: 3}
       propertyPath: textAssets.Array.size
       value: 3

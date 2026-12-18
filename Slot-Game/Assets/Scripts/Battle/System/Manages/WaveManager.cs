@@ -57,7 +57,7 @@ public class WaveManager : MonoBehaviour
     {
         foreach (GameObject enemy in waveEnemies)
         {
-            GameObject enemyObj = Instantiate(enemy, position, Quaternion.identity);
+            GameObject enemyObj = SceneSpawn.Spawn(enemy, position, Quaternion.identity, this);
         }
     }
 }

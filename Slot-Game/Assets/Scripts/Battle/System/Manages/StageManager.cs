@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// ステージマネージャー
@@ -77,14 +78,27 @@ public class StageManager : MonoBehaviour
         battleFader.OrderFadeOut();
    }
 
+
+    ///
+    private GameObject Spawn(GameObject prefab, Vector3 pos, Quaternion rot)
+    {
+        GameObject obj = Instantiate(prefab, pos, rot);
+        SceneManager.MoveGameObjectToScene(obj, gameObject.scene); // このスクリプトのシーンへ
+        return obj;
+    }
+    ///
+
+
+
     /// @brief ステージを生成します
     /// @param stageNum ステージ番号
     private void GenerateStage()
     {
-        GameObject backGround = Instantiate(stageBackGrounds[currentStageNumber], 
+        GameObject backGround = SceneSpawn.Spawn(stageBackGrounds[currentStageNumber], 
                                             stageBackGrounds[currentStageNumber].transform.position, 
-                                            stageBackGrounds[currentStageNumber].transform.rotation);
-        GameObject stage = Instantiate(stages[currentStageNumber], floorGeneratePosition, Quaternion.identity);
+                                            stageBackGrounds[currentStageNumber].transform.rotation,
+                                            this);
+        GameObject stage = SceneSpawn.Spawn(stages[currentStageNumber], floorGeneratePosition, Quaternion.identity, this);
         WaveGenerator generator = stage.GetComponent<WaveGenerator>();
         StageMovement stageMovement = stage.GetComponent<StageMovement>();
 
@@ -97,7 +111,7 @@ public class StageManager : MonoBehaviour
     /// @brief プレイヤーを生成します
     private void GeneratePlayer(StageMovement stageMovement)
     {
-        GameObject generatePlayer = Instantiate(player, playerGeneratePosition, Quaternion.identity);
+        GameObject generatePlayer = SceneSpawn.Spawn(player, playerGeneratePosition, Quaternion.identity, this);
         PlayerManager playerManager = generatePlayer.GetComponent<PlayerManager>();
         playerManager.Movement = stageMovement;
         gameObjects.Add(generatePlayer);
