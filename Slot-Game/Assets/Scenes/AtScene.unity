@@ -545,7 +545,8 @@ PrefabInstance:
       value: FixedUICanvas
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8138414062954082569, guid: eb63f91fd2e046c448d10c76519caf09, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb63f91fd2e046c448d10c76519caf09, type: 3}
