@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 07e4dd087c876fb408383dbd1b665e84, type: 3}
+  m_Script: {fileID: 11500000, guid: 72d0275c51372d14fad97edd1b7fca08, type: 3}
   m_Name: At_Idle
-  m_EditorClassIdentifier: Assembly-CSharp::AtIdleState
+  m_EditorClassIdentifier: Assembly-CSharp::IdleState
   stateType: 0
   nextState: {fileID: 11400000, guid: 4e2778fcbde09fd43873b571bc9c3126, type: 2}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}

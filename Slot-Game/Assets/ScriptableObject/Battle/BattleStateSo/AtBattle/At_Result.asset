@@ -10,10 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39653c6305cdb234c94c926192d10f01, type: 3}
-  m_Name: TurnEnd
-  m_EditorClassIdentifier: Assembly-CSharp::TurnEndState
-  stateType: 6
-  nextState: {fileID: 11400000, guid: f481d53fb64c7d44bb97fe8682dea9b6, type: 2}
+  m_Name: At_Result
+  m_EditorClassIdentifier: Assembly-CSharp::AtResultState
+  stateType: 5
+  nextState: {fileID: 0}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
-  finishBattle: {fileID: 11400000, guid: 5d0249738c375de49b67013871310ce2, type: 2}
+  playerAction: {fileID: 11400000, guid: f481d53fb64c7d44bb97fe8682dea9b6, type: 2}
+  enemyAction: {fileID: 11400000, guid: 60a30bf3541dfee4b8aefe4ec76d0c7e, type: 2}
+  winBattle: {fileID: 11400000, guid: 1fe7bc21a6e6fa5488143c9e54167066, type: 2}
+  loseBattle: {fileID: 0}

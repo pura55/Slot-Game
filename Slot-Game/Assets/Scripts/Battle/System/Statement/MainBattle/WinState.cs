@@ -11,7 +11,7 @@ public class WinState : BattleStateBase
 {
 
     #region State
-    private bool isFinished;
+    protected bool isFinished;
     #endregion
 
     /// @brief 状態突入を行います
@@ -48,5 +48,5 @@ public class WinState : BattleStateBase
     }
 
     /// @brief 勝利状態の終了フラグを設定します
-    public void OnFinishedWin() => isFinished = true;
+    protected void OnFinishedWin() => isFinished = true;
 }

@@ -3,7 +3,9 @@ using UnityEngine;
 using System.Collections.Generic;
 
 /// <summary>
-/// class explanation
+/// ATバトルマネージャー
+/// 
+/// ATバトルを管理します
 /// </summary>
 public class AtBattleManager : MonoBehaviour
 {
@@ -49,7 +51,9 @@ public class AtBattleManager : MonoBehaviour
     private void Start()
     {
         GeneratePlayer();
+        GenerateEnemy(13);
     }
+
 
     private void Update()
     {
@@ -78,7 +82,7 @@ public class AtBattleManager : MonoBehaviour
 
     private void GenerateEnemy(int id)
     {
-        Instantiate(enemyPrefabData.GetEnemyPrefab(id), playerGeneratePosition.position, Quaternion.identity);
+        Instantiate(enemyPrefabData.GetEnemyPrefab(id), enemyGeneratePosition.position, Quaternion.identity);
     }
     #endregion
 }

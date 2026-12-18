@@ -3,9 +3,9 @@ using UnityEngine;
 /// <summary>
 /// ATプレイヤースアクション
 /// 
-/// AT中のプレイヤーの行動状態を管理します
+/// ATバトルのプレイヤーの行動状態を管理します
 /// </summary>
-[CreateAssetMenu(menuName = "BattleState/AtPlayerAction_Create")]
+[CreateAssetMenu(menuName = "BattleState/At_PlayerAction_Create")]
 public class AtPlayerAction : PlayerActionState
 {
     /// @brief 状態突入を行います

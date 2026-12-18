@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: -1120774790248341698}
   - component: {fileID: 5651526094662827138}
   m_Layer: 0
-  m_Name: AtDragon
+  m_Name: At_Dragon
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89,7 +89,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 8
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6445637565672801950, guid: 1e8bce96c324b154285374a0b0105103, type: 3}
+  m_Sprite: {fileID: 284803194845074110, guid: 38a6c5eedec64574db9529392cb6b190, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -113,10 +113,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleEnemyAI
   waitingTurn: 3
   isBoss: 1
+  attackDelay: 1
   enemyCommander: {fileID: 2386428596268596660}
   enemyMovement: {fileID: -8875998228819192640}
   enemyStatus: {fileID: -1120774790248341698}
   leftTurnManager: {fileID: 0}
+  battleMode: 1
 --- !u!114 &-4193948984193464853
 MonoBehaviour:
   m_ObjectHideFlags: 0
