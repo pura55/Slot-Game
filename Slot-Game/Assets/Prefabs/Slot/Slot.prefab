@@ -453,7 +453,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4086203692207154101, guid: fd9de4959e2b3f842924869e290a5939, type: 3}
+  m_Sprite: {fileID: -5668518402485374812, guid: 1a07205485fbd034ebcc5e457cf0bc3d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -526,7 +526,7 @@ MonoBehaviour:
   - {fileID: 2924326541143980645}
   glowAllStopButtons: 1
   ignoreBattleState: 0
-  setting: 1
+  setting: 2
   useDebugRole: 0
   debugRole: 0
   currentRole: 0
@@ -1536,7 +1536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7097137110846030034, guid: 77c58d2e89cf944438618ffc90ef0075, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8240922856701798372, guid: 77c58d2e89cf944438618ffc90ef0075, type: 3}
       propertyPath: m_SizeDelta.x
