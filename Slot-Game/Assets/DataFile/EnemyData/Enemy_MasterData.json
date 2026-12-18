@@ -4,73 +4,137 @@
             "ID": 1,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "BlueBat"
         },
         {
             "ID": 2,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "GreenBat"
         },
         {
             "ID": 3,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "RedBat"
         },
         {
             "ID": 4,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "BlueSkeleton"
         },
         {
             "ID": 5,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "GreenSkeleton"
         },
         {
             "ID": 6,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "RedSkeleton"
         },
         {
             "ID": 7,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "BlueSlime"
         },
         {
             "ID": 8,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "GreenSlime"
         },
         {
             "ID": 9,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "RedSlime"
         },
         {
             "ID": 10,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "Golem"
         },
         {
             "ID": 11,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "Wolf"
         },
         {
             "ID": 12,
             "HP": 10,
             "XP": 100,
+            "ATKMin": 1,
+            "ATKMax": 10,
             "EnemyName": "Dragon"
+        },
+        {
+            "ID": 13,
+            "HP": 5,
+            "XP": 0,
+            "ATKMin": 0,
+            "ATKMax": 0,
+            "EnemyName": "BlueDragon"
+        },
+        {
+            "ID": 14,
+            "HP": 5,
+            "XP": 0,
+            "ATKMin": 0,
+            "ATKMax": 0,
+            "EnemyName": "YerrowDragon"
+        },
+        {
+            "ID": 15,
+            "HP": 5,
+            "XP": 0,
+            "ATKMin": 0,
+            "ATKMax": 0,
+            "EnemyName": "GreenDragon"
+        },
+        {
+            "ID": 16,
+            "HP": 5,
+            "XP": 0,
+            "ATKMin": 0,
+            "ATKMax": 0,
+            "EnemyName": "RedDragon"
+        },
+        {
+            "ID": 17,
+            "HP": 5,
+            "XP": 0,
+            "ATKMin": 0,
+            "ATKMax": 0,
+            "EnemyName": "PurpleDragon"
         }
     ]
 }

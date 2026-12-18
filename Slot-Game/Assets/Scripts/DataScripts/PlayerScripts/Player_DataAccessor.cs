@@ -16,8 +16,7 @@ public class Player_DataAccessor : MonoBehaviour
 
 
         //ScriptableObjectまたはデータリストが存在しない場合は終了
-        if (player_Data == null ||
-            player_Data.Statuses == null)
+        if (player_Data == null || player_Data.Statuses == null)
         {
             return false;
         }

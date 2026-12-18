@@ -24,6 +24,9 @@ public class Enemy_DataSo : ScriptableObject
             progressEnemy.ID = Enemy.ID;
             progressEnemy.HP = Enemy.HP;
             progressEnemy.XP = Enemy.XP;
+            progressEnemy.ATKMin = Enemy.ATKMin;
+            progressEnemy.ATKMax = Enemy.ATKMax;
+            progressEnemy.EnemyName = Enemy.EnemyName;
 
             // ŽÀ‘Ì‚ð“ü‚ê‚é
             Enemies.Add(progressEnemy);

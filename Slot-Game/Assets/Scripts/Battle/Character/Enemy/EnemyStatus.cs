@@ -31,15 +31,28 @@ public class EnemyStatus : MonoBehaviour ,IBattleParticipant
     public int EnemyExp { get { return experiencePoints; } }
     private int experiencePoints = 60;
 
+
     public int EnemyAtk { get { return attackPoints; } }
     private int attackPoints = 10;
+
+    // UŒ‚—Í‚ÌÅ¬’l
+    public int EnemyAtKMin { get { return attackMinimumPoints; } }
+    private int attackMinimumPoints = 0;
+
+    // UŒ‚—Í‚ÌÅ‘å’l
+    public int EnemyAtKMax { get { return attackMaximumPoints; } }
+    private int attackMaximumPoints = 0;
+
+    // “G‚Ì–¼‘O
+    public string EnemyName { get { return enemyName; } }
+    private string enemyName = null;
     #endregion
 
     #region Method
 
     private void Awake()
     {
-        if (dataAccessor.TryGetEnemy(enemyId, out enemyHp, out experiencePoints))
+        if (dataAccessor.TryGetEnemy(enemyId, out enemyHp, out experiencePoints, out attackMinimumPoints, out attackMaximumPoints, out enemyName))
         {
             Debug.Log("“Gƒf[ƒ^‚Ìæ“¾¬Œ÷");
         }

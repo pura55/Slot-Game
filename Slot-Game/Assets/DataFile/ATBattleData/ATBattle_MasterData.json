@@ -1,0 +1,24 @@
+{
+    "ATLottery": [
+        {
+            "weight": 10,
+            "dragonName": "BlueDragon"
+        },
+        {
+            "weight": 20,
+            "dragonName": "YerrowDragon"
+        },
+        {
+            "weight": 30,
+            "dragonName": "GreenDragon"
+        },
+        {
+            "weight": 40,
+            "dragonName": "RedDragon"
+        },
+        {
+            "weight": 50,
+            "dragonName": "PurpleDragon"
+        }
+    ]
+}
