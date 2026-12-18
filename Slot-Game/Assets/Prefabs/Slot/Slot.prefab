@@ -519,6 +519,7 @@ MonoBehaviour:
   bonus: {fileID: 4411319549451450294}
   coinManager: {fileID: 7118804425181596252}
   betLight: {fileID: 6799440804338649320}
+  betButton: {fileID: 0}
   leverLight: {fileID: 4021410865451376152}
   stopLight:
   - {fileID: 4116401933788815270}
