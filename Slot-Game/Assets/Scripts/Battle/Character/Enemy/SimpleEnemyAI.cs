@@ -28,6 +28,9 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
 
     [Header("Mode")]
     [SerializeField] private BattleMode battleMode; // バトルモード
+
+    [Header("Tracker")]
+    [SerializeField] private EnemyKillTracker enemyKillTracker; // キルトラッカー
     #endregion
 
     #region State
@@ -151,6 +154,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         if(isDefeated)
         {
             PlayerLevelManager.GainExp(enemyStatus.EnemyExp);
+            enemyKillTracker?.AddKill();
         }
 
         Destroy(gameObject);
