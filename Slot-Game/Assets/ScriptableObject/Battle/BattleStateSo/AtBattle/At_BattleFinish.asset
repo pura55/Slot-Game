@@ -9,10 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 612e76fbb42ad084b9e31629022e3b0e, type: 3}
+  m_Script: {fileID: 11500000, guid: d62f10feff8ce5f47964258bdd4c4de9, type: 3}
   m_Name: At_BattleFinish
-  m_EditorClassIdentifier: Assembly-CSharp::BattleFinishState
-  stateType: 1
-  nextState: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::AtBattleFinish
+  stateType: 0
+  nextState: {fileID: 11400000, guid: d3e2a78646d668241847b9fc1cc8d9bc, type: 2}
   participantManager: {fileID: 11400000, guid: d697469b560fcd0419c5e1464f78c1d8, type: 2}
   battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
+  loadEvent: {fileID: 11400000, guid: 3bd21f1524ad3a14fa6e4e061026fa1f, type: 2}
