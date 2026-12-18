@@ -13,6 +13,7 @@ public class AtBattleManager : MonoBehaviour
     #region Config
     [Header("Event")]
     [SerializeField] private BattleEvent battleEvent; // バトルイベント
+    [SerializeField] private LoadEvent loadEvent; // ロードイベント
 
     [Header("ParticipantManager")]
     [SerializeField] private BattleParticipantManager participantManager; // 参加者管理マネジャー
@@ -37,15 +38,13 @@ public class AtBattleManager : MonoBehaviour
     private void OnEnable()
     {
         battleEvent.OnLose += BattleLose;
+        loadEvent.OnLoadBattleScene += LoadBattleScene;
     }
 
     private void OnDisable()
     {
         battleEvent.OnLose -= BattleLose;
-    }
-    private void Awake()
-    {
-        
+        loadEvent.OnLoadBattleScene -= LoadBattleScene;
     }
 
     private void Start()
@@ -83,6 +82,12 @@ public class AtBattleManager : MonoBehaviour
     private void GenerateEnemy(int id)
     {
         SceneSpawn.Spawn(enemyPrefabData.GetEnemyPrefab(id), enemyGeneratePosition.position, Quaternion.identity, this);
+    }
+
+    /// @brief バトルシーンを読み込みます
+    private void LoadBattleScene()
+    {
+        SceneLoader.Instance.Switch("BattleScene", "AtScene");
     }
     #endregion
 }

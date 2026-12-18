@@ -13,6 +13,7 @@ public class NewBattleManager : MonoBehaviour
 
     [Header("Event")]
     [SerializeField] private BattleEvent battleEvent; // バトルイベント
+    [SerializeField] private LoadEvent loadEvent; // ロードイベント
 
     [Header("ParticipantManager")]
     [SerializeField] private BattleParticipantManager participantManager; // 参加者管理マネジャー
@@ -28,12 +29,20 @@ public class NewBattleManager : MonoBehaviour
     {
         battleEvent.OnLose += BattleReset;
         battleEvent.OnWinBoss += NextStage;
+        loadEvent.OnLoadAtScene += LoadAtScene;
     }
 
     private void OnDisable()
     {
         battleEvent.OnLose -= BattleReset;
         battleEvent.OnWinBoss -= NextStage;
+        loadEvent.OnLoadAtScene -= LoadAtScene;
+    }
+
+    /// @brief Atシーンを読み込みます
+    private void LoadAtScene()
+    {
+        SceneLoader.Instance.Switch("AtScene", "BattleScene");
     }
 
     /// @brief 次のステージへ遷移します

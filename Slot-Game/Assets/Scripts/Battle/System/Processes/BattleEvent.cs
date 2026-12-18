@@ -59,7 +59,6 @@ public class BattleEvent : ScriptableObject
         OnWinBoss?.Invoke();
     }
 
-
     /// @brief ボス勝利イベントを終了します
     public void WonBoss()
     {
