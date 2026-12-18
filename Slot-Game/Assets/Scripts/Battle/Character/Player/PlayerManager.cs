@@ -162,7 +162,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
                 break;
         }
 
-        stageMovement.SetSpeed(state);
+        stageMovement?.SetSpeed(state);
     }
 
     /// @brief 死亡時の処理を実行します
@@ -175,17 +175,20 @@ public class PlayerManager : MonoBehaviour, IBattleable
     /// @brief プレイヤーのロールバックを行います
     public void ObjectReset()
     {
-        stageMovement.SetFirstPosition();
+        stageMovement?.SetFirstPosition();
         playerHealth.ResetHealth();
         SetState(CharacterStateInput.SPAWN);
-        stageMovement.SetSpeed(playerState);
+        stageMovement?.SetSpeed(playerState);
         StartCoroutine(WaitSpawnPresentation());
     }
 
     /// @brief スポーン演出の待機処理を行います
     IEnumerator WaitSpawnPresentation()
     {
-        GenerateSpawnVFX();
+        if (battleMode == BattleMode.NORMAL)
+        {
+            GenerateSpawnVFX();
+        }
 
         yield return new WaitForSeconds(spawnPresentationTime);
 

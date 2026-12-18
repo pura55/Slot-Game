@@ -16,14 +16,18 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     [Header("SettingValues")]
     [SerializeField] private int waitingTurn = 3; // 待機ターン
     [SerializeField] private bool isBoss = false; // ボスかどうかのフラグ
+    [SerializeField] private float attackDelay = 1f; // 攻撃遅延
 
     [Header("EnemyComponents")]
     [SerializeField] private EnemyCommander enemyCommander; // 敵のコマンド指示
     [SerializeField] private EnemyMovement enemyMovement; // 敵の移動
     [SerializeField] private EnemyStatus enemyStatus; //敵のステータス
 
-    [Header("OtherComponents")]
+    [Header("UI")]
     [SerializeField] private LeftTurnManager leftTurnManager; // 待機ターン管理
+
+    [Header("Event")]
+    [SerializeField] private BattleEvent battleEvent; // バトルイベント
     #endregion
 
     #region State
@@ -85,8 +89,8 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
             case EnemyState.BATTLE:
                 OnStop.Invoke();
                 currentWaitTurn = waitingTurn;
-                leftTurnManager.OnText();
-                leftTurnManager.ChangeLeftTurn(currentWaitTurn);
+                leftTurnManager?.OnText();
+                leftTurnManager?.ChangeLeftTurn(currentWaitTurn);
                 break;
             case EnemyState.DEAD:
                 isDead = true;
@@ -103,7 +107,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         }
 
         currentWaitTurn -= turn;
-        leftTurnManager.ChangeLeftTurn(currentWaitTurn);
+        leftTurnManager?.ChangeLeftTurn(currentWaitTurn);
 
         if (currentWaitTurn == activeTurn)
         {
@@ -128,15 +132,11 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     IEnumerator WaitAction()
     {
         // 行動可能な状態になるまで待機します
-        yield return new WaitUntil(() => BattleStateObserver.PlayerBattleState == CharacterBattleState.IDLE && BattleStateObserver.EnemyBattleState == CharacterBattleState.IDLE);
+        yield return new WaitForSeconds(attackDelay);
 
-        Debug.Log("条件が満たされました！処理を再開します。");
-
-        BattleStateObserver.EnemyBattleState = CharacterBattleState.ACTION;
-        
         enemyCommander.OperateCommand();
         currentWaitTurn = waitingTurn;
-        leftTurnManager.ChangeLeftTurn(currentWaitTurn);
+        leftTurnManager?.ChangeLeftTurn(currentWaitTurn);
     }
 
     /// @brief 死亡時の処理を実行します

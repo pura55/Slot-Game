@@ -19,6 +19,7 @@ public class EnemyActionState : BattleStateBase
     {
         isFinished = false;
         battleEvent.ShowState(BattleState.ENEMY_ACTION);
+        BattleStateObserver.EnemyBattleState = CharacterBattleState.TURN;
         actor = PickEnemy();
 
         // “G‚ğæ“¾‚Å‚«‚È‚¢ê‡‚Íƒ^[ƒ“I—¹
