@@ -159,6 +159,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 290462099}
+  - component: {fileID: 290462100}
   m_Layer: 0
   m_Name: EnemySelecter
   m_TagString: Untagged
@@ -181,6 +182,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &290462100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 290462098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3521faaf370154c94c2c2a9860ada3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterSelector
+  table: {fileID: 11400000, guid: 9d57035a5af04374b9b4fe528b8a3448, type: 2}
+  waitStart: 6
+  changeSpeed: 0.5
+  slowRate: 1.1
+  stopInterval: 0.5
+  characterIconSlots:
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
 --- !u!1 &1065625250
 GameObject:
   m_ObjectHideFlags: 0
@@ -576,6 +605,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AtBattleManager
       objectReference: {fileID: 0}
+    - target: {fileID: 2762853625542747009, guid: 2ed6d227e56e57c48b49740f56da8e94, type: 3}
+      propertyPath: loadEvent
+      value: 
+      objectReference: {fileID: 11400000, guid: 3bd21f1524ad3a14fa6e4e061026fa1f, type: 2}
     - target: {fileID: 2762853625542747009, guid: 2ed6d227e56e57c48b49740f56da8e94, type: 3}
       propertyPath: enemyPrefabData
       value: 

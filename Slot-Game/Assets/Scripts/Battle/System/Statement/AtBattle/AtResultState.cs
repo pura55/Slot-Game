@@ -14,10 +14,21 @@ public class AtResultState : CheckResultState
     private bool isFinished = false;
     #endregion
 
+
+
+    public override void Enter()
+    {
+        
+    }
+
     /// @brief 状態処理を行います
     public override BattleStateBase Tick()
     {
         return CheckResult();
+    }
+
+    public override void Exit()
+    {
     }
 
     /// @brief 結果の確認を行います

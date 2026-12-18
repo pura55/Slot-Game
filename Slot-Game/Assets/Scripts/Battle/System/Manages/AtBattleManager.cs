@@ -1,6 +1,6 @@
-using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 /// <summary>
 /// ATバトルマネージャー
@@ -23,6 +23,8 @@ public class AtBattleManager : MonoBehaviour
     [SerializeField] private GameObject player; // プレイヤー
     [SerializeField] private Transform playerGeneratePosition; // プレイヤーの生成座標
     [SerializeField] private Transform enemyGeneratePosition; // 敵の生成座標
+
+    [SerializeField] private float waitStart = 3f;
     #endregion
 
     // member values
@@ -51,12 +53,7 @@ public class AtBattleManager : MonoBehaviour
     {
         GeneratePlayer();
         GenerateEnemy(13);
-    }
-
-
-    private void Update()
-    {
-        
+        StartCoroutine(WaitBattleStart());
     }
     #endregion
 
@@ -88,6 +85,13 @@ public class AtBattleManager : MonoBehaviour
     private void LoadBattleScene()
     {
         SceneLoader.Instance.Switch("BattleScene", "AtScene");
+    }
+
+    IEnumerator WaitBattleStart()
+    {
+        yield return new WaitForSeconds(waitStart);
+
+        battleEvent.EventStartBattle();
     }
     #endregion
 }
