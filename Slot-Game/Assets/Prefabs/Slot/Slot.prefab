@@ -272,7 +272,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 640b29002e32ffa43ac77d447df3e197, type: 3}
+  m_Texture: {fileID: 2800000, guid: d5ca6666c5228e64181b555e6bcf7428, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -868,7 +868,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 49e1bba66ea50ba45a6d24e42e36dd52, type: 3}
+  m_Texture: {fileID: 2800000, guid: 88b2553cf5e7d6e458cd93a295d50fa2, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1190,7 +1190,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 807b6594c40c9dc409977fca8fda1b54, type: 3}
+  m_Texture: {fileID: 2800000, guid: 50c6a714b89c2b34385238065a7a1af8, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
