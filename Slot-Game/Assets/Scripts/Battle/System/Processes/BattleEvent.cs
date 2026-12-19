@@ -22,6 +22,8 @@ public class BattleEvent : ScriptableObject
 
     public event Action<BattleState> OnShowState; // ステートUIを表示します
 
+    public event Action OnRecordPosition; //　座標の記録イベントを行います
+
     public event Action OnSelected; // 敵キャラクター選択終了イベント
     #endregion
 
@@ -83,5 +85,10 @@ public class BattleEvent : ScriptableObject
     public void FinishedSelection()
     {
         OnSelected?.Invoke();
+    }
+
+    public void RecordPosition()
+    {
+        OnRecordPosition?.Invoke();
     }
 }

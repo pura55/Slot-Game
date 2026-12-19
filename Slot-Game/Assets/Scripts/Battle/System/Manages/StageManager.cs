@@ -26,13 +26,26 @@ public class StageManager : MonoBehaviour
     [SerializeField] private Vector3 floorGeneratePosition = new Vector3(0, 0, 0f);
     [SerializeField] private Vector3 playerGeneratePosition = new Vector3(-7, 0f, 0f);
     [SerializeField] private float nextStageInterval = 1f; // 次のステージまでの間隔
+
+    [SerializeField] private StageProgressTracker stageTracker;
     #endregion
 
     #region State
     private List<GameObject> gameObjects = new(); // 生成したステージや背景、プレイヤーの参照
     private const int initStageNumber = 0; // ステージの初期番号
     private int currentStageNumber = initStageNumber; // 現在のステージ番号
+    private Transform stageTransform;
     #endregion
+
+    private void OnEnable()
+    {
+        battleEvent.OnRecordPosition += RecordStagePosition;
+    }
+
+    private void OnDisalbe()
+    {
+        battleEvent.OnRecordPosition -= RecordStagePosition;
+    }
 
     void Start()
     {
@@ -44,6 +57,8 @@ public class StageManager : MonoBehaviour
     public void ChangeNextStage()
     {
         battleFader.OrderFadeIn();
+
+        stageTracker.RecordPosition(floorGeneratePosition);
 
         StartCoroutine(WaitNextStage());
     }
@@ -78,18 +93,6 @@ public class StageManager : MonoBehaviour
         battleFader.OrderFadeOut();
    }
 
-
-    ///
-    private GameObject Spawn(GameObject prefab, Vector3 pos, Quaternion rot)
-    {
-        GameObject obj = Instantiate(prefab, pos, rot);
-        SceneManager.MoveGameObjectToScene(obj, gameObject.scene); // このスクリプトのシーンへ
-        return obj;
-    }
-    ///
-
-
-
     /// @brief ステージを生成します
     /// @param stageNum ステージ番号
     private void GenerateStage()
@@ -98,12 +101,14 @@ public class StageManager : MonoBehaviour
                                             stageBackGrounds[currentStageNumber].transform.position, 
                                             stageBackGrounds[currentStageNumber].transform.rotation,
                                             this);
-        GameObject stage = SceneSpawn.Spawn(stages[currentStageNumber], floorGeneratePosition, Quaternion.identity, this);
+        GameObject stage = SceneSpawn.Spawn(stages[currentStageNumber], stageTracker.CurrentPosition, Quaternion.identity, this);
         WaveGenerator generator = stage.GetComponent<WaveGenerator>();
         StageMovement stageMovement = stage.GetComponent<StageMovement>();
 
         gameObjects.Add(backGround);
         gameObjects.Add(stage);
+
+        stageTransform = stage.transform;
 
         GeneratePlayer(stageMovement);
     }
@@ -115,5 +120,10 @@ public class StageManager : MonoBehaviour
         PlayerManager playerManager = generatePlayer.GetComponent<PlayerManager>();
         playerManager.Movement = stageMovement;
         gameObjects.Add(generatePlayer);
+    }
+
+    private void  RecordStagePosition()
+    {
+        stageTracker?.RecordPosition(stageTransform.position);
     }
 }
