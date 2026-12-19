@@ -15,11 +15,11 @@ MonoBehaviour:
   entries:
   - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
     weight: 10
-  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - character: {fileID: 11400000, guid: a334228f182944b409aac3202f325ac9, type: 2}
     weight: 7
-  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - character: {fileID: 11400000, guid: a7784f00bc246fb4d9f543fbef6b53ba, type: 2}
     weight: 5
-  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - character: {fileID: 11400000, guid: ef02369f41ed80f43b89151f61687c5d, type: 2}
     weight: 3
-  - character: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - character: {fileID: 11400000, guid: fc1d96547a7497a4aba7e21aa039a020, type: 2}
     weight: 1

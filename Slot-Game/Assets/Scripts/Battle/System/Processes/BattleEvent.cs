@@ -21,6 +21,8 @@ public class BattleEvent : ScriptableObject
     public event Action<Vector3, int> OnShowHeal; // 回復イベント
 
     public event Action<BattleState> OnShowState; // ステートUIを表示します
+
+    public event Action OnSelected; // 敵キャラクター選択終了イベント
     #endregion
 
     /// @brief バトル開始イベントを発動します
@@ -77,4 +79,9 @@ public class BattleEvent : ScriptableObject
         OnLost?.Invoke();
     }
 
+    /// @brief 選択終了イベントを開始します
+    public void FinishedSelection()
+    {
+        OnSelected?.Invoke();
+    }
 }

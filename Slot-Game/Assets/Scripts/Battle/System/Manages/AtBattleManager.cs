@@ -24,11 +24,16 @@ public class AtBattleManager : MonoBehaviour
     [SerializeField] private Transform playerGeneratePosition; // プレイヤーの生成座標
     [SerializeField] private Transform enemyGeneratePosition; // 敵の生成座標
 
+    [Header("UI")]
+    [SerializeField] private BattleFader fader; // フェーダー
+
     [SerializeField] private float waitStart = 3f;
+    [SerializeField] private float waitGenerateEnemy = 2f; 
     #endregion
 
     // member values
     #region State
+    private bool isReady = false; // 準備フラグ
     #endregion
 
     // (ex) get,set
@@ -39,6 +44,7 @@ public class AtBattleManager : MonoBehaviour
     #region Unity Lifecycle
     private void OnEnable()
     {
+        battleEvent.OnSelected += OnFinishedSlelection;
         battleEvent.OnLose += BattleLose;
         loadEvent.OnLoadBattleScene += LoadBattleScene;
     }
@@ -51,8 +57,7 @@ public class AtBattleManager : MonoBehaviour
 
     private void Start()
     {
-        GeneratePlayer();
-        GenerateEnemy(13);
+        fader?.OrderFadeOut();
         StartCoroutine(WaitBattleStart());
     }
     #endregion
@@ -89,9 +94,20 @@ public class AtBattleManager : MonoBehaviour
 
     IEnumerator WaitBattleStart()
     {
+        isReady = false;
+        yield return new WaitUntil(()=>isReady);
+        GeneratePlayer();
+
+        yield return new WaitForSeconds(waitGenerateEnemy);
+
+        GenerateEnemy(13);
+
         yield return new WaitForSeconds(waitStart);
 
         battleEvent.EventStartBattle();
     }
+
+    /// @brief 選択終了時にTrueフラグを設定します
+    private void OnFinishedSlelection()=>isReady = true;
     #endregion
 }
