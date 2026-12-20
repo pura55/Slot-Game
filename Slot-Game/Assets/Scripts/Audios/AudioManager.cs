@@ -11,12 +11,23 @@ public class AudioManager : MonoBehaviour
     #region Config
     [SerializeField] private AudioMixer mixer; // ミキサー
     [SerializeField] private AudioMixerGroup seGroup; // ミキサーグループ
+    [SerializeField] private AudioEvent audioEvent; // イベント
     [SerializeField] private uint poolSize = 10; // プールサイズ
     #endregion
 
     #region State
     private ObjectPool<PooledAudioSource> audioSourcePool; // オブジェクトプール
     #endregion
+
+    private void OnEnable()
+    {
+        audioEvent.OnPlaySE += PlaySE;
+    }
+
+    private void OnDisable()
+    {
+        audioEvent.OnPlaySE -= PlaySE;
+    }
 
     void Awake()
     {

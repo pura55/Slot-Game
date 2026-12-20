@@ -46,3 +46,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   mixer: {fileID: 24100000, guid: 8cc72aef29fbee445b6bfa45173e3d29, type: 2}
   seGroup: {fileID: -3286231712670108618, guid: 8cc72aef29fbee445b6bfa45173e3d29, type: 2}
+  audioEvent: {fileID: 11400000, guid: b50761543399d044388c60956403cc93, type: 2}
+  poolSize: 10
