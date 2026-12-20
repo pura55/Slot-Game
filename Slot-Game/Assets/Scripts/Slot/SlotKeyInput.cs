@@ -60,7 +60,12 @@ public class SlotKeyInput : MonoBehaviour
             }
         }
 
-        if(coinManager!=null&& coinManager.IsUsed)
+        if (stopButton.IsFreeNextGame)
+        {
+            return;
+        }
+
+        if (coinManager!=null&& coinManager.IsUsed)
         {
             return;
         }

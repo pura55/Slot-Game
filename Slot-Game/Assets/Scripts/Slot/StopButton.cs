@@ -111,7 +111,7 @@ public class StopButton : MonoBehaviour
         //BET‚µ‚Ä‚¢‚È‚¯‚ê‚În‚ß‚È‚¢
         bool useFree = freeNextGame;
 
-        if (!useFree && coinManager != null && !coinManager)
+        if (!useFree && coinManager != null && !coinManager.IsUsed)
         {
             Debug.Log("æ‚ÉBET‚µ‚Ä‚­‚¾‚³‚¢");
             return;
