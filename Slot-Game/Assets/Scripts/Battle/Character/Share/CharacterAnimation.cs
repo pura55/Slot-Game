@@ -79,6 +79,7 @@ public abstract class CharacterAnimation : MonoBehaviour
                 {
                     // €–Só‘Ô‚ÌƒNƒŠƒbƒv‚Å‚Æ‚Ç‚ß‚é‚½‚ßŒ¸Z
                     spriteIndex = currentClip.Length - 1;
+                    return currentClip[spriteIndex];
                 }
             }
 

@@ -27,6 +27,8 @@ public class ObjectPool<T> where T : APooledObject
             return;
         }
 
+        // 設定されたプールサイズに合わせて
+        // オブジェクトを生成・プールします
         for(int i = 0; i < initPoolSize; i++)
         {
             T instance = ObjectInstantiate();
@@ -79,7 +81,7 @@ public class ObjectPool<T> where T : APooledObject
         return instance;
     }
 
-    /// @biref オブジェクトをプールに返還する処理を行います
+    /// @brief オブジェクトをプールに返還する処理を行います
     public void ReturnToPool(APooledObject pooledObject)
     {
         objectPool.Push(pooledObject);
