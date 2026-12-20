@@ -19,7 +19,7 @@ public abstract class APooledObject : MonoBehaviour
         poolAction?.Invoke(this); // ‰ğ•ú
     }
 
-    /// @biref ƒv[ƒ‹‚É“o˜^‚·‚éŠÖ”
+    /// @brief ƒv[ƒ‹‚É“o˜^‚·‚éŠÖ”
     public void SetPoolAction(Action<APooledObject> action)
     {
         poolAction += action;
