@@ -331,6 +331,7 @@ public class StopButton : MonoBehaviour
         bool hasTarget = SlotRules.TryGetPatterns(currentRole, out patterns);
         bool hit = false;
         bool bonusAligned = false;
+        Role forcedRole = Role.None;    //避けられずに揃った、当選していない小役
 
         foreach (var line in SlotRules.Lines)
         {
@@ -349,6 +350,16 @@ public class StopButton : MonoBehaviour
             {
                 hit = true;
             }
+            else
+            {
+                //当選していない小役が揃った
+                Role r = TripleToSmallRole(a, b, c);
+
+                if (RoleRank(r) > RoleRank(forcedRole))
+                {
+                    forcedRole = r;
+                }
+            }
 
             if (bonus.TryAlign(a, b, c))
             {
@@ -363,20 +374,33 @@ public class StopButton : MonoBehaviour
             Debug.Log("取りこぼし: " + currentRole);
         }
 
-        //コインが入賞したら、枚数を増やす   ← ここ
-        if (hit && coinManager != null)
+        //効果を出す役を決める(当選役が揃ったか、避けられずに別の小役が揃ったか)
+        Role effectRole = Role.None;
+
+        if (hasTarget && hit)
         {
-            coinManager.PayOut(currentRole);
+            effectRole = currentRole;
+        }
+        else if (forcedRole != Role.None)
+        {
+            effectRole = forcedRole;
+            Debug.Log("避けられずに揃った: " + forcedRole + "(効果を出します)");
+        }
+
+        //コインが入賞したら枚数を増やす
+        if (coinManager != null)
+        {
+            coinManager.PayOut(effectRole);
         }
 
         //リプレイが入賞したら、次のゲームはBET不要
-        if (hit && (currentRole == Role.REPLAY))
+        if (effectRole == Role.REPLAY || effectRole == Role.PREMIUM_REPLAY)
         {
             freeNextGame = true;
-            Debug.Log("リプレイで入賞：次のゲームはBET不要");
+            Debug.Log("リプレイ入賞:次のゲームはBET不要");
         }
 
-        //プレミアリプレイが揃ったら、赤・金のランプを確率で点ける
+        //プレミアリプレイが揃ったら、赤・金のランプを確率でつける
         if (hit && currentRole == Role.PREMIUM_REPLAY)
         {
             bonus.OnPremiumReplay();
@@ -395,9 +419,9 @@ public class StopButton : MonoBehaviour
         }
 
         //戦闘側へ送る(1ゲームに1回、結果を送る)
-        if (hasTarget && hit)
+        if (effectRole != Role.None)
         {
-            Fire(SlotRules.ToCommand(currentRole));
+            Fire(SlotRules.ToCommand(effectRole));
         }
         else if (currentRole == Role.HEAL && healHit)
         {
@@ -412,6 +436,41 @@ public class StopButton : MonoBehaviour
         {
             Fire(PlayerCommandType.BONUS);
         }
+    }
+
+    //3つ同じ小役の図柄なら、その役を返す(それ以外は None)
+    private Role TripleToSmallRole(Symbol a, Symbol b, Symbol c)
+    {
+        if (a != b || b != c)
+        {
+            return Role.None;
+        }
+
+        switch (a)
+        {
+            case Symbol.Coin: return Role.COIN;
+            case Symbol.Big_Coin: return Role.BIG_COIN;
+            case Symbol.Light_Attack: return Role.LIGHT_ATTACK;
+            case Symbol.Heavy_Attack: return Role.HEAVY_ATTACK;
+            case Symbol.Replay: return Role.REPLAY;
+        }
+
+        return Role.None;
+    }
+
+    //複数の役が同時に揃ったとき、どれの効果を出すかの強さ(大きいほうを優先)
+    private int RoleRank(Role role)
+    {
+        switch (role)
+        {
+            case Role.REPLAY: return 1;
+            case Role.COIN: return 2;
+            case Role.BIG_COIN: return 3;
+            case Role.LIGHT_ATTACK: return 4;
+            case Role.HEAVY_ATTACK: return 5;
+        }
+
+        return 0;
     }
 
     //戦闘側へ結果を送る
