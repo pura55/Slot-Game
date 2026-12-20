@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
 
 /// <summary>
 /// スロット全体の流れ(スタート・ストップ・判定)を管理する
@@ -264,12 +265,6 @@ public class StopButton : MonoBehaviour
         {
             betLight.SetGlow(canBet);
         }
-
-        ////BETできない間は、押されている状態のまま、クリックも受け付けない
-        //if (betButton != null && betButton.interactable != canBet)
-        //{
-        //    betButton.interactable = canBet;
-        //}
     }
 
     //ストップボタンの光を、今の状態にそろえる
@@ -515,5 +510,102 @@ public class StopButton : MonoBehaviour
             Debug.Log(msg);
         }
     }
+
+    //全部の止め方を試して、当選していない役が、避けられずに揃う回数を数える
+    [ContextMenu("Check Kickout")]
+    private void CheckKickout()
+    {
+        Role[] roles =
+        {
+            Role.None, Role.COIN, Role.BIG_COIN, Role.LIGHT_ATTACK,
+            Role.HEAVY_ATTACK, Role.REPLAY, Role.HEAL, Role.PREMIUM_REPLAY
+        };
+
+        int n0 = reels[0].N;
+        int n1 = reels[1].N;
+        int n2 = reels[2].N;
+        int total = n0 * n1 * n2;
+
+        foreach (Role role in roles)
+        {
+            int bad = 0;
+            Dictionary<string, int> kinds = new Dictionary<string, int>();
+            Symbol[][] patterns;
+            bool hasPatterns = SlotRules.TryGetPatterns(role, out patterns);
+
+            for (int p0 = 0; p0 < n0; p0++)
+            {
+                for (int p1 = 0; p1 < n1; p1++)
+                {
+                    for (int p2 = 0; p2 < n2; p2++)
+                    {
+                        int[] press = { p0, p1, p2 };
+                        int[] stop = new int[3];
+                        bool[] dec = new bool[3];
+
+                        //左から順に、実際のストップと同じ手順で止める
+                        for (int r = 0; r < 3; r++)
+                        {
+                            stop[r] = solver.ChooseSlip(reels, r, press[r], role, bonus, stop, dec);
+                            dec[r] = true;
+                        }
+
+                        bool found = false;
+
+                        foreach (var line in SlotRules.Lines)
+                        {
+                            Symbol a = reels[0].SymbolAt(stop[0], line[0]);
+                            Symbol b = reels[1].SymbolAt(stop[1], line[1]);
+                            Symbol c = reels[2].SymbolAt(stop[2], line[2]);
+
+                            if (!SlotRules.IsWinningTriple(a, b, c))
+                            {
+                                continue;
+                            }
+
+                            //当選役の並びなら、避けなくてよい
+                            if (hasPatterns && SlotRules.MatchAny(patterns, a, b, c))
+                            {
+                                continue;
+                            }
+
+                            if (bonus.IsAllowedTriple(a, b, c))
+                            {
+                                continue;
+                            }
+
+                            found = true;
+                            string key = a + " " + b + " " + c;
+
+                            if (kinds.ContainsKey(key))
+                            {
+                                kinds[key]++;
+                            }
+                            else
+                            {
+                                kinds[key] = 1;
+                            }
+                        }
+
+                        if (found)
+                        {
+                            bad++;
+                        }
+                    }
+                }
+            }
+
+            string detail = "";
+
+            foreach (var kv in kinds)
+            {
+                detail += "  [" + kv.Key + " ×" + kv.Value + "]";
+            }
+
+            Debug.Log("当選役 " + role + ": 避けられずに別の役が揃う " + bad + " / " + total
+                      + " (" + (100f * bad / total).ToString("F1") + "%)" + detail);
+        }
+    }
+
     #endregion
 }

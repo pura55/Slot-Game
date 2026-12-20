@@ -37,7 +37,7 @@ public class ModeGamesDisplay : MonoBehaviour
         }
 
         string label = mode == BonusMode.AttackTime ? attackLabel : chanceLabel;
-        text.text = label + " ‚ ‚Æ" + bonus.GamesLeft + "G";
+        text.text = label + " " + bonus.GamesLeft + "G";
         SetVisible(true);
     }
     #endregion

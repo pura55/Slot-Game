@@ -7,7 +7,9 @@ public static class SlotRules
     {
         new int[] { 1, 1, 1 },                          // 中段
         new int[] { 0, 1, 2 },                          // ななめ下がり
-        new int[] { 2, 1, 0 }                           // ななめ上がり
+        new int[] { 2, 1, 0 },                          // ななめ上がり
+        new int[] { 0, 0, 0 },                          // 上段
+        new int[] { 2, 2, 2 }                           // 下段
     };
 
     public static readonly Symbol HealSymbol = Symbol.Heal;  // HEAL(左リール)の図柄
