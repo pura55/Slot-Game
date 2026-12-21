@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3958801077782161526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4207085800161301608}
+  - component: {fileID: 8581041818792172189}
+  m_Layer: 0
+  m_Name: EnemySelecter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4207085800161301608
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3958801077782161526}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.32302, y: -0.58518, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8581041818792172189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3958801077782161526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f3521faaf370154c94c2c2a9860ada3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterSelector
+  table: {fileID: 11400000, guid: 9d57035a5af04374b9b4fe528b8a3448, type: 2}
+  waitStart: 2
+  changeSpeed: 0.1
+  slowRate: 1.1
+  stopInterval: 0.5
+  characterIconSlots:
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  - image: {fileID: 0}
+    characterData: {fileID: 11400000, guid: 6fa636ad969b3a146ae953a1bb11c603, type: 2}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}

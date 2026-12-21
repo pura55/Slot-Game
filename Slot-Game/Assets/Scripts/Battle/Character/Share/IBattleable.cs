@@ -11,8 +11,6 @@ public interface IBattleable
 
     bool IsDead { get;} // 死亡フラグ
 
-    event Action<IBattleable> OnDead; // 死亡時のイベント処理
-
     /// @brief 状態を設定します
     void SetState(CharacterStateInput state);
 

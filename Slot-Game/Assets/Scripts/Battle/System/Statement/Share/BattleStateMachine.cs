@@ -42,10 +42,4 @@ public class BattleStateMachine : MonoBehaviour
 
         CurrentState?.Enter();
     }
-
-    /// @brief ステートをリセットします
-    public void ResetState()
-    {
-        ChangeState(initialState);
-    }
 }

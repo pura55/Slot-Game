@@ -34,8 +34,6 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     #endregion
 
     #region State
-
-    public event Action<IBattleable> OnDead; // 死亡イベント
     public event Action OnMove; // 移動のイベント
     public event Action OnStop; // 移動停止イベント
 
@@ -147,8 +145,6 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     public void ExecuteDead(bool isDefeated)
     {
         Debug.Log("敵が死亡します");
-        OnDead?.Invoke(this);
-
         // プレイヤーに倒された場合のみ経験値処理を行うため
         // フラグによる判定を行います
         if(isDefeated)

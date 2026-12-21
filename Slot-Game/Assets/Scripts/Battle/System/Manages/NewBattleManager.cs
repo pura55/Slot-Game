@@ -66,16 +66,6 @@ public class NewBattleManager : MonoBehaviour
 
         battleEvent.PlayerLost();
 
-        foreach (IBattleParticipant enemy in participantManager.enemies)
-        {
-            enemy.Battleable.ObjectReset();
-        }
-
-        participantManager.player.Battleable.ObjectReset();
-        participantManager.player.LeaveBattle();
-
-        battleStateMachine.ResetState();
-
         yield return new WaitForSeconds(reloadTime);
 
         DeadText.SetActive(false);

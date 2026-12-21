@@ -158,13 +158,15 @@ public class PlayerManager : MonoBehaviour, IBattleable
     /// @brief 死亡時の処理を実行します
     private void ExecuteDead()
     {
+        isDead = true;
         OnDead?.Invoke(this);
-        playerAnimation.ChangeClip(MotionClipName.MOVE);
+        playerAnimation.ChangeClip(MotionClipName.DEAD);
     }
 
     /// @brief プレイヤーのロールバックを行います
     public void ObjectReset()
     {
+        isDead = false;
         stageMovement?.SetFirstPosition();
         playerHealth.ResetHealth();
         SetState(CharacterStateInput.SPAWN);

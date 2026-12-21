@@ -9,6 +9,7 @@ public class StageMovement : MonoBehaviour
 {
     #region Config 
     [SerializeField] private float moveSpeed = 1.0f; // ˆÚ“®‘¬“x
+    [SerializeField] private Vector3 firstPosition = new Vector3();
     #endregion
 
     #region
@@ -17,7 +18,6 @@ public class StageMovement : MonoBehaviour
 
     private const float stopMovement = 0f; // ˆÚ“®’â~
     private float currentVelocity = 0f; // Œ»İ‚Ì‘¬“x
-    private Vector3 firstPosition = new Vector3();
     #endregion
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

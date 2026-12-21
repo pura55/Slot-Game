@@ -13,6 +13,8 @@ public class DamageEffect : CommandEffect
 
     #region State
     public int DamageAmount { set { damageAmount = value; } }
+
+    private const int debugDamageRate = 100; // デバック用ダメージ倍率
     #endregion
 
     public override void ApplyEffect(IBattleParticipant user, List<IBattleParticipant> targets)
@@ -24,8 +26,16 @@ public class DamageEffect : CommandEffect
                 continue;
             }
 
-            IDamageable damageable = target.Damageable;
-            damageable.Damaged(damageAmount);
+            IDamageable damageable = target.Damageable;　
+
+            if(DebugManager.IsDebug)
+            {
+                damageable.Damaged(damageAmount * debugDamageRate);
+            }
+            else
+            {
+                damageable.Damaged(damageAmount);
+            }
         }
     }
 }

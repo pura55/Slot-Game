@@ -8,212 +8,212 @@ using UnityEngine;
 /// 
 /// バトルを管理します
 /// </summary>
-public class BattleManager : MonoBehaviour
-{
-    #region Config
-    [SerializeField] private DamageTextManager damageTextManager; // ダメージテキストの管理者
-    [SerializeField] private GameObject DeadText; // 死亡時のテキスト
-    [SerializeField] private StageManager stageManager; // ステージマネージャー
-    [SerializeField] private BattleFader battleFader; // バトルフェーダー
-    [SerializeField] private float reloadTime = 1f; // リロードまでの時間
-    [SerializeField] private float fadeInTime = 1f; // フェードインの時間
-    [SerializeField] private float battleStartTime = 2f;
-    #endregion
+//public class BattleManager : MonoBehaviour
+//{
+//    #region Config
+//    [SerializeField] private DamageTextManager damageTextManager; // ダメージテキストの管理者
+//    [SerializeField] private GameObject DeadText; // 死亡時のテキスト
+//    [SerializeField] private StageManager stageManager; // ステージマネージャー
+//    [SerializeField] private BattleFader battleFader; // バトルフェーダー
+//    [SerializeField] private float reloadTime = 1f; // リロードまでの時間
+//    [SerializeField] private float fadeInTime = 1f; // フェードインの時間
+//    [SerializeField] private float battleStartTime = 2f;
+//    #endregion
 
-    #region State
-    // キャラクター //
-    private IBattleable joinPlayer; // 参加プレイヤー
-    private PlayerManager playerManager; // プレイヤーマネージャー
-    public IBattleable JoinPlayer { get { return joinPlayer; } }
-    private List<IBattleable> joinEnemies = new(); // 参加している敵
-    public List<IBattleable> JoinEnemies { get { return joinEnemies; } }
+//    #region State
+//    // キャラクター //
+//    private IBattleable joinPlayer; // 参加プレイヤー
+//    private PlayerManager playerManager; // プレイヤーマネージャー
+//    public IBattleable JoinPlayer { get { return joinPlayer; } }
+//    private List<IBattleable> joinEnemies = new(); // 参加している敵
+//    public List<IBattleable> JoinEnemies { get { return joinEnemies; } }
 
-    // イベント // 
-    public event Action StartBossBattle; // ボスバトルのイベント
-    public event Action StartNormalBattle; // 通常バトルのイベント
-    //public event Action OnWin; // 勝利時のイベント
-    //public event Action OnLose; // 敗北時のイベント
+//    // イベント // 
+//    public event Action StartBossBattle; // ボスバトルのイベント
+//    public event Action StartNormalBattle; // 通常バトルのイベント
+//    //public event Action OnWin; // 勝利時のイベント
+//    //public event Action OnLose; // 敗北時のイベント
 
-    private bool isBoss = false;
-    #endregion
+//    private bool isBoss = false;
+//    #endregion
 
-    private void OnEnable()
-    {
-    }
+//    private void OnEnable()
+//    {
+//    }
 
-    private void OnDisable()
-    {
-    }
+//    private void OnDisable()
+//    {
+//    }
 
-    /// @brief ウェーブバトルを開始します
-    public void StartWaveBattle(List<GameObject> enemies, GameObject player, Vector3 generatePosition)
-    {
-        // 参加者のクリア
-        joinPlayer = null;
-        playerManager = null;
-        joinEnemies.Clear();
+//    /// @brief ウェーブバトルを開始します
+//    public void StartWaveBattle(List<GameObject> enemies, GameObject player, Vector3 generatePosition)
+//    {
+//        // 参加者のクリア
+//        joinPlayer = null;
+//        playerManager = null;
+//        joinEnemies.Clear();
 
-        // プレイヤー参加者登録
-        joinPlayer = player.GetComponent<IBattleable>();
+//        // プレイヤー参加者登録
+//        joinPlayer = player.GetComponent<IBattleable>();
 
-        if(joinPlayer == null)
-        {
-            return;
-        }
+//        if(joinPlayer == null)
+//        {
+//            return;
+//        }
 
-        joinPlayer.OnDead += PlayerDead;
+//        joinPlayer.OnDead += PlayerDead;
 
-        // プレイヤーマネージャーの取得
-        playerManager = player.GetComponent<PlayerManager>();
-
-
-        // 敵の参加者登録
-        foreach (GameObject enemy in enemies)
-        {
-            if(enemy == null)
-            {
-                continue;
-            }
-
-            GameObject enemyObj = Instantiate(enemy, generatePosition, Quaternion.identity);
-            IBattleable battleable = enemyObj.GetComponent<IBattleable>();
-            joinEnemies.Add(battleable);
-            battleable.OnDead += EnemyLeaveBattle;
-
-            // ボスかどうかを確認します
-            if(enemy.GetComponent<IAmEnemy>().IsBoss)
-            {
-                isBoss = true;
-            }
-        }
-
-        // ボス戦の場合ボス用のイベント処理を開始します
-        if(isBoss)
-        {
-            StartBossBattle?.Invoke();
-        }
-        else
-        {
-            // 通常バトルのイベント処理を開始します
-            StartNormalBattle?.Invoke();
-        }
-
-        if (joinEnemies is { Count: 0 })
-        {
-            Debug.LogError("敵の参照が取得できないか、生成されていない可能性があります");
-            return;
-        }
-
-        StartCoroutine(WaitStartBattle());
-    }
-
-    /// @brief バトル開始の待機をします
-    IEnumerator WaitStartBattle()
-    {
-        // プレイヤーを準備状態へ
-        playerManager.SetState(CharacterStateInput.READY);
-
-        yield return new WaitForSeconds(battleStartTime);
-
-        // 開始処理
-        playerManager.SetState(CharacterStateInput.BATTLE);
-
-        foreach (IBattleable enemy in joinEnemies)
-        {
-            enemy.SetState(CharacterStateInput.BATTLE);
-        }
-    }
-
-    /// @brief プレイヤー死亡時の処理を行います
-    private void PlayerDead(IBattleable battleable)
-    {
-        DeadText.SetActive(true);
-        StartCoroutine(WaitRestartStage());
-    }
-
-    /// @brief プレイヤーをバトルから退場させます
-    private void PlayerLeaveBattle()
-    {
-        Debug.Log("プレイヤーの参加登録を解除します");
-        // イベントの解除
-        joinPlayer.OnDead -= PlayerDead;
+//        // プレイヤーマネージャーの取得
+//        playerManager = player.GetComponent<PlayerManager>();
 
 
-        // 敵の参照を削除
-        joinPlayer.EffectTargets.Clear();
+//        // 敵の参加者登録
+//        foreach (GameObject enemy in enemies)
+//        {
+//            if(enemy == null)
+//            {
+//                continue;
+//            }
 
-        joinPlayer = null;
+//            GameObject enemyObj = Instantiate(enemy, generatePosition, Quaternion.identity);
+//            IBattleable battleable = enemyObj.GetComponent<IBattleable>();
+//            joinEnemies.Add(battleable);
+//            battleable.OnDead += EnemyLeaveBattle;
 
-    }
+//            // ボスかどうかを確認します
+//            if(enemy.GetComponent<IAmEnemy>().IsBoss)
+//            {
+//                isBoss = true;
+//            }
+//        }
 
-    /// @brief 敵をバトルから退場させます
-    private void EnemyLeaveBattle(IBattleable battleable)
-    {
-        UnregisterEnemyEvent(battleable);
+//        // ボス戦の場合ボス用のイベント処理を開始します
+//        if(isBoss)
+//        {
+//            StartBossBattle?.Invoke();
+//        }
+//        else
+//        {
+//            // 通常バトルのイベント処理を開始します
+//            StartNormalBattle?.Invoke();
+//        }
 
-        // 敵が全て倒された場合、勝利処理を実行
-        if (joinEnemies is { Count: 0 })
-        {
-            if (joinPlayer == null)
-            {
-                return;
-            }
+//        if (joinEnemies is { Count: 0 })
+//        {
+//            Debug.LogError("敵の参照が取得できないか、生成されていない可能性があります");
+//            return;
+//        }
 
-            playerManager.SetState(CharacterStateInput.LEAVE);
+//        StartCoroutine(WaitStartBattle());
+//    }
 
-            // プレイヤーの登録を解除
-            PlayerLeaveBattle();
+//    /// @brief バトル開始の待機をします
+//    IEnumerator WaitStartBattle()
+//    {
+//        // プレイヤーを準備状態へ
+//        playerManager.SetState(CharacterStateInput.READY);
 
-            if(isBoss)
-            {
-                stageManager.ChangeNextStage();
-                isBoss = false;
-            }
-        }
-    }
+//        yield return new WaitForSeconds(battleStartTime);
 
-    /// @brief 敵の登録イベントを解除します
-    private void UnregisterEnemyEvent(IBattleable battleable)
-    {
-        Debug.Log("敵の参加登録を解除します");
-        // バトルに参加している敵の中から該当する敵を退場させます
-        foreach (IBattleable join in joinEnemies)
-        {
-            if (join != battleable)
-            {
-                continue;
-            }
+//        // 開始処理
+//        playerManager.SetState(CharacterStateInput.BATTLE);
 
-            join.OnDead -= EnemyLeaveBattle;
+//        foreach (IBattleable enemy in joinEnemies)
+//        {
+//            enemy.SetState(CharacterStateInput.BATTLE);
+//        }
+//    }
 
-            joinEnemies.Remove(join);
-            break;
-        }
-    }
+//    /// @brief プレイヤー死亡時の処理を行います
+//    private void PlayerDead(IBattleable battleable)
+//    {
+//        DeadText.SetActive(true);
+//        StartCoroutine(WaitRestartStage());
+//    }
+
+//    /// @brief プレイヤーをバトルから退場させます
+//    private void PlayerLeaveBattle()
+//    {
+//        Debug.Log("プレイヤーの参加登録を解除します");
+//        // イベントの解除
+//        joinPlayer.OnDead -= PlayerDead;
+
+
+//        // 敵の参照を削除
+//        joinPlayer.EffectTargets.Clear();
+
+//        joinPlayer = null;
+
+//    }
+
+//    /// @brief 敵をバトルから退場させます
+//    private void EnemyLeaveBattle(IBattleable battleable)
+//    {
+//        UnregisterEnemyEvent(battleable);
+
+//        // 敵が全て倒された場合、勝利処理を実行
+//        if (joinEnemies is { Count: 0 })
+//        {
+//            if (joinPlayer == null)
+//            {
+//                return;
+//            }
+
+//            playerManager.SetState(CharacterStateInput.LEAVE);
+
+//            // プレイヤーの登録を解除
+//            PlayerLeaveBattle();
+
+//            if(isBoss)
+//            {
+//                stageManager.ChangeNextStage();
+//                isBoss = false;
+//            }
+//        }
+//    }
+
+//    /// @brief 敵の登録イベントを解除します
+//    private void UnregisterEnemyEvent(IBattleable battleable)
+//    {
+//        Debug.Log("敵の参加登録を解除します");
+//        // バトルに参加している敵の中から該当する敵を退場させます
+//        foreach (IBattleable join in joinEnemies)
+//        {
+//            if (join != battleable)
+//            {
+//                continue;
+//            }
+
+//            join.OnDead -= EnemyLeaveBattle;
+
+//            joinEnemies.Remove(join);
+//            break;
+//        }
+//    }
     
-    /// @brief ステージの再スタート待機
-    IEnumerator WaitRestartStage()
-    {
-        battleFader.OrderFadeIn();
+//    /// @brief ステージの再スタート待機
+//    IEnumerator WaitRestartStage()
+//    {
+//        battleFader.OrderFadeIn();
 
-        yield return new WaitForSeconds(fadeInTime);
+//        yield return new WaitForSeconds(fadeInTime);
 
-        foreach (IBattleable enemy in JoinEnemies)
-        {
-            enemy.ObjectReset();
-        }
+//        foreach (IBattleable enemy in JoinEnemies)
+//        {
+//            enemy.ObjectReset();
+//        }
 
-        isBoss = false;
+//        isBoss = false;
 
-        joinPlayer.ObjectReset();
-        PlayerLeaveBattle();
+//        joinPlayer.ObjectReset();
+//        PlayerLeaveBattle();
 
-        yield return new WaitForSeconds(reloadTime);
+//        yield return new WaitForSeconds(reloadTime);
 
-        DeadText.SetActive(false);
+//        DeadText.SetActive(false);
 
-        battleFader.OrderFadeOut();
+//        battleFader.OrderFadeOut();
 
-        Debug.Log("ステージを再スタートします");
-    }
-}
+//        Debug.Log("ステージを再スタートします");
+//    }
+//}

@@ -42,7 +42,7 @@ public class StageManager : MonoBehaviour
         battleEvent.OnRecordPosition += RecordStagePosition;
     }
 
-    private void OnDisalbe()
+    private void OnDisable()
     {
         battleEvent.OnRecordPosition -= RecordStagePosition;
     }
