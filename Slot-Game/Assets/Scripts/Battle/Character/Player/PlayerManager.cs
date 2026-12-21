@@ -167,7 +167,6 @@ public class PlayerManager : MonoBehaviour, IBattleable
     public void ObjectReset()
     {
         isDead = false;
-        stageMovement?.SetFirstPosition();
         playerHealth.ResetHealth();
         SetState(CharacterStateInput.SPAWN);
         stageMovement?.SetSpeed(playerState);

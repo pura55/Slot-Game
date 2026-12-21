@@ -29,7 +29,7 @@ public class LoseState : BattleStateBase
     {
         if (isFinished)
         {
-            return ResetCharacters();
+            return ResetObjects();
         }
 
         return null;
@@ -43,8 +43,8 @@ public class LoseState : BattleStateBase
         battleEvent.OnLost -= OnFinishedLose;
     }
 
-    /// @brief キャラクターをリセットします
-    private BattleStateBase ResetCharacters()
+    /// @brief キャラクターやステージをリセットします
+    private BattleStateBase ResetObjects()
     {
         int currentEnemyCount = participantManager.enemies.Count;
 
@@ -54,6 +54,8 @@ public class LoseState : BattleStateBase
         }
 
         participantManager.player.Battleable.ObjectReset();
+
+        battleEvent.StageReset();
 
         return nextState;
     }

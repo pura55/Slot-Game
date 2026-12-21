@@ -9,6 +9,9 @@ public class BackGroundMovement : MonoBehaviour
 {
     #region Config 
     [SerializeField] private float speedRatio = 1f; // 速度倍率
+
+    [Header("Event")]
+    [SerializeField] private BattleEvent battleEvent; // イベント
     #endregion
 
     #region
@@ -22,12 +25,16 @@ public class BackGroundMovement : MonoBehaviour
     {
         StageMovementObserver.OnMove += SetMove;
         StageMovementObserver.OnStop += SetStop;
+
+        battleEvent.OnStageReset += SetFirstPosition;
     }
 
     private void OnDisable()
     {
         StageMovementObserver.OnMove -= SetMove;
         StageMovementObserver.OnStop -= SetStop;
+
+        battleEvent.OnStageReset -= SetFirstPosition;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -80,7 +87,7 @@ public class BackGroundMovement : MonoBehaviour
     }
      
     /// @brief 初期位置へ座標を戻します
-    public void SetFirstPosition()
+    private void SetFirstPosition()
     {
         transform.position = firstPosition;
     }

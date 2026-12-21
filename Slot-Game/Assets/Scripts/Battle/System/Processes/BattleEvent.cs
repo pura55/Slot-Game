@@ -22,73 +22,48 @@ public class BattleEvent : ScriptableObject
 
     public event Action<BattleState> OnShowState; // ステートUIを表示します
 
+    public event Action OnStageReset; // 敗北時のオブジェクトのリセットイベント
     public event Action OnRecordPosition; //　座標の記録イベントを行います
 
     public event Action OnSelected; // 敵キャラクター選択終了イベント
     #endregion
 
+    #region PublicMethod
     /// @brief バトル開始イベントを発動します
-    public void EventStartBattle()
-    {
-        OnBattleStart?.Invoke();
-    }
+    public void EventStartBattle() => OnBattleStart?.Invoke();
 
     /// @brief ダメージイベントを開始します
-    public void EventShowDamage(Vector3 position, int damageAmount, DamagedTarget target)
-    {
-        OnShowDamage?.Invoke(position, damageAmount, target);
-    }
+    public void EventShowDamage(Vector3 position, int damageAmount, DamagedTarget target) => 
+                                     OnShowDamage?.Invoke(position, damageAmount, target);
 
     /// @brief 回復イベントを開始します
-    public void EventShowHeal(Vector3 position, int healAmount)
-    {
-        OnShowHeal?.Invoke(position, healAmount);
-    }
+    public void EventShowHeal(Vector3 position, int healAmount) => OnShowHeal?.Invoke(position, healAmount);
 
     /// @brief ステートを表示します
-    public void ShowState(BattleState state)
-    {
-        OnShowState?.Invoke(state);
-    }
+    public void ShowState(BattleState state) => OnShowState?.Invoke(state);
 
     /// @brief ボスバトルを開始します
-    public void StartBossBattle()
-    {
-        OnBossBattle?.Invoke();
-    }
+    public void StartBossBattle() => OnBossBattle?.Invoke();
 
     /// @brief ボス勝利イベントを開始します
-    public void WinBoss()
-    {
-        OnWinBoss?.Invoke();
-    }
+    public void WinBoss() => OnWinBoss?.Invoke();
 
     /// @brief ボス勝利イベントを終了します
-    public void WonBoss()
-    {
-        OnWonBoss?.Invoke();
-    }
+    public void WonBoss() => OnWonBoss?.Invoke();
 
     /// @brief プレイヤー敗北イベントを開始します
-    public void PlayerLose()
-    {
-        OnLose?.Invoke();
-    }
+    public void PlayerLose() => OnLose?.Invoke();
 
     /// @brief プレイヤー敗北イベントを終了します
-    public void PlayerLost()
-    {
-        OnLost?.Invoke();
-    }
+    public void PlayerLost() => OnLost?.Invoke();
 
     /// @brief 選択終了イベントを開始します
-    public void FinishedSelection()
-    {
-        OnSelected?.Invoke();
-    }
+    public void FinishedSelection() => OnSelected?.Invoke();
 
-    public void RecordPosition()
-    {
-        OnRecordPosition?.Invoke();
-    }
+    /// @brief 座標記録イベントを開始します
+    public void RecordPosition() => OnRecordPosition?.Invoke();
+
+    /// @brief ステージリセットイベント
+    public void StageReset() => OnStageReset?.Invoke();
+    #endregion
 }

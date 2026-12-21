@@ -1,3 +1,4 @@
+using Unity.Properties;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,9 @@ public class StageMovement : MonoBehaviour
     #region Config 
     [SerializeField] private float moveSpeed = 1.0f; // 移動速度
     [SerializeField] private Vector3 firstPosition = new Vector3();
+
+    [Header("Event")]
+    [SerializeField] private BattleEvent battleEvent; // イベント
     #endregion
 
     #region
@@ -20,10 +24,14 @@ public class StageMovement : MonoBehaviour
     private float currentVelocity = 0f; // 現在の速度
     #endregion
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void OnEnable()
     {
-        
+        battleEvent.OnStageReset += SetFirstPosition;
+    }
+
+    private void OnDisable()
+    {
+        battleEvent.OnStageReset -= SetFirstPosition;
     }
 
     // Update is called once per frame
@@ -60,7 +68,7 @@ public class StageMovement : MonoBehaviour
     }
      
     /// @brief 初期位置へ座標を戻します
-    public void SetFirstPosition()
+    private void SetFirstPosition()
     {
         transform.position = firstPosition;
     }
