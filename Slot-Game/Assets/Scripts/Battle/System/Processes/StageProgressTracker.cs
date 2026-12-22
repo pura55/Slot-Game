@@ -15,16 +15,19 @@ public class StageProgressTracker : ScriptableObject
     // (ex) get,set
     #region Properties
     public Vector3 CurrentPosition { get { return position; } private set { position = value; } }
+    public int CurrentStage { get; private set; } // 現在のステージ
     #endregion
 
     #region Public Methods
     /// @brief 座標の記録を行います
-    public void RecordPosition(Vector3 position)
-    {
-        CurrentPosition = position;
-    }
+    public void RecordPosition(Vector3 position) => CurrentPosition = position;
     #endregion
 
+    /// @brief ステージの記録を行います
+    public void RecordStage(int stage) => CurrentStage = stage;
+
+    /// @brief ゲーム開始時にステージのリセットを行います
+    public void ResetStage() => CurrentStage = 0;
     #region Private Methods
     #endregion
 }

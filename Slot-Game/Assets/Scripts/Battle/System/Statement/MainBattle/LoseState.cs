@@ -53,9 +53,13 @@ public class LoseState : BattleStateBase
             participantManager.enemies[i - 1].Battleable.ObjectReset();
         }
 
+        // プレイヤーのスポーンエフェクトの関係上、
+        // 先にステージのリセットを行います
+        battleEvent.StageReset();
+
         participantManager.player.Battleable.ObjectReset();
 
-        battleEvent.StageReset();
+
 
         return nextState;
     }

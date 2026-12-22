@@ -18,6 +18,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
 
     [Header("VFX")]
     [SerializeField] private GameObject spawnVFX; // スポーンエフェクト
+    [SerializeField] private Vector3 spawnVfxPosition = new Vector3 (0, 0, 0);
     [SerializeField] private GameObject levelUpVFX; // レベルアップエフェクト
 
     [Header("SpawnTime")]
@@ -191,7 +192,7 @@ public class PlayerManager : MonoBehaviour, IBattleable
     /// @brief スポーンエフェクトを生成します
     private void GenerateSpawnVFX()
     {
-        Instantiate(spawnVFX, transform.position + spawnVFX.transform.position, spawnVFX.transform.rotation, stageMovement.StageTransform);
+        Instantiate(spawnVFX, transform.position + spawnVfxPosition, spawnVFX.transform.rotation, stageMovement.StageTransform);
     }
     
     private void GenerateLevelUpVFX()

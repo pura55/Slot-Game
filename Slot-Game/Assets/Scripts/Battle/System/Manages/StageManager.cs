@@ -27,13 +27,11 @@ public class StageManager : MonoBehaviour
     [SerializeField] private Vector3 playerGeneratePosition = new Vector3(-7, 0f, 0f);
     [SerializeField] private float nextStageInterval = 1f; // 次のステージまでの間隔
 
-    [SerializeField] private StageProgressTracker stageTracker;
+    [SerializeField] private StageProgressTracker stageTracker; // ステージトラッカー
     #endregion
 
     #region State
     private List<GameObject> gameObjects = new(); // 生成したステージや背景、プレイヤーの参照
-    private const int initStageNumber = 0; // ステージの初期番号
-    private int currentStageNumber = initStageNumber; // 現在のステージ番号
     private Transform stageTransform;
     #endregion
 
@@ -70,12 +68,14 @@ public class StageManager : MonoBehaviour
 
         battleEvent.WonBoss();
 
-        currentStageNumber++;
+        int stageCountUp = stageTracker.CurrentStage + 1;
+
+        stageTracker.RecordStage(stageCountUp);
 
         // 次のステージが存在しない場合最初のステージに遷移します
-        if (stages.Count <= currentStageNumber)
+        if (stages.Count <= stageTracker.CurrentStage)
         {
-            currentStageNumber = initStageNumber;
+            stageTracker.ResetStage();
         }
 
         // 逆順で安全にオブジェクトのリストを削除します
@@ -97,11 +97,11 @@ public class StageManager : MonoBehaviour
     /// @param stageNum ステージ番号
     private void GenerateStage()
     {
-        GameObject backGround = SceneSpawn.Spawn(stageBackGrounds[currentStageNumber], 
-                                            stageBackGrounds[currentStageNumber].transform.position, 
-                                            stageBackGrounds[currentStageNumber].transform.rotation,
+        GameObject backGround = SceneSpawn.Spawn(stageBackGrounds[stageTracker.CurrentStage], 
+                                            stageBackGrounds[stageTracker.CurrentStage].transform.position, 
+                                            stageBackGrounds[stageTracker.CurrentStage].transform.rotation,
                                             this);
-        GameObject stage = SceneSpawn.Spawn(stages[currentStageNumber], stageTracker.CurrentPosition, Quaternion.identity, this);
+        GameObject stage = SceneSpawn.Spawn(stages[stageTracker.CurrentStage], stageTracker.CurrentPosition, Quaternion.identity, this);
         WaveGenerator generator = stage.GetComponent<WaveGenerator>();
         StageMovement stageMovement = stage.GetComponent<StageMovement>();
 

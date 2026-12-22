@@ -509,6 +509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f02e57bf2b10071449293cdfaa3a3ad2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  stageProgressTracker: {fileID: 11400000, guid: 2332657dfdc77fd429bae139ac3b5acb, type: 2}
 --- !u!114 &4679091898915602331
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -116,8 +116,10 @@ MonoBehaviour:
   playerAnimation: {fileID: 1960268744935228255}
   playerCommander: {fileID: -4604180101053347148}
   spawnVFX: {fileID: 3377181292992421420, guid: 540885e9dca90ad4ebfe77215fe0e526, type: 3}
+  spawnVfxPosition: {x: -0.25, y: -1, z: 0}
   levelUpVFX: {fileID: 3127473309982446920, guid: e1b2e2b231b53ed40b0e0f881754385e, type: 3}
   spawnPresentationTime: 1
+  battleMode: 0
 --- !u!114 &1960268744935228255
 MonoBehaviour:
   m_ObjectHideFlags: 0

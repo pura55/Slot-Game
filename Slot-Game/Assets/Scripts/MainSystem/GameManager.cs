@@ -11,6 +11,14 @@ using UnityEngine.SceneManagement;
 /// </summary>
 public class GameManager : MonoBehaviour
 {
+    #region Config
+    [SerializeField] private StageProgressTracker stageProgressTracker; // ステージトラッカー
+    #endregion
+
+    private void Awake()
+    {
+        stageProgressTracker.ResetStage();
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
