@@ -10,7 +10,6 @@ using UnityEngine;
 public class AtResultState : CheckResultState
 {
     #region State
-    private int currentTurn = 2;
     private bool isFinished = false;
     #endregion
 

@@ -22,10 +22,7 @@ public class CharacterSelector : MonoBehaviour
 
     // member values
     #region State
-    private int currentCount; // 現在の選択カウント
-    private float currentChanging; // 現在の変更時間 
     private int currentElement; // 現在のセレクトアイコン
-    private bool isSelectionStop;
     #endregion
 
     // (ex) get,set
@@ -44,7 +41,6 @@ public class CharacterSelector : MonoBehaviour
 
     private void Start()
     {
-        isSelectionStop = true;
         StartCoroutine(WaitStartSelection());
     }
     #endregion
@@ -74,7 +70,7 @@ public class CharacterSelector : MonoBehaviour
         }
     }
 
-    /// @birief 選択待機を行います
+    /// @brief 選択待機を行います
     IEnumerator WaitStartSelection()
     {
         yield return new WaitForSeconds(waitStart);

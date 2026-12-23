@@ -9,6 +9,10 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/LoseState_Create")]
 public class LoseState : BattleStateBase
 {
+    #region Config
+    // ステージトラッカー
+    [SerializeField] private StageProgressTracker stageTracker;
+    #endregion
 
     #region State
     protected bool isFinished = true;
@@ -59,7 +63,7 @@ public class LoseState : BattleStateBase
 
         participantManager.player.Battleable.ObjectReset();
 
-
+        stageTracker.ResetWaveNumber();
 
         return nextState;
     }

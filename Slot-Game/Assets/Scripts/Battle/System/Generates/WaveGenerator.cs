@@ -10,6 +10,7 @@ public class WaveGenerator : MonoBehaviour
 {
     #region Config
     [SerializeField] private Stage_DataAccessor dataAccessor;
+    [SerializeField] private StageProgressTracker stageTracker;
     
     [SerializeField] private GameObject wave; // ウェーブ
     [SerializeField] private float waveDistance = 2f; // ウェーブ間の距離
@@ -35,15 +36,9 @@ public class WaveGenerator : MonoBehaviour
 
         Vector3 generateDistance = new Vector3(waveDistance, 0f, 0f);
 
-        //foreach(GameObject wave in waves)
-        //{
-        //    GameObject generatedWave = Instantiate(wave, generatePosition, Quaternion.identity, transform);
-        //    WaveManager waveManager = generatedWave.GetComponent<WaveManager>();
-        //    //waveManager.Buttle = battleManager;
-        //    generatePosition += generateDistance;
-        //}
+        stageTracker.CurrentWaves = dataAccessor.WaveCount;
 
-        for(int i = 0; i < dataAccessor.WaveCount; i++)
+        for (int i = 0; i < dataAccessor.WaveCount; i++)
         {
             GameObject generatedWave = Instantiate(wave, generatePosition, Quaternion.identity, transform);
             WaveManager waveManager = generatedWave.GetComponent<WaveManager>();

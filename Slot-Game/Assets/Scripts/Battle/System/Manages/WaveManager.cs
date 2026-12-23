@@ -16,6 +16,8 @@ public class WaveManager : MonoBehaviour
 
     [Header("Event")]
     [SerializeField] private BattleEvent battleEvent; // バトルイベント
+
+    [SerializeField] private StageProgressTracker stageTracker;
     #endregion
 
     #region State
@@ -29,11 +31,11 @@ public class WaveManager : MonoBehaviour
             Debug.Log("プレイヤーが入りました。");
             Vector3 position = transform.position + enemyGeneratePosition;
 
-            //OnStart?.Invoke(waveEnemies, collider.gameObject, position);
-
             GenerateEnemy(position);
 
             battleEvent?.EventStartBattle();
+
+            stageTracker.CurrentWaveNumber++;
         }
     }
 

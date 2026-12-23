@@ -9,6 +9,10 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "BattleState/WinState_Create")]
 public class WinState : BattleStateBase
 {
+    #region Config
+    // ステージトラッカー
+    [SerializeField] private StageProgressTracker stageTracker;
+    #endregion
 
     #region State
     protected bool isFinished;
@@ -27,6 +31,7 @@ public class WinState : BattleStateBase
 
         battleEvent.OnWonBoss += OnFinishedWin;
         battleEvent.WinBoss();
+        stageTracker.ResetWaveNumber();
     }
 
     /// @brief 状態処理を行います

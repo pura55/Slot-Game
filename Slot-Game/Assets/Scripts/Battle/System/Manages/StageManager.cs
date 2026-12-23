@@ -47,6 +47,11 @@ public class StageManager : MonoBehaviour
 
     void Start()
     {
+        if (stageTracker.CurrentWaveNumber == 0)
+        {
+            stageTracker.RecordPosition(floorGeneratePosition);
+        }
+
         GenerateStage();
         battleFader.OrderFadeOut();
     }
@@ -88,6 +93,7 @@ public class StageManager : MonoBehaviour
             Destroy(destroyObject);
         }
 
+        stageTracker.RecordPosition(floorGeneratePosition);
         GenerateStage();
 
         battleFader.OrderFadeOut();
@@ -95,8 +101,10 @@ public class StageManager : MonoBehaviour
 
     /// @brief ステージを生成します
     /// @param stageNum ステージ番号
+    /// @param isComeBack 特殊ステージから帰還した場合のフラグ
     private void GenerateStage()
     {
+
         GameObject backGround = SceneSpawn.Spawn(stageBackGrounds[stageTracker.CurrentStage], 
                                             stageBackGrounds[stageTracker.CurrentStage].transform.position, 
                                             stageBackGrounds[stageTracker.CurrentStage].transform.rotation,
