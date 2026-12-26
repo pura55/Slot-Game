@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1438524635911340487}
   - component: {fileID: 289076699408147557}
   - component: {fileID: 6599167244427344873}
+  - component: {fileID: 6014271978601673293}
   m_Layer: 0
   m_Name: DoubleSlashVFX
   m_TagString: Untagged
@@ -4889,7 +4890,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 9
   m_MaskInteraction: 0
   m_RenderMode: 4
   m_MeshDistribution: 0
@@ -4922,6 +4923,19 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &6014271978601673293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350316919327737731}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cbced9fd2d9dec44a28225be0353d31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnVFXController
+  destroyTime: 1.5
 --- !u!1001 &2578133710059475916
 PrefabInstance:
   m_ObjectHideFlags: 0

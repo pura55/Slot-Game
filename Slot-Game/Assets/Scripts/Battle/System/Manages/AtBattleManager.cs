@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// ATバトルマネージャー
@@ -27,8 +28,8 @@ public class AtBattleManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] private BattleFader fader; // フェーダー
 
-    [SerializeField] private float waitStart = 3f;
-    [SerializeField] private float waitGenerateEnemy = 2f; 
+    [SerializeField] private float waitStart = 3f; // 開始待機
+    [SerializeField] private float waitGenerateEnemy = 2f; // 敵生成の待機時間
     #endregion
 
     // member values
@@ -38,27 +39,36 @@ public class AtBattleManager : MonoBehaviour
 
     // (ex) get,set
     #region Properties
+    public bool IsReady {  get { return isReady; } }
     #endregion
 
     // default method
     #region Unity Lifecycle
     private void OnEnable()
     {
-        battleEvent.OnSelected += OnFinishedSlelection;
+        battleEvent.OnSelected += OnFinishedSelection;
         battleEvent.OnLose += BattleLose;
         loadEvent.OnLoadBattleScene += LoadBattleScene;
     }
 
     private void OnDisable()
     {
+        battleEvent.OnSelected -= OnFinishedSelection;
         battleEvent.OnLose -= BattleLose;
         loadEvent.OnLoadBattleScene -= LoadBattleScene;
     }
 
     private void Start()
     {
-        fader?.OrderFadeOut();
         StartCoroutine(WaitBattleStart());
+    }
+
+    private void Update()
+    {
+        if(Keyboard.current.pKey.isPressed)
+        {
+            OnFinishedSelection();
+        }
     }
     #endregion
 
@@ -95,7 +105,10 @@ public class AtBattleManager : MonoBehaviour
     IEnumerator WaitBattleStart()
     {
         isReady = false;
-        yield return new WaitUntil(()=>isReady);
+        yield return new WaitUntil(() => isReady);
+
+        fader?.OrderFadeOut();
+
         GeneratePlayer();
 
         yield return new WaitForSeconds(waitGenerateEnemy);
@@ -108,6 +121,6 @@ public class AtBattleManager : MonoBehaviour
     }
 
     /// @brief 選択終了時にTrueフラグを設定します
-    private void OnFinishedSlelection()=>isReady = true;
+    private void OnFinishedSelection()=>isReady = true;
     #endregion
 }

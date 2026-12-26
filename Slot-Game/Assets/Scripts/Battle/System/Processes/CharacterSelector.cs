@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// キャラクターセレクター
@@ -18,6 +19,7 @@ public class CharacterSelector : MonoBehaviour
     [SerializeField] private float stopInterval = 0.5f;  // 停止待機時間の指標
     [SerializeField] private List<CharacterIconSlot> characterIconSlots = new List<CharacterIconSlot>(); // キャラ選択アイコン
     [SerializeField] private BattleEvent battleEvent; // イベント
+    [SerializeField] private AtBattleManager atBattleManager; // atバトルマネージャー
     #endregion
 
     // member values
@@ -73,6 +75,7 @@ public class CharacterSelector : MonoBehaviour
     /// @brief 選択待機を行います
     IEnumerator WaitStartSelection()
     {
+        yield return new WaitUntil(() => atBattleManager.IsReady);
         yield return new WaitForSeconds(waitStart);
 
         StartCoroutine(EffectSelect(SelectedCharacterId));
