@@ -150,7 +150,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 624253be8e9b5cc4c956780419ed7f6a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealText
-  lifeTime: 0.7
+  lifeTime: 0.6
   speed: 3
   textMeshPro: {fileID: 7103228117718074141}
   rectTransform: {fileID: 1238834852972684871}
+  targetAt: 0.1
+  distanceOffset: {x: 0, y: 1.5, z: 0}

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 /// <summary>
 /// ヒールテキスト
@@ -10,20 +11,6 @@ public class HealText : PooledText
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        velocity = speed;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        Movement();
-    }
-
-    /// @brief 移動処理を行う関数
-    protected override void Movement()
-    {
-        float amount = velocity * Time.deltaTime;
-        rectTransform.position += new Vector3(0f, amount, 0f);
     }
 
     /// @brief 情報を設定する関数
@@ -34,6 +21,29 @@ public class HealText : PooledText
         textMeshPro.SetText("+{0}", healAmount);
 
         rectTransform.position = new Vector3(position.x, position.y, position.z);
+        startPosition = position;
+        StartCoroutine(Move());
+    }
+
+    /// @brief 移動処理を行います
+    protected override IEnumerator Move()
+    {
+        // 移動処理の設定
+        float knockPower = 0f;
+        Vector3 target = startPosition + distanceOffset;
+
+        // 後退処理
+        for (float t = 0f; t < targetAt; t += Time.deltaTime)
+        {
+            float progressRate = t / targetAt;
+            knockPower = 1f - (1f - progressRate) * (1f - progressRate);
+            rectTransform.position = Vector3.Lerp(startPosition, target, knockPower);
+
+            yield return null;
+        }
+
+        rectTransform.position = target;
+
         StartCoroutine(WaitToRelease());
     }
 }

@@ -1,5 +1,4 @@
 using UnityEngine;
-using TMPro;
 using System.Collections;
 
 /// <summary>
@@ -9,29 +8,11 @@ using System.Collections;
 /// </summary>
 public class DamageText : PooledText
 {
-    #region Config
-    [SerializeField] private float gravity = 2f; // d—Í
-    #endregion
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        Movement();
-    }
-
-    /// @brief ˆÚ“®ˆ—‚ğs‚¤ŠÖ”
-    protected override void Movement()
-    {
-        velocity -= gravity;
-
-        float amount = velocity * Time.deltaTime;
-        rectTransform.position += new Vector3(0f, amount, 0f);
-    }
 
     /// @brief î•ñ‚ğİ’è‚·‚éŠÖ”
     public void SetInfo(Vector3 position, int damageAmount, DamagedTarget target)
@@ -50,7 +31,29 @@ public class DamageText : PooledText
         }
 
         rectTransform.position = new Vector3(position.x, position.y, position.z);
-        velocity = speed;
+        startPosition = position;
+        StartCoroutine(Move());
+    }
+
+    /// @brief ˆÚ“®ˆ—‚ğs‚¢‚Ü‚·
+    protected override IEnumerator Move()
+    {
+        // ˆÚ“®ˆ—‚Ìİ’è
+        float knockPower = 0f;
+        Vector3 target = startPosition + distanceOffset;
+
+        // Œã‘Şˆ—
+        for (float t = 0f; t < targetAt; t += Time.deltaTime)
+        {
+            float progressRate = t / targetAt;
+            knockPower = 1f - (1f - progressRate) * (1f - progressRate);
+            rectTransform.position = Vector3.Lerp(startPosition, target, knockPower);
+
+            yield return null;
+        }
+
+        rectTransform.position = target;
+
         StartCoroutine(WaitToRelease());
     }
 }

@@ -150,8 +150,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f215b0e2fa277842b2bc9b49955ec36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageUI
-  lifeTime: 0.6
+  lifeTime: 0.5
   speed: 10
   textMeshPro: {fileID: 7103228117718074141}
   rectTransform: {fileID: 1238834852972684871}
-  gravity: 0.1
+  targetAt: 0.1
+  distanceOffset: {x: 0, y: 1.5, z: 0}
