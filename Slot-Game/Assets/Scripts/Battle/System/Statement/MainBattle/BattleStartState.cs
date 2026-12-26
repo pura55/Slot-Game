@@ -48,6 +48,7 @@ public class BattleStartState : BattleStateBase
             battleEvent.StartBossBattle();
         }
 
+        battleEvent.EventStartBattle();
         participantManager.player.StartBattle();
         foreach (IBattleParticipant enemy in participantManager.enemies)
         {

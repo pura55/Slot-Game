@@ -118,6 +118,7 @@ MonoBehaviour:
   enemyCommander: {fileID: 2386428596268596660}
   enemyMovement: {fileID: -8875998228819192640}
   enemyStatus: {fileID: 5893388329172935696}
+  knockback: {fileID: 4953714414549025162}
   leftTurnManager: {fileID: 4406164244609605697}
   battleMode: 0
   enemyKillTracker: {fileID: 11400000, guid: 5b3f5437372f0ba429dc60ff51447658, type: 2}

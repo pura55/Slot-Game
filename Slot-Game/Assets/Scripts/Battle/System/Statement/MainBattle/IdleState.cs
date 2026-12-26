@@ -20,7 +20,7 @@ public class IdleState : BattleStateBase
 
         ParticipantReset();
 
-        battleEvent.OnBattleStart += OnStartRequested;
+        battleEvent.OnPrepareBattle += OnStartRequested;
     }
 
     /// @brief 状態処理を行います
@@ -39,7 +39,7 @@ public class IdleState : BattleStateBase
     /// @brief 状態離脱を行います
     public override void Exit()
     {
-        battleEvent.OnBattleStart -= OnStartRequested;
+        battleEvent.OnPrepareBattle -= OnStartRequested;
     }
 
     /// @brief スターとのリクエストを行います

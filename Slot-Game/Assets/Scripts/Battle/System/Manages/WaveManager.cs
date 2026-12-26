@@ -56,7 +56,7 @@ public class WaveManager : MonoBehaviour
 
             GenerateEnemy(position);
 
-            battleEvent?.EventStartBattle();
+            battleEvent?.EventPrepareBattle();
 
             stageTracker.CurrentWaveNumber++;
             wasEntered = true;

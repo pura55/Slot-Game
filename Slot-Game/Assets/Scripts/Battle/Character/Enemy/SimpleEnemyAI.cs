@@ -22,6 +22,7 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
     [SerializeField] private EnemyCommander enemyCommander; // 敵のコマンド指示
     [SerializeField] private EnemyMovement enemyMovement; // 敵の移動
     [SerializeField] private EnemyStatus enemyStatus; //敵のステータス
+    [SerializeField] private Knockback knockback; // ノックバック
 
     [Header("UI(ATバトルに出現する敵は設定しなくても問題ないです)")]
     [SerializeField] private LeftTurnManager leftTurnManager; // 待機ターン管理
@@ -151,6 +152,8 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         {
             PlayerLevelManager.GainExp(enemyStatus.EnemyExp);
             enemyKillTracker?.AddKill();
+            StartCoroutine(WaitDead());
+            return;
         }
 
         Destroy(gameObject);
@@ -161,7 +164,14 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         StartCoroutine(WaitReset());
     }
 
-    /// @brief リセットタイム
+    /// @brief 死亡を待機します
+    private IEnumerator WaitDead()
+    {
+        yield return new WaitUntil(() => !knockback.IsMovement);
+        Destroy(gameObject);
+    }
+
+    /// @brief リセット待機
     private IEnumerator WaitReset()
     {
         yield return new WaitForSeconds(resetTime);

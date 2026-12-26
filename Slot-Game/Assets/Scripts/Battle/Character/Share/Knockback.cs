@@ -26,18 +26,24 @@ public class Knockback : MonoBehaviour
 
     // (ex) get,set
     #region Properties
+    public bool IsMovement { get; private set; } // 移動処理最中かどうかのフラグ
     #endregion
 
     // default method
     #region Unity Lifecycle
     private void OnEnable()
     {
-        battleEvent.OnBattleStart += SetBattlePosition;
+        battleEvent.OnStartBattle += SetBattlePosition;
     }
 
     private void OnDisable()
     {
-        battleEvent.OnBattleStart -= SetBattlePosition;
+        battleEvent.OnStartBattle -= SetBattlePosition;
+    }
+
+    private void Awake()
+    {
+        IsMovement = false;
     }
     #endregion
 
@@ -45,6 +51,7 @@ public class Knockback : MonoBehaviour
     /// @brief ノックバックを開始します
     public void StartKnockback()
     {
+        IsMovement = true;
         StartCoroutine(Move());
     }
 
@@ -71,6 +78,7 @@ public class Knockback : MonoBehaviour
             target = battlePosition - distanceOffset; 
         }
 
+        // 後退処理
         for (float t = 0f; t < targetAt; t += Time.deltaTime)
         {
             float progressRate = t / targetAt;
@@ -82,13 +90,15 @@ public class Knockback : MonoBehaviour
 
         transform.position = target;
 
-        for(float t = 0f; t < returnAt; t += Time.deltaTime)
+        // 復帰処理
+        for (float t = 0f; t < returnAt; t += Time.deltaTime)
         {
             float progressRate = t / returnAt;
             transform.position = Vector3.Lerp(target, battlePosition, progressRate);
             yield return null;
         }
         transform.position = battlePosition;
+        IsMovement = false;
     }
     #endregion
 }

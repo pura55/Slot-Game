@@ -10,7 +10,8 @@ using UnityEngine;
 public class BattleEvent : ScriptableObject
 {
     #region State
-    public event Action OnBattleStart; // バトル開始イベント
+    public event Action OnPrepareBattle; // バトル準備イベント
+    public event Action OnStartBattle; // バトル開始イベント
     public event Action OnLose; // 敗北イベント
     public event Action OnLost;
     public event Action OnBossBattle; // ボスバトルのイベント
@@ -29,8 +30,11 @@ public class BattleEvent : ScriptableObject
     #endregion
 
     #region PublicMethod
+    /// @brief バトル準備イベントを発動します
+    public void EventPrepareBattle() => OnPrepareBattle?.Invoke();
+
     /// @brief バトル開始イベントを発動します
-    public void EventStartBattle() => OnBattleStart?.Invoke();
+    public void EventStartBattle() => OnStartBattle?.Invoke();
 
     /// @brief ダメージイベントを開始します
     public void EventShowDamage(Vector3 position, int damageAmount, DamagedTarget target) => 
