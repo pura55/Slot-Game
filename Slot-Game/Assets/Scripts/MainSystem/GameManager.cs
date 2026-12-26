@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
     {
         RemoveDuplicateEventSystem();
         PlayerLevelManager.InitLevel();
-        //LoadBattleScene();
+        LoadBattleScene();
     }
 
     // Update is called once per frame

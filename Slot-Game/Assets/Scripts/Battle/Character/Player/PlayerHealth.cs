@@ -13,6 +13,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
     [SerializeField] private PlayerManager playerManager; // プレイヤー管理者
     [SerializeField] private CharacterAnimation playerAnimation; // プレイヤーのアニメーション
     [SerializeField] private PlayerStatus playerStatus; // プレイヤーのステータス
+    [SerializeField] private Knockback knockback; // ノックバック
 
     [Header("VFX")]
     [SerializeField] private GameObject healVFX; // スポーンエフェクト
@@ -37,6 +38,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
         playerAnimation.SetDamagedPresentation();
         playerStatus.Event.EventShowDamage(transform.position, amount, DamagedTarget.PLAYER);
         OnDamaged?.Invoke(transform.position, amount, DamagedTarget.PLAYER);
+        knockback.StartKnockback();
 
         Debug.Log("ダメージ(プレイヤー）：" + amount);
 

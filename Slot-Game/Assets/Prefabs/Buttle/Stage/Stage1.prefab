@@ -355,6 +355,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveGenerater
   dataAccessor: {fileID: 305318255189865188}
+  stageTracker: {fileID: 11400000, guid: 2332657dfdc77fd429bae139ac3b5acb, type: 2}
   wave: {fileID: 578724562456445869, guid: 3cbff6fffc6b43940afa351fff648ac9, type: 3}
   waveDistance: 5
   firstGeneratePosition: {x: 9, y: 0, z: 0}

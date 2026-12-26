@@ -13,6 +13,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     [SerializeField] private SimpleEnemyAI simpleEnemyAI; // 敵AI
     [SerializeField] private CharacterAnimation enemyAnimation; // 敵のアニメーション
     [SerializeField] private EnemyStatus enemyStatus;
+    [SerializeField] private Knockback knockback; // ノックバック
     #endregion
 
     #region State
@@ -35,6 +36,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         enemyAnimation.SetDamagedPresentation();
         enemyStatus.Event.EventShowDamage(transform.position, amount, DamagedTarget.ENEMY);
         OnDamaged?.Invoke(transform.position, amount, DamagedTarget.ENEMY);
+        knockback.StartKnockback();
 
         Debug.Log("ダメージ(敵）：" + amount);
 
