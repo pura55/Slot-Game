@@ -119,7 +119,7 @@ MonoBehaviour:
   enemyMovement: {fileID: -8875998228819192640}
   enemyStatus: {fileID: 5893388329172935696}
   knockback: {fileID: 3451888984793472150}
-  leftTurnManager: {fileID: 8871883354425662636}
+  leftTurnManager: {fileID: 0}
   battleMode: 0
   enemyKillTracker: {fileID: 11400000, guid: 5b3f5437372f0ba429dc60ff51447658, type: 2}
 --- !u!114 &-4193948984193464853
@@ -243,6 +243,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9080842464741045993}
     m_Modifications:
+    - target: {fileID: 1004975708268284970, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
+      propertyPath: blinkSpeed
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2145516991800538605, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4110943953722017829, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5916530411919621556, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -305,11 +317,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5916530411919621556, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.23823299
+      value: 2.66
       objectReference: {fileID: 0}
     - target: {fileID: 5916530411919621556, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.19999997
+      value: -1.72
       objectReference: {fileID: 0}
     - target: {fileID: 5916530411919621556, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -327,6 +339,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LeftTurnCnavas
       objectReference: {fileID: 0}
+    - target: {fileID: 8598185831524286791, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -337,14 +353,3 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5916530411919621556, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
   m_PrefabInstance: {fileID: 2492027567374436536}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8871883354425662636 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6452030135572599828, guid: 43a0fb906095f614f882c309b105bc4c, type: 3}
-  m_PrefabInstance: {fileID: 2492027567374436536}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 535075247b233384a885799a716229dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LeftTurnManager

@@ -1,6 +1,6 @@
 using UnityEngine;
-using TMPro;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 /// <summary>
 /// 点滅状態
@@ -18,9 +18,12 @@ public class LeftTurnManager : MonoBehaviour
 {
     #region Config
     [SerializeField] private Image turnPanel;
-    [SerializeField] private TextMeshProUGUI turnCount;
-    [SerializeField] private TextMeshProUGUI turnText;
+    [SerializeField] private Image turnNumber;
+    [SerializeField] private Image turnText;
+    //[SerializeField] private Dictionary<int, Sprite> numberImages = new Dictionary<int, Sprite>();
+    [SerializeField] private List<Sprite> numberImages = new List<Sprite>();
     [SerializeField] private float blinkSpeed = 1f;
+    [SerializeField] private int startBlink = 1;
     #endregion
 
     #region State
@@ -29,18 +32,24 @@ public class LeftTurnManager : MonoBehaviour
     private const float maxBlinkAmount = 1f; // 点滅の最大値
     private float blinkColor = 0f; // 点滅している色
     private BlinkState blinkState = BlinkState.INCREMENT; // 点滅状態
+    private bool isBlinkOn = true;
     #endregion
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         textColor = new Color(redColor, blinkColor, blinkColor);
-        turnCount.color = textColor;
+        turnNumber.color = textColor;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if(!isBlinkOn)
+        {
+            return;
+        }
+
         BlinkText();
     }
 
@@ -61,7 +70,7 @@ public class LeftTurnManager : MonoBehaviour
 
         textColor = new Color(redColor, blinkColor, blinkColor);
 
-        turnCount.color = textColor;
+        turnNumber.color = textColor;
     }
 
     /// @brief 色を増加させます
@@ -92,7 +101,16 @@ public class LeftTurnManager : MonoBehaviour
     /// @brief 残りターンを変更します
     public void ChangeLeftTurn(int leftTurn)
     {
-        turnCount.SetText("{0}", leftTurn);
+        if(leftTurn <= startBlink)
+        {
+            isBlinkOn = true;
+        }
+        else
+        {
+            isBlinkOn = false;
+            turnNumber.color = Color.white;
+        }
+        turnNumber.sprite = numberImages[leftTurn];
     }
 
     /// @brief テキストをオンにします
@@ -101,6 +119,6 @@ public class LeftTurnManager : MonoBehaviour
         if (turnPanel == null) Debug.LogError("[エラー] TurnPanel が空です！");
         turnPanel.enabled = true;
         turnText.enabled = true;
-        turnCount.enabled = true;
+        turnNumber.enabled = true;
     }
 }
