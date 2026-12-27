@@ -928,6 +928,7 @@ GameObject:
   - component: {fileID: 2090822661}
   - component: {fileID: 2090822660}
   - component: {fileID: 2090822663}
+  - component: {fileID: 2090822665}
   - component: {fileID: 2090822664}
   m_Layer: 0
   m_Name: Main Camera
@@ -1067,6 +1068,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RTCameraSetup
   rt: {fileID: 8400000, guid: deab10badc8f1da4d8390fb2e653d178, type: 2}
+--- !u!114 &2090822665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090822659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7005a6b442c160b43beacd9f7c93ce65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BattleCamera
+  cameraSpeed: 0.5
+  movementDistance: 1
+  shakingCount: 2
+  shakingAt: 0.05
+  enemyShaking: {x: 0.1, y: 0, z: 0}
+  playerShaking: {x: 0.2, y: 0, z: 0}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
 --- !u!1001 &546473193711607713
 PrefabInstance:
   m_ObjectHideFlags: 0
