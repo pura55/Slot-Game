@@ -22,9 +22,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
 
     #region State
     private int currentHitPoint = 10; // 現在の体力
-
-    public event Action<Vector3, int, DamagedTarget> OnDamaged; // ダメージ表示用イベント
-
     public event Action<Vector3, int> OnHealed; // 回復テキスト表示用イベント
     #endregion
 
@@ -37,7 +34,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable, IHealable
         // ダメージ演出
         playerAnimation.SetDamagedPresentation();
         playerStatus.Event.EventShowDamage(transform.position, amount, DamagedTarget.PLAYER);
-        OnDamaged?.Invoke(transform.position, amount, DamagedTarget.PLAYER);
         knockback.StartKnockback();
 
         Debug.Log("ダメージ(プレイヤー）：" + amount);

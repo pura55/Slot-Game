@@ -18,8 +18,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     #region State
     private int currentHitPoint = 20; // 体力
-
-    public event Action<Vector3, int, DamagedTarget> OnDamaged; // ダメージ表示用イベント
     #endregion
 
     /// @brief ダメージ処理を行います
@@ -35,7 +33,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         enemyAnimation.SetDamagedPresentation();
         enemyStatus.Event.EventShowDamage(transform.position, amount, DamagedTarget.ENEMY);
-        OnDamaged?.Invoke(transform.position, amount, DamagedTarget.ENEMY);
         knockback.StartKnockback();
 
         Debug.Log("ダメージ(敵）：" + amount);

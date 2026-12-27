@@ -288,6 +288,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattleCamera
   cameraSpeed: 0.5
   movementDistance: 0.3
+  shakingCount: 2
+  shakingAt: 0.05
+  shakingDistance: {x: 0.2, y: 0, z: 0}
+  battleEvent: {fileID: 11400000, guid: 498b91745af4c434eb4207d26e77fc8b, type: 2}
 --- !u!114 &191739566
 MonoBehaviour:
   m_ObjectHideFlags: 0
