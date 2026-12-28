@@ -212,7 +212,6 @@ public class StopButton : MonoBehaviour
         decided[i] = true;
         stopIndex[i] = best;
         reels[i].RequestStop(best);
-        coinManager.ApplyBet();
 
         //押したボタンの光を消して、次に押せるボタンを光らせる
         UpdateStopLights();

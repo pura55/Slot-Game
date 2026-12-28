@@ -1,8 +1,15 @@
 using UnityEngine;
 
+/// <summary>
+/// SlotRules
+/// 
+/// スロットの決まり(ライン・役の並び)をまとめたスクリプト
+/// </summary>
 public static class SlotRules
 {
-    //見る3ライン
+    // setting values: (ex)[SerializeField]
+    #region Config
+    // 見る5ライン
     public static readonly int[][] Lines =
     {
         new int[] { 1, 1, 1 },                          // 中段
@@ -13,7 +20,9 @@ public static class SlotRules
     };
 
     public static readonly Symbol HealSymbol = Symbol.Heal;  // HEAL(左リール)の図柄
+    #endregion
 
+    #region Public Methods
     public static bool TryGetTarget(Role role, out Symbol target)
     {
         switch (role)
@@ -153,4 +162,5 @@ public static class SlotRules
 
         return false;
     }
+    #endregion
 }
