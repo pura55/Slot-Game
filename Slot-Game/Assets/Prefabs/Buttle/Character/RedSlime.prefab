@@ -186,6 +186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   movementSpeed: 2
   movementDistance: 3
+  enemyAI: {fileID: 465761687370443322}
 --- !u!114 &-1568373045482908422
 MonoBehaviour:
   m_ObjectHideFlags: 0

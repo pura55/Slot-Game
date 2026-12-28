@@ -71,7 +71,9 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         enemyState = (enemyState, input) switch
         {
             (EnemyState.SPAWN, CharacterStateInput.MOVE) => EnemyState.MOVE,
+            (EnemyState.MOVE, CharacterStateInput.READY) => EnemyState.READY,
             (EnemyState.MOVE, CharacterStateInput.BATTLE) => EnemyState.BATTLE,
+            (EnemyState.READY, CharacterStateInput.BATTLE) => EnemyState.BATTLE,
             (EnemyState.BATTLE, CharacterStateInput.DEAD) => EnemyState.DEAD,
             _ => enemyState
         };
@@ -88,8 +90,11 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
                 enemyMovement.OperateMovement();
                 OnMove?.Invoke();
                 break;
+            case EnemyState.READY:
+                OnStop?.Invoke();
+                break;
             case EnemyState.BATTLE:
-                OnStop.Invoke();
+                OnStop?.Invoke();
                 currentWaitTurn = waitingTurn;
                 leftTurnManager?.OnText();
                 leftTurnManager?.ChangeLeftTurn(currentWaitTurn);
@@ -114,7 +119,6 @@ public class SimpleEnemyAI : MonoBehaviour, IBattleable, IAmEnemy
         if (currentWaitTurn == activeTurn)
         {
             canAction = true;
-            //StartCoroutine(WaitAction());
         }
     }
 

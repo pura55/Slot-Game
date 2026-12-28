@@ -11,6 +11,8 @@ public class EnemyMovement : MonoBehaviour
     [Header("SettingValues")]
     [SerializeField] private float movementSpeed = 2f; // ˆÚ“®‘¬“x
     [SerializeField] private float movementDistance = 4f; // ˆÚ“®‹——£
+
+    [SerializeField] private SimpleEnemyAI enemyAI; // “GAI
     #endregion
 
     #region State
@@ -46,6 +48,7 @@ public class EnemyMovement : MonoBehaviour
         if (movementDistance <= movementDistanceCount)
         {
             isMove = false;
+            enemyAI.SetState(CharacterStateInput.READY);
         }
 
         Vector3 amount = new Vector3(movementSpeed * Time.deltaTime, 0, 0);

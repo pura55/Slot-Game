@@ -145,6 +145,9 @@ public class PlayerManager : MonoBehaviour, IBattleable
             case PlayerState.MOVE:
                 playerAnimation.ChangeClip(MotionClipName.MOVE);
                 break;
+            case PlayerState.READY:
+                playerAnimation.ChangeClip(MotionClipName.IDLE);
+                break;
             case PlayerState.BATTLE:
                 playerAnimation.ChangeClip(MotionClipName.IDLE);
                 break;
