@@ -1,14 +1,34 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// ã‚¹ãƒˆãƒƒãƒ—ã‚’æŠ¼ã—ãŸã¨ãã€ã©ã“ã§æ­¢ã‚ã‚‹ã‹ã‚’æ±ºã‚ã‚‹ã‚¹ã‚¯ãƒªãƒ—ãƒˆã§ã™
+/// <summary>
+/// ReelStopSolver
+/// 
+/// ƒXƒgƒbƒv‚ğ‰Ÿ‚µ‚½‚Æ‚«A‚Ç‚±‚Å~‚ß‚é‚©‚ğŒˆ‚ß‚éƒXƒNƒŠƒvƒg
+/// </summary>
 public class ReelStopSolver : MonoBehaviour
 {
-    public int maxSlip = 4;         // å°å½¹ã‚’å¼•ãè¾¼ã‚ã‚‹æœ€å¤§ã‚³ãƒæ•°
-    public int CTMaxSlip = 2;    // ãƒœãƒ¼ãƒŠã‚¹(777ãƒ»77BAR)ã‚’å¼•ãè¾¼ã‚ã‚‹æœ€å¤§ã‚³ãƒæ•°(å°ã•ã„ã»ã©ç›®æŠ¼ã—ãŒå¿…è¦)
-    public int ATMaxSlip = 2;   // AT(BAR BAR BAR)ã‚’å¼•ãè¾¼ã‚ã‚‹æœ€å¤§ã‚³ãƒæ•°(ATå¾…ã¡ã®ã¨ãã€‚å°ã•ã„ã»ã©ç›®æŠ¼ã—ãŒå¿…è¦)
+    // setting values: (ex)[SerializeField]
+    #region Config
+    public int maxSlip = 4;         // ¬–ğ‚ğˆø‚«‚ß‚éÅ‘åƒRƒ}”
+    public int CTMaxSlip = 2;       // ƒ{[ƒiƒX(777E77BAR)‚ğˆø‚«‚ß‚éÅ‘åƒRƒ}”(¬‚³‚¢‚Ù‚Ç–Ú‰Ÿ‚µ‚ª•K—v)
+    public int ATMaxSlip = 2;       // AT(BAR BAR BAR)‚ğˆø‚«‚ß‚éÅ‘åƒRƒ}”(AT‘Ò‚¿‚Ì‚Æ‚«B¬‚³‚¢‚Ù‚Ç–Ú‰Ÿ‚µ‚ª•K—v)
+    #endregion
 
-    // æŠ¼ã—ãŸä½ç½®ã‹ã‚‰0ã€œmaxSlipã‚³ãƒæ»‘ã‚‰ã›ã¦ã€ã„ã¡ã°ã‚“ç‚¹æ•°ãŒé«˜ã„ä½ç½®ã‚’é¸ã¶
+    // member values
+    #region State
+    #endregion
+
+    // (ex) get,set
+    #region Properties
+    #endregion
+
+    // default method
+    #region Unity Lifecycle
+    #endregion
+
+    #region Public Methods
+    // ‰Ÿ‚µ‚½ˆÊ’u‚©‚ç0`maxSlipƒRƒ}ŠŠ‚ç‚¹‚ÄA‚¢‚¿‚Î‚ñ“_”‚ª‚‚¢ˆÊ’u‚ğ‘I‚Ñ‚Ü‚·
     public int ChooseSlip(Reelcontroller[] reels, int reel, int press, Role currentRole,
                           BonusManager bonus, int[] stopIndex, bool[] decided)
     {
@@ -19,11 +39,11 @@ public class ReelStopSolver : MonoBehaviour
         for (int d = 0; d <= maxSlip; d++)
         {
             int idx = SlotRules.Mod(press + d, n);
-            bool bonusPull = d <= CTMaxSlip;     // ã“ã®æ»‘ã‚Šé‡ãªã‚‰ã€ãƒœãƒ¼ãƒŠã‚¹ã‚’å¼•ãè¾¼ã‚“ã§ã‚ˆã„ã‹
-            bool attackPull = d <= ATMaxSlip;   // ã“ã®æ»‘ã‚Šé‡ãªã‚‰ã€BAR BAR BAR ã‚’å¼•ãè¾¼ã‚“ã§ã‚ˆã„ã‹
+            bool bonusPull = d <= CTMaxSlip;     // ‚±‚ÌŠŠ‚è—Ê‚È‚çAƒ{[ƒiƒX‚ğˆø‚«‚ñ‚Å‚æ‚¢‚©
+            bool attackPull = d <= ATMaxSlip;   // ‚±‚ÌŠŠ‚è—Ê‚È‚çABAR BAR BAR ‚ğˆø‚«‚ñ‚Å‚æ‚¢‚©
             int score = Evaluate(reels, reel, idx, currentRole, bonus, stopIndex, decided, bonusPull, attackPull);
 
-            // åŒç‚¹ãªã‚‰ã€æ»‘ã‚ŠãŒå°‘ãªã„ã»ã†ã‚’æ®‹ã™
+            // “¯“_‚È‚çAŠŠ‚è‚ª­‚È‚¢‚Ù‚¤‚ğc‚·
             if (score > bestScore)
             {
                 bestScore = score;
@@ -34,8 +54,27 @@ public class ReelStopSolver : MonoBehaviour
         return bestIndex;
     }
 
-    // reelç•ªç›®ã‚’idxã§æ­¢ã‚ãŸã¨ãã®ç‚¹æ•°
-    int Evaluate(Reelcontroller[] reels, int reel, int idx, Role currentRole,
+    // ‰Ÿ‚µ‚½ˆÊ’u‚©‚çA‚»‚Ì}•¿‚ªŒ©‚¦‚é‚Ü‚ÅŠŠ‚ê‚é‚©‚ğ•Ô‚µ‚Ü‚·
+    public bool CanReach(Reelcontroller reel, int press, Symbol t)
+    {
+        for (int d = 0; d <= maxSlip; d++)
+        {
+            for (int row = 0; row < 3; row++)
+            {
+                if (reel.SymbolAt(SlotRules.Mod(press + d, reel.N), row) == t)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+    #endregion
+
+    #region Private Methods
+    // reel”Ô–Ú‚ğidx‚Å~‚ß‚½‚Æ‚«‚Ì“_”‚ğ•Ô‚µ‚Ü‚·
+    private int Evaluate(Reelcontroller[] reels, int reel, int idx, Role currentRole,
                  BonusManager bonus, int[] stopIndex, bool[] decided,
                  bool bonusPull, bool attackPull)
     {
@@ -44,19 +83,19 @@ public class ReelStopSolver : MonoBehaviour
         cur[reel] = idx;
         st[reel] = true;
 
-        // å¼•ãè¾¼ã¿ãŸã„ä¸¦ã³ã‚’é›†ã‚ã‚‹
+        // ˆø‚«‚İ‚½‚¢•À‚Ñ‚ğW‚ß‚é
         Symbol[][] rolePatterns;
         bool hasTarget = SlotRules.TryGetPatterns(currentRole, out rolePatterns);
         List<Symbol[]> pullList = new List<Symbol[]>();
 
         if (hasTarget)
         {
-            // å°å½¹(ãƒ—ãƒ¬ãƒŸã‚¢ãƒªãƒ—ãƒ¬ã‚¤ã‚‚å«ã‚€)ãŒå½“é¸ã—ã¦ã„ã‚‹ã‚²ãƒ¼ãƒ ã¯ã€ãã®ä¸¦ã³ã ã‘ã‚’å¼•ãè¾¼ã‚€
+            // ¬–ğ(ƒvƒŒƒ~ƒAƒŠƒvƒŒƒC‚àŠÜ‚Ş)‚ª“–‘I‚µ‚Ä‚¢‚éƒQ[ƒ€‚ÍA‚»‚Ì•À‚Ñ‚¾‚¯‚ğˆø‚«‚Ş
             pullList.AddRange(rolePatterns);
         }
         else
         {
-            // å½“é¸å½¹ãŒãªã„ã‚²ãƒ¼ãƒ ã ã‘ã€ãƒœãƒ¼ãƒŠã‚¹ã¨ATã‚’å¼•ãè¾¼ã‚€
+            // “–‘I–ğ‚ª‚È‚¢ƒQ[ƒ€‚¾‚¯Aƒ{[ƒiƒX‚ÆAT‚ğˆø‚«‚Ş
             Symbol[] bonusPattern;
 
             if (bonusPull && SlotRules.TryGetBonusPattern(bonus.bonusFlag, out bonusPattern))
@@ -77,7 +116,7 @@ public class ReelStopSolver : MonoBehaviour
         {
             Symbol[] s = new Symbol[3];
             bool allStopped = true;
-            bool[] alive = new bool[pullPatterns.Length];   // ãã®ä¸¦ã³ãŒã€ã¾ã æƒã†å¯èƒ½æ€§ãŒã‚ã‚‹ã‹
+            bool[] alive = new bool[pullPatterns.Length];   // ‚»‚Ì•À‚Ñ‚ªA‚Ü‚¾‘µ‚¤‰Â”\«‚ª‚ ‚é‚©
 
             for (int k = 0; k < alive.Length; k++)
             {
@@ -111,24 +150,24 @@ public class ReelStopSolver : MonoBehaviour
                 }
             }
 
-            // 3ã¤æ­¢ã¾ã£ã¦ã€å…¥è³ã™ã‚‹ä¸¦ã³ãŒã§ããŸ
+            // 3‚Â~‚Ü‚Á‚ÄA“üÜ‚·‚é•À‚Ñ‚ª‚Å‚«‚½
             if (allStopped && SlotRules.IsWinningTriple(s[0], s[1], s[2]))
             {
                 if (IsAllowed(currentRole, bonus, s[0], s[1], s[2]))
                 {
                     if (SlotRules.MatchAny(pullPatterns, s[0], s[1], s[2]))
                     {
-                        score += 100;       // å¼•ãè¾¼ã¿ãŸã„ä¸¦ã³ãŒæƒã†
+                        score += 100;       // ˆø‚«‚İ‚½‚¢•À‚Ñ‚ª‘µ‚¤
                     }
                 }
                 else
                 {
-                    score -= 1000;          // å½“é¸ã—ã¦ã„ãªã„å½¹ãŒæƒã† â†’ è¹´é£›ã°ã™
+                    score -= 1000;          // “–‘I‚µ‚Ä‚¢‚È‚¢–ğ‚ª‘µ‚¤ ¨ R”ò‚Î‚·
                 }
             }
         }
 
-        // HEAL ã¯å·¦ãƒªãƒ¼ãƒ«ã«å›³æŸ„ãŒè¦‹ãˆã‚‹ã‹
+        // HEAL ‚Í¶ƒŠ[ƒ‹‚É}•¿‚ªŒ©‚¦‚é‚©
         if (reel == 0)
         {
             bool visible = false;
@@ -152,7 +191,7 @@ public class ReelStopSolver : MonoBehaviour
             {
                 if (visible)
                 {
-                    score -= 500;           // å½“é¸ã—ã¦ã„ãªã„ã®ã«å‡ºã‚‹ â†’ è¹´é£›ã°ã™
+                    score -= 500;           // “–‘I‚µ‚Ä‚¢‚È‚¢‚Ì‚Éo‚é ¨ R”ò‚Î‚·
                 }
             }
         }
@@ -160,8 +199,8 @@ public class ReelStopSolver : MonoBehaviour
         return score;
     }
 
-    // ä»Šã€æƒã£ã¦ã‚ˆã„ä¸¦ã³ã‹
-    bool IsAllowed(Role currentRole, BonusManager bonus, Symbol a, Symbol b, Symbol c)
+    // ¡A‘µ‚Á‚Ä‚æ‚¢•À‚Ñ‚©‚ğ•Ô‚µ‚Ü‚·
+    private bool IsAllowed(Role currentRole, BonusManager bonus, Symbol a, Symbol b, Symbol c)
     {
         Symbol[][] patterns;
 
@@ -175,21 +214,5 @@ public class ReelStopSolver : MonoBehaviour
 
         return bonus.IsAllowedTriple(a, b, c);
     }
-
-    // æŠ¼ã—ãŸä½ç½®ã‹ã‚‰ã€ãã®å›³æŸ„ãŒè¦‹ãˆã‚‹ã¾ã§æ»‘ã‚Œã‚‹ã‹
-    public bool CanReach(Reelcontroller reel, int press, Symbol t)
-    {
-        for (int d = 0; d <= maxSlip; d++)
-        {
-            for (int row = 0; row < 3; row++)
-            {
-                if (reel.SymbolAt(SlotRules.Mod(press + d, reel.N), row) == t)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
+    #endregion
 }

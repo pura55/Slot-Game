@@ -551,6 +551,9 @@ MonoBehaviour:
   premiumAttackRate: 0.5
   premiumBonusRate: 0.5
   premiumBigRate: 0.5
+  enableDebugKeys: 1
+  debugAttackWaitKey: 29
+  debugAttackStartKey: 30
   bonusFlag: 0
   attackFlag: 0
 --- !u!114 &1936904793486841815

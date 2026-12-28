@@ -1,20 +1,47 @@
-ï»¿using UnityEngine;
+using UnityEngine;
 
-
-//å†…éƒ¨æŠ½é¸ã‚’ã™ã‚‹ã‚¹ã‚¯ãƒªãƒ—ãƒˆã§ã™
+/// <summary>
+/// Lottery
+/// 
+/// “à•”’Š‘I‚ğ‚·‚éƒXƒNƒŠƒvƒg
+/// </summary>
 public class Lottery : MonoBehaviour
 {
-    [Header("ç¢ºç‡ãƒ‡ãƒ¼ã‚¿")]
-    [SerializeField] private SlotProbabilityDataAccessor dataAccessor;      //é€šå¸¸
-    [SerializeField] private SlotProbabilityDataAccessor czDataAccessor;    //CZ
-    [SerializeField] private SlotProbabilityDataAccessor atDataAccessor;    //AT
+    // setting values: (ex)[SerializeField]
+    #region Config
+    [Header("Šm—¦ƒf[ƒ^")]
+    [SerializeField] private SlotProbabilityDataAccessor dataAccessor;      // ’Êí
+    [SerializeField] private SlotProbabilityDataAccessor czDataAccessor;    // CZ
+    [SerializeField] private SlotProbabilityDataAccessor atDataAccessor;    // AT
 
-    [Header("ãƒ†ã‚¹ãƒˆç”¨")]
+    [Header("ƒeƒXƒg—p")]
     [Range(1, 6)][SerializeField] private int testSetting = 1;
     [SerializeField] private BonusMode testMode = BonusMode.None;
+    #endregion
 
-    //çŠ¶æ…‹ã«åˆã†ãƒ‡ãƒ¼ã‚¿ã‚’é¸ã¶(ã¾ã è¨­å®šã•ã‚Œã¦ã„ãªã‘ã‚Œã°ã€é€šå¸¸ã®ãƒ‡ãƒ¼ã‚¿ã‚’ä½¿ã†)
-    SlotProbabilityDataAccessor GetAccessor(BonusMode mode)
+    // member values
+    #region State
+    #endregion
+
+    // (ex) get,set
+    #region Properties
+    #endregion
+
+    // default method
+    #region Unity Lifecycle
+    #endregion
+
+    #region Public Methods
+    // —”‚ğ1‰ñ‚¾‚¯ˆø‚¢‚ÄA“–‘I–ğ‚ğŒˆ‚ß‚Ü‚·
+    public Role Draw(int settingNumber, BonusMode mode)
+    {
+        return Pick(LoadRates(settingNumber, mode));
+    }
+    #endregion
+
+    #region Private Methods
+    // ó‘Ô‚É‡‚¤ƒf[ƒ^‚ğ‘I‚Ñ‚Ü‚·(‚Ü‚¾İ’è‚³‚ê‚Ä‚¢‚È‚¯‚ê‚ÎA’Êí‚Ìƒf[ƒ^‚ğg‚¤)
+    private SlotProbabilityDataAccessor GetAccessor(BonusMode mode)
     {
         if (mode == BonusMode.ChanceZone && czDataAccessor != null)
         {
@@ -29,12 +56,12 @@ public class Lottery : MonoBehaviour
         return dataAccessor;
     }
 
-
-    //å½¹ã®ç¢ºç‡ã‚’1ã¤å–ã‚‹
-    float GetRate(SlotProbabilityDataAccessor accessor,Role role, int settingNumber)
+    // –ğ‚ÌŠm—¦‚ğ1‚Âæ‚è‚Ü‚·
+    private float GetRate(SlotProbabilityDataAccessor accessor, Role role, int settingNumber)
     {
         string key = role.ToString();
-        float probability_1, probability_2, probability_3,probability_4, probability_5, probability_6;
+        float probability_1, probability_2, probability_3, probability_4, probability_5, probability_6;
+
         if (accessor.TryGetProbability(key, out probability_1, out probability_2, out probability_3, out probability_4, out probability_5, out probability_6))
         {
             switch (settingNumber)
@@ -50,12 +77,12 @@ public class Lottery : MonoBehaviour
             return probability_1;
         }
 
-        Debug.LogWarning("ç¢ºç‡ãƒ‡ãƒ¼ã‚¿ãŒè¦‹ã¤ã‹ã‚Šã¾ã›ã‚“: " + key);
+        Debug.LogWarning("Šm—¦ƒf[ƒ^‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ: " + key);
         return 0f;
     }
 
-    //å…¨å½¹ã®ç¢ºç‡ã‚’1å›ã ã‘å–ã‚‹(é †ç•ªã¯ Role ã®ä¸¦ã³ã¨åŒã˜)
-    float[] LoadRates(int settingNumber,BonusMode mode)
+    // ‘S–ğ‚ÌŠm—¦‚ğ1‰ñ‚¾‚¯æ‚è‚Ü‚·(‡”Ô‚Í Role ‚Ì•À‚Ñ‚Æ“¯‚¶)
+    private float[] LoadRates(int settingNumber, BonusMode mode)
     {
         SlotProbabilityDataAccessor accessor = GetAccessor(mode);
 
@@ -70,15 +97,15 @@ public class Lottery : MonoBehaviour
             }
             else
             {
-                rates[i] = GetRate(accessor,roles[i],settingNumber);
+                rates[i] = GetRate(accessor, roles[i], settingNumber);
             }
         }
 
         return rates;
     }
 
-    //å–ã£ã¦ãŠã„ãŸç¢ºç‡ã§ã€ä¹±æ•°ã‚’1å›å¼•ã„ã¦å½¹ã‚’æ±ºã‚ã‚‹
-    Role Pick(float[] rates)
+    // æ‚Á‚Ä‚¨‚¢‚½Šm—¦‚ÅA—”‚ğ1‰ñˆø‚¢‚Ä–ğ‚ğŒˆ‚ß‚Ü‚·
+    private Role Pick(float[] rates)
     {
         Role[] roles = (Role[])System.Enum.GetValues(typeof(Role));
         float r = Random.value;
@@ -101,17 +128,11 @@ public class Lottery : MonoBehaviour
         return Role.None;
     }
 
-    //ä¹±æ•°ã‚’1å›ã ã‘å¼•ã„ã¦ã€å½“é¸å½¹ã‚’æ±ºã‚ã‚‹
-    public Role Draw(int settingNumber,BonusMode mode)
-    {
-        return Pick(LoadRates(settingNumber,mode));
-    }
-
-    //ç¢ºç‡ãƒ†ã‚¹ãƒˆ(Inspectorå³ä¸Šã®ï¸™ã‹ã‚‰å®Ÿè¡Œ)
+    // Šm—¦ƒeƒXƒg‚ğs‚¢‚Ü‚·(Inspector‰Eã‚Ìƒƒjƒ…[‚©‚çÀs)
     [ContextMenu("Test Lottery")]
-    void TestLottery()
+    private void TestLottery()
     {
-        float[] rates = LoadRates(testSetting,testMode);    //å•ã„åˆã‚ã›ã¯ã“ã“ã§1å›ã ã‘
+        float[] rates = LoadRates(testSetting, testMode);    // –â‚¢‡‚í‚¹‚Í‚±‚±‚Å1‰ñ‚¾‚¯
 
         int n = 100000;
         Role[] roles = (Role[])System.Enum.GetValues(typeof(Role));
@@ -122,7 +143,7 @@ public class Lottery : MonoBehaviour
             count[(int)Pick(rates)]++;
         }
 
-        string msg = "è¨­å®š" + testSetting + " " + testMode + " ";
+        string msg = "İ’è" + testSetting + " " + testMode + " ";
 
         for (int i = 0; i < roles.Length; i++)
         {
@@ -138,4 +159,5 @@ public class Lottery : MonoBehaviour
 
         Debug.Log(msg);
     }
+    #endregion
 }

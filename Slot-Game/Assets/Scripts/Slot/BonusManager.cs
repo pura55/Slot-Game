@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 /// <summary>
@@ -22,6 +23,11 @@ public class BonusManager : MonoBehaviour
     [SerializeField] private float premiumAttackRate = 0.5f;    // 赤ランプ(AT待ち)になる確率
     [SerializeField] private float premiumBonusRate = 0.5f;     // 金ランプ(ボーナス待ち)になる確率
     [SerializeField] private float premiumBigRate = 0.5f;       // 金ランプのとき777(大)になる割合
+
+    [Header("デバッグ(開発中だけ使う)")]
+    [SerializeField] private bool enableDebugKeys = true;       // ONなら、デバッグ用のキーが使える
+    [SerializeField] private Key debugAttackWaitKey = Key.F2;   // AT待ち(赤ランプ)にするキー
+    [SerializeField] private Key debugAttackStartKey = Key.F3;  // ATに即突入するキー
     #endregion
 
     // member values
@@ -56,6 +62,32 @@ public class BonusManager : MonoBehaviour
 
     // default method
     #region Unity Lifecycle
+    private void Update()
+    {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (!enableDebugKeys)
+        {
+            return;
+        }
+
+        Keyboard kb = Keyboard.current;
+
+        if (kb == null)
+        {
+            return;
+        }
+
+        if (kb[debugAttackWaitKey].wasPressedThisFrame)
+        {
+            DebugAttackWait();
+        }
+
+        if (kb[debugAttackStartKey].wasPressedThisFrame)
+        {
+            DebugAttackStart();
+        }
+#endif
+    }
     #endregion
 
     #region Public Methods
@@ -201,6 +233,25 @@ public class BonusManager : MonoBehaviour
     {
         attackFlag = true;
         SetAttackLamp(true);
+    }
+
+    //デバッグ:AT待ち(赤ランプ)にする(そのあと BAR BAR BAR を揃えると AT に入る)
+    [ContextMenu("Debug: AT待ち(赤ランプ)にする")]
+    public void DebugAttackWait()
+    {
+        Debug.Log("[デバッグ] AT待ちにします");
+        SetAttackFlag();
+    }
+
+    //デバッグ:揃えなくても、ATに即突入する
+    [ContextMenu("Debug: ATに即突入する")]
+    public void DebugAttackStart()
+    {
+        Debug.Log("[デバッグ] ATに即突入します");
+
+        attackFlag = false;
+        SetAttackLamp(false);
+        StartMode(BonusMode.AttackTime, rotate);
     }
     #endregion
 
