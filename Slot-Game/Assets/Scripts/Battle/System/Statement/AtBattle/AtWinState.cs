@@ -17,6 +17,5 @@ public class AtWinState : WinState
     /// @brief 状態離脱を行います
     public override void Exit()
     {
-        Debug.Log("バトルを終了します");
     }
 }

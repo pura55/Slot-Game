@@ -13,8 +13,6 @@ public class AtResultState : CheckResultState
     private bool isFinished = false;
     #endregion
 
-
-
     public override void Enter()
     {
         

@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1137603066840751541}
   - component: {fileID: 5887010909693425409}
   m_Layer: 0
-  m_Name: MainCamera
+  m_Name: BattleCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
