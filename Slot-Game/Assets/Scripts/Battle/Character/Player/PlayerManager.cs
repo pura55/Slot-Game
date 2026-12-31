@@ -104,12 +104,6 @@ public class PlayerManager : MonoBehaviour, IBattleable
     /// @brief コマンド入力処理を行います
     public void InputCommand(PlayerCommandType commandType)
     {
-        // バトル時以外の入力は受け付けないため処理を抜けます
-        if(playerState != PlayerState.BATTLE)
-        {
-            return;
-        }
-
         playerCommander.OperateCommand(commandType);
     }
 

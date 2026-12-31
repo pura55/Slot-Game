@@ -43,6 +43,7 @@ public class PlayerCommander : MonoBehaviour
     {
         if (playerManager.State != PlayerState.BATTLE)
         {
+            Debug.Log("プレイヤーはバトル状態ではありません");
             return;
         }
 

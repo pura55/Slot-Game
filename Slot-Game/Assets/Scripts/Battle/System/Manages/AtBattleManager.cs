@@ -117,7 +117,7 @@ public class AtBattleManager : MonoBehaviour
 
         yield return new WaitForSeconds(waitStart);
 
-        battleEvent.EventStartBattle();
+        battleEvent.EventPrepareBattle();
     }
 
     /// @brief 選択終了時にTrueフラグを設定します

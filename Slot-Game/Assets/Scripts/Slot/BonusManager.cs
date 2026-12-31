@@ -28,6 +28,9 @@ public class BonusManager : MonoBehaviour
     [SerializeField] private bool enableDebugKeys = true;       // ONなら、デバッグ用のキーが使える
     [SerializeField] private Key debugAttackWaitKey = Key.F2;   // AT待ち(赤ランプ)にするキー
     [SerializeField] private Key debugAttackStartKey = Key.F3;  // ATに即突入するキー
+
+    [Header("Event")]
+    [SerializeField] private LoadEvent loadEvent;// ロードイベント
     #endregion
 
     // member values
@@ -264,6 +267,15 @@ public class BonusManager : MonoBehaviour
         Debug.Log(mode + " 突入 " + games + "ゲーム");
 
         OnModeStarted?.Invoke(mode);
+
+        switch (mode)
+        {
+            case BonusMode.AttackTime:
+                loadEvent?.StartLoadAtScene();
+                break;
+            default:
+                break;
+        }
     }
 
     //金ランプ(ボーナス待ち)の表示を切り替える

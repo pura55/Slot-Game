@@ -45,7 +45,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         if(currentHitPoint == 0)
         {
-            Debug.Log("‘Ì—Í‚ª‚ ‚è‚Ü‚¹‚ñ");
             simpleEnemyAI.SetState(CharacterStateInput.DEAD);
         }
     }

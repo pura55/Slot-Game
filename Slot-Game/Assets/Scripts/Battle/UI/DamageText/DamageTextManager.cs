@@ -60,7 +60,7 @@ public class DamageTextManager : MonoBehaviour
             case DamagedTarget.ENEMY:
                 if(damageText == null)
                 {
-                    Debug.Log("ダメージテキストが入っていません");
+                    break;
                 }
                 damageText.SetInfo(position, damage, DamagedTarget.ENEMY);
                 break;

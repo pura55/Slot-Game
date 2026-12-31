@@ -554,6 +554,7 @@ MonoBehaviour:
   enableDebugKeys: 1
   debugAttackWaitKey: 29
   debugAttackStartKey: 30
+  loadEvent: {fileID: 11400000, guid: 3bd21f1524ad3a14fa6e4e061026fa1f, type: 2}
   bonusFlag: 0
   attackFlag: 0
 --- !u!114 &1936904793486841815
